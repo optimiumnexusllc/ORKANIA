@@ -1,0 +1,14 @@
+ORKANIA
+Copyright (c) 2026 Optimium Nexus LLC
+
+ORKANIA is a rebranded and extended distribution of Paperclip
+(https://github.com/paperclipai/paperclip), Copyright (c) 2025 Paperclip AI,
+used under the MIT License. The original copyright and permission notice are
+kept in LICENSE as the MIT License requires.
+
+"Paperclip" is a name of Paperclip AI. ORKANIA is not affiliated with or
+endorsed by Paperclip AI.
+
+Bundled third-party assets:
+- Space Grotesk (ui/public/fonts/SpaceGroteskVariable.woff2), SIL Open Font
+  License 1.1, see ui/public/fonts/SpaceGrotesk-OFL.txt.

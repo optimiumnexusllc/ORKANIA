@@ -1,0 +1,30 @@
+{
+  "id": "/",
+  "name": "ORKANIA",
+  "short_name": "ORKANIA",
+  "description": "ORKANIA \u2014 The AI Workforce OS. Run AI agent teams for every business domain.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#141228",
+  "background_color": "#141228",
+  "icons": [
+    {
+      "src": "/android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

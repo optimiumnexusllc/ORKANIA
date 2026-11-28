@@ -1,0 +1,1699 @@
+{
+  "schemaVersion": 1,
+  "packageName": "@paperclipai/teams-catalog",
+  "packageVersion": "0.1.0",
+  "generatedAt": "2026-11-28T17:56:07.501Z",
+  "teams": [
+    {
+      "id": "paperclipai:bundled:company-defaults:core-exec-team",
+      "key": "paperclipai/bundled/company-defaults/core-exec-team",
+      "kind": "bundled",
+      "category": "company-defaults",
+      "slug": "core-exec-team",
+      "name": "Core Exec Team",
+      "description": "Default leadership and engineering team for bootstrapping a Paperclip company with a CEO, CTO, QA Engineer, starter project, and a recurring CEO heartbeat review task.",
+      "path": "catalog/bundled/company-defaults/core-exec-team",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": true,
+      "recommendedForCompanyTypes": [
+        "startup",
+        "software",
+        "generalist"
+      ],
+      "tags": [
+        "default",
+        "executive",
+        "engineering",
+        "qa"
+      ],
+      "counts": {
+        "agents": 3,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 0,
+        "catalogSkills": 4,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "ceo"
+      ],
+      "agentSlugs": [
+        "ceo",
+        "cto",
+        "qa"
+      ],
+      "projectSlugs": [
+        "first-project"
+      ],
+      "requiredSkills": [
+        {
+          "type": "catalog",
+          "ref": "github-pr-workflow",
+          "agentSlugs": [
+            "cto"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:software-development:github-pr-workflow",
+          "catalogSkillKey": "paperclipai/bundled/software-development/github-pr-workflow"
+        },
+        {
+          "type": "catalog",
+          "ref": "issue-triage",
+          "agentSlugs": [
+            "ceo"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:paperclip-operations:issue-triage",
+          "catalogSkillKey": "paperclipai/bundled/paperclip-operations/issue-triage"
+        },
+        {
+          "type": "catalog",
+          "ref": "qa-acceptance",
+          "agentSlugs": [
+            "qa"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:quality:qa-acceptance",
+          "catalogSkillKey": "paperclipai/bundled/quality/qa-acceptance"
+        },
+        {
+          "type": "catalog",
+          "ref": "task-planning",
+          "agentSlugs": [
+            "ceo",
+            "cto"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:paperclip-operations:task-planning",
+          "catalogSkillKey": "paperclipai/bundled/paperclip-operations/task-planning"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 2014,
+          "sha256": "e0c38e9af1a5dd1888fb81a72feba75a9ab1be4c78d8ceb658e2e5cd621c5096"
+        },
+        {
+          "path": "agents/ceo/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 263,
+          "sha256": "75848c6f794646a93e23bc73b80d31ef0eb8b83c105423eb98ea29e7685d2fd0"
+        },
+        {
+          "path": "agents/cto/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 279,
+          "sha256": "d33bfdecdf2edcedde25599c72c383445365c595430109469a3919bf9cb12a3d"
+        },
+        {
+          "path": "agents/qa/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 215,
+          "sha256": "8b7fbdd93c0ecebddc1c87fb87d201340bd5f90297015da6cacd1681e7be70b8"
+        },
+        {
+          "path": "projects/first-project/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 364,
+          "sha256": "1f457ae956da52ff83adc1cf63a3fb84337a4afb25bd43f0d123902d75e871cc"
+        },
+        {
+          "path": "projects/first-project/tasks/first-heartbeat/TASK.md",
+          "kind": "task",
+          "sizeBytes": 292,
+          "sha256": "bdc979cafa43fc9b8f0d6f0e4120c01cecfb899082781a5da88e26fa262f18e4"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:9d0416ebc0a81585dc51b73efb25decba9e1e3f3741940fc9fca74f3238f344d"
+    },
+    {
+      "id": "paperclipai:bundled:product:product-design",
+      "key": "paperclipai/bundled/product/product-design",
+      "kind": "bundled",
+      "category": "product",
+      "slug": "product-design",
+      "name": "Product Design",
+      "description": "Bundled product design team with a Principal Product Designer who owns wireframes, design critiques, and UX quality reviews for a product company.",
+      "path": "catalog/bundled/product/product-design",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "software",
+        "product",
+        "design"
+      ],
+      "tags": [
+        "design",
+        "ux",
+        "product"
+      ],
+      "counts": {
+        "agents": 1,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 0,
+        "catalogSkills": 3,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "ux-designer"
+      ],
+      "agentSlugs": [
+        "ux-designer"
+      ],
+      "projectSlugs": [
+        "product-design"
+      ],
+      "requiredSkills": [
+        {
+          "type": "catalog",
+          "ref": "design-critique",
+          "agentSlugs": [
+            "ux-designer"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:optional:product:design-critique",
+          "catalogSkillKey": "paperclipai/optional/product/design-critique"
+        },
+        {
+          "type": "catalog",
+          "ref": "task-planning",
+          "agentSlugs": [
+            "ux-designer"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:paperclip-operations:task-planning",
+          "catalogSkillKey": "paperclipai/bundled/paperclip-operations/task-planning"
+        },
+        {
+          "type": "catalog",
+          "ref": "wireframe",
+          "agentSlugs": [
+            "ux-designer"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:product:wireframe",
+          "catalogSkillKey": "paperclipai/bundled/product/wireframe"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 2024,
+          "sha256": "358e1039e2ced32e8b40ecdb91e8be922451eac1283a81546030fdae1f0ac22c"
+        },
+        {
+          "path": "agents/ux-designer/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 306,
+          "sha256": "301f2c7ed92bdd98036c06530588c77d74c3a3c6a8b9c724a3d35fee1142af6f"
+        },
+        {
+          "path": "projects/product-design/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 353,
+          "sha256": "4afe346bc5d5958216542d60a06be12983e1e018960cf2709c85c7d578f28420"
+        },
+        {
+          "path": "projects/product-design/tasks/weekly-design-review/TASK.md",
+          "kind": "task",
+          "sizeBytes": 313,
+          "sha256": "d255115eccc5c8b9f576c34fc2fb46a1cbb86ab36a56b980bdab35a952482d8a"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:ce0c76ace4fe19fca6a1b3b59e63ea6717366e90d1c437f3a7215d5c1da1bcf1"
+    },
+    {
+      "id": "paperclipai:bundled:software-development:product-engineering",
+      "key": "paperclipai/bundled/software-development/product-engineering",
+      "kind": "bundled",
+      "category": "software-development",
+      "slug": "product-engineering",
+      "name": "Product Engineering",
+      "description": "Bundled engineering team that pairs a CTO with a senior coder and a QA engineer to deliver, review, and verify product changes.",
+      "path": "catalog/bundled/software-development/product-engineering",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "software",
+        "startup",
+        "product"
+      ],
+      "tags": [
+        "engineering",
+        "delivery",
+        "qa",
+        "code-review"
+      ],
+      "counts": {
+        "agents": 3,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 0,
+        "catalogSkills": 4,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "cto"
+      ],
+      "agentSlugs": [
+        "cto",
+        "qa",
+        "senior-coder"
+      ],
+      "projectSlugs": [
+        "product-engineering"
+      ],
+      "requiredSkills": [
+        {
+          "type": "catalog",
+          "ref": "doc-maintenance",
+          "agentSlugs": [
+            "cto",
+            "senior-coder"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:docs:doc-maintenance",
+          "catalogSkillKey": "paperclipai/bundled/docs/doc-maintenance"
+        },
+        {
+          "type": "catalog",
+          "ref": "github-pr-workflow",
+          "agentSlugs": [
+            "cto",
+            "senior-coder"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:software-development:github-pr-workflow",
+          "catalogSkillKey": "paperclipai/bundled/software-development/github-pr-workflow"
+        },
+        {
+          "type": "catalog",
+          "ref": "qa-acceptance",
+          "agentSlugs": [
+            "qa"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:quality:qa-acceptance",
+          "catalogSkillKey": "paperclipai/bundled/quality/qa-acceptance"
+        },
+        {
+          "type": "catalog",
+          "ref": "task-planning",
+          "agentSlugs": [
+            "cto"
+          ],
+          "resolved": true,
+          "catalogSkillId": "paperclipai:bundled:paperclip-operations:task-planning",
+          "catalogSkillKey": "paperclipai/bundled/paperclip-operations/task-planning"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 2570,
+          "sha256": "36da9b22db9087340a5cf30c5bdf5072ea68bf14fd4d2a2ddd0486b4725f78fe"
+        },
+        {
+          "path": ".paperclip.yaml",
+          "kind": "extension",
+          "sizeBytes": 81,
+          "sha256": "54babf05ba130ec54a143abf01581d99c0ac2936fd0d929bf0e0edd00e29d861"
+        },
+        {
+          "path": "agents/cto/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 331,
+          "sha256": "28849cb94cb506c4437fa4f9fa19dccb3e29b16175a9b99204a006dac721da48"
+        },
+        {
+          "path": "agents/qa/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 247,
+          "sha256": "577f585f6db5271cb7335861debe91fc3201fba9e1565e32611e957ddfab8e05"
+        },
+        {
+          "path": "agents/senior-coder/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 292,
+          "sha256": "e03e0eef79adc04b4ee558ac920bf2ef0581e9494510b7a12d5f1aea70858f18"
+        },
+        {
+          "path": "projects/product-engineering/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 353,
+          "sha256": "2570ca611c78da876759458167706981777fa7b4e4efd8d0db57c7412976f376"
+        },
+        {
+          "path": "projects/product-engineering/tasks/weekly-engineering-sync/TASK.md",
+          "kind": "task",
+          "sizeBytes": 322,
+          "sha256": "6acf3ed2da3dfa48de163810b4bc9d385dad537fd34037ca881eec713986a2a8"
+        }
+      ],
+      "trustLevel": "assets",
+      "compatibility": "compatible",
+      "contentHash": "sha256:78aeac52e7052b74dd8a3770a0f3c8f3c19bf6e5201cf87e56428ad51d59af66"
+    },
+    {
+      "id": "paperclipai:optional:accounting:accounting-back-office",
+      "key": "paperclipai/optional/accounting/accounting-back-office",
+      "kind": "optional",
+      "category": "accounting",
+      "slug": "accounting-back-office",
+      "name": "Accounting Back Office",
+      "description": "Bookkeeping preparation, bank reconciliation, dunning, and month-end close checklists for accounting firms and finance teams.",
+      "path": "catalog/optional/accounting/accounting-back-office",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "accounting-firm",
+        "finance-team",
+        "sme"
+      ],
+      "tags": [
+        "accounting",
+        "reconciliation",
+        "month-end",
+        "dunning"
+      ],
+      "counts": {
+        "agents": 3,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 2,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "finance-manager"
+      ],
+      "agentSlugs": [
+        "bookkeeper",
+        "credit-controller",
+        "finance-manager"
+      ],
+      "projectSlugs": [
+        "client-ledgers"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "bank-reconciliation",
+          "agentSlugs": [
+            "bookkeeper",
+            "credit-controller"
+          ],
+          "resolved": true,
+          "localPath": "skills/bank-reconciliation/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "month-end-close",
+          "agentSlugs": [
+            "finance-manager"
+          ],
+          "resolved": true,
+          "localPath": "skills/month-end-close/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 1840,
+          "sha256": "7f8e1d4a78806524ef296507b5b730edc9da9586be3ae0ac8a5c3dc139af038c"
+        },
+        {
+          "path": "agents/bookkeeper/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 284,
+          "sha256": "5dba3d1b2d6f84e155349e596fad9b380ae6aa928b26a35c3716a721bb2a1ac5"
+        },
+        {
+          "path": "agents/credit-controller/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 294,
+          "sha256": "07393ec2e306922721c1be655f605dadf7e082d68ccda61c409fbacc262a870c"
+        },
+        {
+          "path": "agents/finance-manager/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 322,
+          "sha256": "01c63a8245ec9bb32a2aadb7f24f95e07aec438364955b60aa95a6c2ad9be67f"
+        },
+        {
+          "path": "projects/client-ledgers/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 201,
+          "sha256": "7cae896042250e0bfd1b91c8a94ad4f381dcd852f25b75a62db388ea020c15c4"
+        },
+        {
+          "path": "projects/client-ledgers/tasks/weekly-reconciliation-sweep/TASK.md",
+          "kind": "task",
+          "sizeBytes": 247,
+          "sha256": "443f120be528f431f2ca75f3fb5d428e65741679e526f2fa7dddc1f0d43b9577"
+        },
+        {
+          "path": "skills/bank-reconciliation/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 706,
+          "sha256": "3e0b813b0a1f8f3716b5947dbb3071bae7f26675f5c0b6c1e756df4570d99ecd"
+        },
+        {
+          "path": "skills/month-end-close/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 664,
+          "sha256": "ea03e027f2c53e1ede166ecfc755705ed1aa3d4e8f254c3c731e5c9b11f8821e"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:5a208446e3b17c84740749dee3af4c0afe4acadae8ea523e3da5cec0ed32d630"
+    },
+    {
+      "id": "paperclipai:optional:banking:bank-operations-office",
+      "key": "paperclipai/optional/banking/bank-operations-office",
+      "kind": "optional",
+      "category": "banking",
+      "slug": "bank-operations-office",
+      "name": "Bank Operations Office",
+      "description": "KYC/AML file preparation, regulatory reporting prep, and permanent-control testing for banks and credit institutions, designed for on-premise deployments with local models.",
+      "path": "catalog/optional/banking/bank-operations-office",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "bank",
+        "credit-institution",
+        "fintech"
+      ],
+      "tags": [
+        "banking",
+        "kyc",
+        "aml",
+        "dora",
+        "on-premise"
+      ],
+      "counts": {
+        "agents": 3,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 2,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "operations-director"
+      ],
+      "agentSlugs": [
+        "controls-tester",
+        "kyc-analyst",
+        "operations-director"
+      ],
+      "projectSlugs": [
+        "bank-operations"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "control-test-sheet",
+          "agentSlugs": [
+            "controls-tester"
+          ],
+          "resolved": true,
+          "localPath": "skills/control-test-sheet/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "kyc-file-review",
+          "agentSlugs": [
+            "kyc-analyst",
+            "operations-director"
+          ],
+          "resolved": true,
+          "localPath": "skills/kyc-file-review/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 1953,
+          "sha256": "15217aa7cd46c4b358a20add954720176e509bfd02bbeb655f53fed27f95e36b"
+        },
+        {
+          "path": "agents/controls-tester/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 357,
+          "sha256": "a46c76e07c47bf92a272e82aebc90fb26148900e68d88d888df818dc7dac7fa7"
+        },
+        {
+          "path": "agents/kyc-analyst/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 435,
+          "sha256": "88e6533d7ecbae542e966f747468de33bc7a9826239dd8f745fd570d94a1eb88"
+        },
+        {
+          "path": "agents/operations-director/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 378,
+          "sha256": "1a03ee1d506cd245d3588d577a05b20b1d88cc9c38b6387e99055699a15243b5"
+        },
+        {
+          "path": "projects/bank-operations/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 231,
+          "sha256": "d14c17a08ef18af7e4bb3cd270c3bfa9dc07aafb35649e83f57081c4f0d02710"
+        },
+        {
+          "path": "projects/bank-operations/tasks/daily-operations-standup/TASK.md",
+          "kind": "task",
+          "sizeBytes": 269,
+          "sha256": "394d6d32dd8caf3150582dd3a2fbb6a55530cd7b8da2242b806c81ad9d5c2cf3"
+        },
+        {
+          "path": "skills/control-test-sheet/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 734,
+          "sha256": "e80f5be5eb042d404602d1d5511670a9c5e14f700690ce59f1bf0fb157ce3c23"
+        },
+        {
+          "path": "skills/kyc-file-review/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 991,
+          "sha256": "d6194de51cbd189eaf988f27adf7a677f0ab13a0a83b1a14d0084d4c2101fbe3"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:5f5186bb48c15f2175986a06a52ec73d8f08b8e3a6651cb391f79770542fd5e4"
+    },
+    {
+      "id": "paperclipai:optional:commerce:ecommerce-operations",
+      "key": "paperclipai/optional/commerce/ecommerce-operations",
+      "kind": "optional",
+      "category": "commerce",
+      "slug": "ecommerce-operations",
+      "name": "E-commerce Operations",
+      "description": "Catalog quality, customer service triage, review monitoring, and performance reporting for online stores.",
+      "path": "catalog/optional/commerce/ecommerce-operations",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "ecommerce",
+        "d2c",
+        "retail"
+      ],
+      "tags": [
+        "ecommerce",
+        "catalog",
+        "customer-service",
+        "growth"
+      ],
+      "counts": {
+        "agents": 3,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 2,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "store-manager"
+      ],
+      "agentSlugs": [
+        "catalog-specialist",
+        "customer-care-agent",
+        "store-manager"
+      ],
+      "projectSlugs": [
+        "store-operations"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "product-listing-audit",
+          "agentSlugs": [
+            "catalog-specialist"
+          ],
+          "resolved": true,
+          "localPath": "skills/product-listing-audit/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "store-weekly-report",
+          "agentSlugs": [
+            "customer-care-agent",
+            "store-manager"
+          ],
+          "resolved": true,
+          "localPath": "skills/store-weekly-report/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 1665,
+          "sha256": "1337fea5616f14857ad2b91ceeec667f5cf686c4e052525dc5f9b666b09b36e0"
+        },
+        {
+          "path": "agents/catalog-specialist/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 352,
+          "sha256": "5e1799bb844a7265c3d3c5cc39282a547fc6458288babf431489165d12716178"
+        },
+        {
+          "path": "agents/customer-care-agent/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 308,
+          "sha256": "9a4aef6f273f656165374938fa7a6af8cefde7660ef0cf447c494517378dca51"
+        },
+        {
+          "path": "agents/store-manager/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 276,
+          "sha256": "253f9d3ac477d2d3217b249a7d8a965e28997ee9908f04f0e2a22e24bbee78be"
+        },
+        {
+          "path": "projects/store-operations/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 189,
+          "sha256": "82d3020de7a607df19d37d3aa3a26f676f196f790c702404dc3d164aa1127d17"
+        },
+        {
+          "path": "projects/store-operations/tasks/weekly-store-report/TASK.md",
+          "kind": "task",
+          "sizeBytes": 221,
+          "sha256": "b2e0524cee10c9b7150b16c68193352b17db91ed46b4bc08553a13dec4abfd8b"
+        },
+        {
+          "path": "skills/product-listing-audit/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 665,
+          "sha256": "76d30997b385303f39640a00c416a21d719cf504a30e57e7831219081474e5e5"
+        },
+        {
+          "path": "skills/store-weekly-report/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 637,
+          "sha256": "bc716baafe4d31c18951a28098709fb35b0f1a319cdf00cb18862d85ca58ab52"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:91ab3f93c2e7c5620146dd6498e8bc5f30a7cb7991bc4323609a26341c257d12"
+    },
+    {
+      "id": "paperclipai:optional:communications:speko-company-phone-agent",
+      "key": "paperclipai/optional/communications/speko-company-phone-agent",
+      "kind": "optional",
+      "category": "communications",
+      "slug": "speko-company-phone-agent",
+      "name": "Speko Company Phone Agent",
+      "description": "Optional company voice receptionist for greeting, intake, clarification, delegation, and concise task follow-up through Speko.",
+      "path": "catalog/optional/communications/speko-company-phone-agent",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "agency",
+        "services",
+        "software"
+      ],
+      "tags": [
+        "speko",
+        "voice",
+        "phone",
+        "intake"
+      ],
+      "counts": {
+        "agents": 1,
+        "projects": 0,
+        "tasks": 0,
+        "routines": 0,
+        "localSkills": 0,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "speko-company-phone-agent"
+      ],
+      "agentSlugs": [
+        "speko-company-phone-agent"
+      ],
+      "projectSlugs": [],
+      "requiredSkills": [],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 1097,
+          "sha256": "04c89ffaf7d8d778b1e18bae7cbea3c5740c359a61c42a139759eaad443b7f76"
+        },
+        {
+          "path": "agents/speko-company-phone-agent/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 3202,
+          "sha256": "76953ef1ab541a219d9835bd0a3461845e92a1861e90675a167734854f2647f2"
+        },
+        {
+          "path": "LICENSE",
+          "kind": "other",
+          "sizeBytes": 1069,
+          "sha256": "7f8a27f0979bded50e240caa8c8c29f3088ddf87032cb83e5a9732bff91d18b4"
+        },
+        {
+          "path": "README.md",
+          "kind": "readme",
+          "sizeBytes": 1417,
+          "sha256": "445c4b7ec5a201b73123aba1ce5dbb5a52352ed488364eed62a041c30656c7d7"
+        }
+      ],
+      "trustLevel": "assets",
+      "compatibility": "compatible",
+      "contentHash": "sha256:4a38efe38a407db87a6872880aa9c575f39b34dbb8c0c65dbac0d28aec69116c"
+    },
+    {
+      "id": "paperclipai:optional:compliance:eu-compliance-office",
+      "key": "paperclipai/optional/compliance/eu-compliance-office",
+      "kind": "optional",
+      "category": "compliance",
+      "slug": "eu-compliance-office",
+      "name": "EU Compliance Office",
+      "description": "Continuous GDPR, AI Act, NIS2, and DORA readiness: registers, gap assessments, policy drafts, and evidence collection for SMEs and regulated firms.",
+      "path": "catalog/optional/compliance/eu-compliance-office",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "sme",
+        "saas",
+        "regulated"
+      ],
+      "tags": [
+        "gdpr",
+        "ai-act",
+        "nis2",
+        "dora",
+        "compliance"
+      ],
+      "counts": {
+        "agents": 3,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 2,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "compliance-lead"
+      ],
+      "agentSlugs": [
+        "ai-governance-analyst",
+        "compliance-lead",
+        "privacy-analyst"
+      ],
+      "projectSlugs": [
+        "compliance-program"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "records-of-processing",
+          "agentSlugs": [
+            "privacy-analyst"
+          ],
+          "resolved": true,
+          "localPath": "skills/records-of-processing/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "regulatory-gap-assessment",
+          "agentSlugs": [
+            "ai-governance-analyst",
+            "compliance-lead"
+          ],
+          "resolved": true,
+          "localPath": "skills/regulatory-gap-assessment/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 1836,
+          "sha256": "3431c62766dd10681a1b255b075ee6b34dd2e1240e2b9cfc772b2ac047451146"
+        },
+        {
+          "path": "agents/ai-governance-analyst/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 348,
+          "sha256": "56350d58cbccaf0cf91fc20d95fc550594f38dbb529d43b3c76218d695914983"
+        },
+        {
+          "path": "agents/compliance-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 404,
+          "sha256": "ad96018a9a5b760e47fde39db3e4f70d92d24088d7bfd7a687fdacba74f14b58"
+        },
+        {
+          "path": "agents/privacy-analyst/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 267,
+          "sha256": "91488972c0ac32e541df842d2fa4309b1570496f1b0fa59efc85792a5469dd7b"
+        },
+        {
+          "path": "projects/compliance-program/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 251,
+          "sha256": "a44a9ed7549d6fcc2e555208607f7ad4d72afe1918b5feb265f74220c1b0e94c"
+        },
+        {
+          "path": "projects/compliance-program/tasks/weekly-compliance-review/TASK.md",
+          "kind": "task",
+          "sizeBytes": 287,
+          "sha256": "64aac37bf7f4ff3567f12d005ab2c6698df74184c0ff11f38d7833b1a3abb210"
+        },
+        {
+          "path": "skills/records-of-processing/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 741,
+          "sha256": "ee2da69e6ec7859db8adb0f58a9330777d1be87ea3f1aec5b5bfcfc7ebbf8ea1"
+        },
+        {
+          "path": "skills/regulatory-gap-assessment/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 779,
+          "sha256": "0225bb85a38e6403c78e25eb0f386a26f168e2b2b06a609f237cc47c74dd8cfc"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:721ea8959390f62d0a601e970d7586b402da61ba1614dddde9b1b599a1432503"
+    },
+    {
+      "id": "paperclipai:optional:content:content-machine",
+      "key": "paperclipai/optional/content/content-machine",
+      "kind": "optional",
+      "category": "content",
+      "slug": "content-machine",
+      "name": "Content Machine",
+      "description": "Optional content operations team with a lead agent, a recurring review task, and a vendored local content planning skill.",
+      "path": "catalog/optional/content/content-machine",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "agency",
+        "marketing"
+      ],
+      "tags": [
+        "content",
+        "marketing",
+        "routines"
+      ],
+      "counts": {
+        "agents": 1,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 1,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "content-lead"
+      ],
+      "agentSlugs": [
+        "content-lead"
+      ],
+      "projectSlugs": [
+        "content-operations"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "content-calendar",
+          "agentSlugs": [
+            "content-lead"
+          ],
+          "resolved": true,
+          "localPath": "skills/content-calendar/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 1032,
+          "sha256": "f7c272c8b0c183fc840d49eb4851b7cdd1a30a5aa8d6415d215110f3238f6f13"
+        },
+        {
+          "path": "agents/content-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 251,
+          "sha256": "6fc2071ff463b6981780d5b40b2c0784cb119900062f8dc40ed372e7b8415bf7"
+        },
+        {
+          "path": "projects/content-operations/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 338,
+          "sha256": "1471f61cb0b3ffbb9c639a99d2d370f08217a0c63f97b3e24dbbd47861110206"
+        },
+        {
+          "path": "projects/content-operations/tasks/weekly-content-review/TASK.md",
+          "kind": "task",
+          "sizeBytes": 236,
+          "sha256": "3777de716334f2c3f24176f0fe121584ce9c53a7f59e1fca942a2f57995cef77"
+        },
+        {
+          "path": "skills/content-calendar/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 340,
+          "sha256": "aa62a332fc3149d6c0d58ca589c6b3910a373d542f16f749ec68ef2f3d7f29e9"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:06822cec5f2b6910cb37ba0ebd5e04ed5c7e34f77225564ddddc2470779cdaa6"
+    },
+    {
+      "id": "paperclipai:optional:healthcare:clinic-admin-office",
+      "key": "paperclipai/optional/healthcare/clinic-admin-office",
+      "kind": "optional",
+      "category": "healthcare",
+      "slug": "clinic-admin-office",
+      "name": "Clinic Admin Office",
+      "description": "Administrative operations for clinics and practices: scheduling backlog, billing preparation, and patient correspondence drafts. No clinical decisions.",
+      "path": "catalog/optional/healthcare/clinic-admin-office",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "clinic",
+        "medical-practice",
+        "health-network"
+      ],
+      "tags": [
+        "healthcare",
+        "admin",
+        "billing",
+        "scheduling"
+      ],
+      "counts": {
+        "agents": 3,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 1,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "practice-manager"
+      ],
+      "agentSlugs": [
+        "billing-specialist",
+        "patient-coordinator",
+        "practice-manager"
+      ],
+      "projectSlugs": [
+        "clinic-administration"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "billing-claim-prep",
+          "agentSlugs": [
+            "billing-specialist",
+            "patient-coordinator",
+            "practice-manager"
+          ],
+          "resolved": true,
+          "localPath": "skills/billing-claim-prep/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 1735,
+          "sha256": "9366a7f82055327c80528e0ad410eb9ee87e3ec4be1982eb39b5f85c5ec60e7c"
+        },
+        {
+          "path": "agents/billing-specialist/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 280,
+          "sha256": "d6e4a00936f48c68ad8ad915eea8e5dc94a9efb844df23008de02854c376479e"
+        },
+        {
+          "path": "agents/patient-coordinator/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 285,
+          "sha256": "3e91ed79fab24cbd8441fca54c606423cfd356c7e534f8b1bb048cb5eee60e74"
+        },
+        {
+          "path": "agents/practice-manager/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 339,
+          "sha256": "f564ed852a122db13c3d4703d3d581d21f783d5e20a6b1838f6bd322f96f57e3"
+        },
+        {
+          "path": "projects/clinic-administration/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 196,
+          "sha256": "e5ddab122fa27c8cbc7a822136e0a31ac1fcfff7ed16053c63db7a54d80c37e5"
+        },
+        {
+          "path": "projects/clinic-administration/tasks/weekly-billing-review/TASK.md",
+          "kind": "task",
+          "sizeBytes": 231,
+          "sha256": "b7a81e0bbf9cbf0c0ab94ae2ef8a57ef46b9dc689ece165b68f938a9f7241fa0"
+        },
+        {
+          "path": "skills/billing-claim-prep/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 713,
+          "sha256": "8728daf2096655fd184250095b782753a509b52c5287f77636c2a815229311bc"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:2f2d71d7a63e5a8212216c38e7eb3d4fe73cff507b43ac30925fc8311edb5f2a"
+    },
+    {
+      "id": "paperclipai:optional:insurance:claims-operations",
+      "key": "paperclipai/optional/insurance/claims-operations",
+      "kind": "optional",
+      "category": "insurance",
+      "slug": "claims-operations",
+      "name": "Claims Operations",
+      "description": "First notice of loss intake, claim file completeness, fraud-indicator flagging, and settlement preparation for insurers and brokers.",
+      "path": "catalog/optional/insurance/claims-operations",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "insurer",
+        "broker",
+        "mga"
+      ],
+      "tags": [
+        "insurance",
+        "claims",
+        "fnol",
+        "broker"
+      ],
+      "counts": {
+        "agents": 3,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 1,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "claims-manager"
+      ],
+      "agentSlugs": [
+        "claims-analyst",
+        "claims-manager",
+        "intake-agent"
+      ],
+      "projectSlugs": [
+        "claims-queue"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "claim-file-check",
+          "agentSlugs": [
+            "claims-analyst",
+            "claims-manager",
+            "intake-agent"
+          ],
+          "resolved": true,
+          "localPath": "skills/claim-file-check/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 1715,
+          "sha256": "257556ce0ae584fb6a43c5121f733a1d7da5db28be9ed43bd2b751f2c6cc2928"
+        },
+        {
+          "path": "agents/claims-analyst/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 305,
+          "sha256": "19e5859338bd224cb1dffe30342ec72de05ac2b6cdb0499cf760757ef35a3ddf"
+        },
+        {
+          "path": "agents/claims-manager/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 258,
+          "sha256": "a13d0549c6af80689839d4f79c9302f6471643cc11ac7d5de29377c0885ace46"
+        },
+        {
+          "path": "agents/intake-agent/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 267,
+          "sha256": "ecba5936cfba32bf7fe6e3cbb786f67f14865b266d360763a6f8a24412c78961"
+        },
+        {
+          "path": "projects/claims-queue/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 178,
+          "sha256": "6701f203e669d85be8b699e07bd9cfe170e39deceda6561cf6fa2ade3c2fa5d4"
+        },
+        {
+          "path": "projects/claims-queue/tasks/daily-claims-triage/TASK.md",
+          "kind": "task",
+          "sizeBytes": 212,
+          "sha256": "be4560e9670b693a53a27b3721498c23aefdd66735a999401b1aafb5bfc53a6c"
+        },
+        {
+          "path": "skills/claim-file-check/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 690,
+          "sha256": "7808842a10d3e65b99f5e73d21be19660479ac34303f248d2666a1dce23d810e"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:3ebdb21ff0078261a4393fec83bc48ddb24f17865d714e4edd963b5aaaa33be5"
+    },
+    {
+      "id": "paperclipai:optional:people:talent-acquisition",
+      "key": "paperclipai/optional/people/talent-acquisition",
+      "kind": "optional",
+      "category": "people",
+      "slug": "talent-acquisition",
+      "name": "Talent Acquisition",
+      "description": "Job descriptions, sourcing lists, structured screening summaries, and interview logistics for HR teams and recruiters.",
+      "path": "catalog/optional/people/talent-acquisition",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "hr-team",
+        "recruitment-agency",
+        "scaleup"
+      ],
+      "tags": [
+        "hr",
+        "recruiting",
+        "sourcing",
+        "ai-act-high-risk"
+      ],
+      "counts": {
+        "agents": 3,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 1,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "talent-lead"
+      ],
+      "agentSlugs": [
+        "recruiting-coordinator",
+        "sourcer",
+        "talent-lead"
+      ],
+      "projectSlugs": [
+        "open-roles"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "structured-screening",
+          "agentSlugs": [
+            "recruiting-coordinator",
+            "sourcer",
+            "talent-lead"
+          ],
+          "resolved": true,
+          "localPath": "skills/structured-screening/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 1638,
+          "sha256": "47945a4e30e7f632ac53a4beed738650b88aa9e0b0697c2955ee871f626d9dbb"
+        },
+        {
+          "path": "agents/recruiting-coordinator/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 289,
+          "sha256": "21e954d5b9c3a310941d5b224a8a85ffa603a401bc285b178f9f52be853707b2"
+        },
+        {
+          "path": "agents/sourcer/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 212,
+          "sha256": "995aeefc83df2c8e2c8943fca2e715b813769b2c34bf2427f997139790d59f23"
+        },
+        {
+          "path": "agents/talent-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 371,
+          "sha256": "15e01330f67f9d4063c2a840ac1edd382b3fa082cf4f5d7f8e9f9c7d6e0ab62c"
+        },
+        {
+          "path": "projects/open-roles/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 199,
+          "sha256": "293cdbe5fa2d7ebe4025eb7d1bc7b3127b12e6ca9a724d82c5c087f9f037eb2e"
+        },
+        {
+          "path": "projects/open-roles/tasks/weekly-hiring-sync/TASK.md",
+          "kind": "task",
+          "sizeBytes": 230,
+          "sha256": "b2b2f86967ba36ac8a475a9f39a56196c3ef20a042921e76fe3f996bbe4d97a8"
+        },
+        {
+          "path": "skills/structured-screening/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 752,
+          "sha256": "67399dc0d573b6709c5fca877a850db5655304ff8ade327c52eaae4b90bbfc03"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:b8e4e7f51211ace2870cadf3bc03d6bb5e156dafacc79683b88adeab27a01ccc"
+    },
+    {
+      "id": "paperclipai:optional:real-estate:property-management-desk",
+      "key": "paperclipai/optional/real-estate/property-management-desk",
+      "kind": "optional",
+      "category": "real-estate",
+      "slug": "property-management-desk",
+      "name": "Property Management Desk",
+      "description": "Tenant requests, maintenance coordination, rent follow-up, and owner reporting for property managers and landlords.",
+      "path": "catalog/optional/real-estate/property-management-desk",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "property-manager",
+        "landlord",
+        "real-estate-agency"
+      ],
+      "tags": [
+        "real-estate",
+        "property-management",
+        "maintenance",
+        "rent"
+      ],
+      "counts": {
+        "agents": 3,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 2,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "portfolio-manager"
+      ],
+      "agentSlugs": [
+        "maintenance-coordinator",
+        "portfolio-manager",
+        "tenant-relations-agent"
+      ],
+      "projectSlugs": [
+        "portfolio-operations"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "maintenance-triage",
+          "agentSlugs": [
+            "maintenance-coordinator",
+            "tenant-relations-agent"
+          ],
+          "resolved": true,
+          "localPath": "skills/maintenance-triage/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "owner-monthly-report",
+          "agentSlugs": [
+            "portfolio-manager"
+          ],
+          "resolved": true,
+          "localPath": "skills/owner-monthly-report/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 1728,
+          "sha256": "b0900f748649e96dddc9ffd544ddf5d3cd0a0275114c044a8c32c1cbb0ccab03"
+        },
+        {
+          "path": "agents/maintenance-coordinator/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 300,
+          "sha256": "5d4305bb5b82e5c69a3fedd14059f34931f26e89811926dbc25ba192b02d516e"
+        },
+        {
+          "path": "agents/portfolio-manager/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 333,
+          "sha256": "de3fcf809f389927fb7619787bc42666599155ec8dcdcd258c4f247083698a85"
+        },
+        {
+          "path": "agents/tenant-relations-agent/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 285,
+          "sha256": "8cdc0cef19835affdf474cca362dbfbd6e496e590b72e77d414e6b1e1be68deb"
+        },
+        {
+          "path": "projects/portfolio-operations/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 203,
+          "sha256": "8e35058f587b8dcdf57ac82fc2163e9daf2bf4d08f76498e722417a61dd65f87"
+        },
+        {
+          "path": "projects/portfolio-operations/tasks/weekly-portfolio-review/TASK.md",
+          "kind": "task",
+          "sizeBytes": 250,
+          "sha256": "7842b5a2787eb887d983bd39ca7d2c571e32048dd2ceae1b774b0f6e2c52be14"
+        },
+        {
+          "path": "skills/maintenance-triage/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 702,
+          "sha256": "592ddb7531192486aa31ff515e6fc383cb227a5594748077dc8c7bb727a524af"
+        },
+        {
+          "path": "skills/owner-monthly-report/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 602,
+          "sha256": "dd6bf7f17f3ce535ea5c5d419c032f34bb26301039b9c61e7ab2f367180e7e25"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:f02e1ba7045a6f98be32655b091d3c508c0c4b2252fc2fd452769c7eb33ce43f"
+    },
+    {
+      "id": "paperclipai:optional:sales:revenue-engine",
+      "key": "paperclipai/optional/sales/revenue-engine",
+      "kind": "optional",
+      "category": "sales",
+      "slug": "revenue-engine",
+      "name": "Revenue Engine",
+      "description": "Account research, lead qualification, outreach drafting, and pipeline hygiene for B2B sales teams.",
+      "path": "catalog/optional/sales/revenue-engine",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "b2b",
+        "saas",
+        "agency"
+      ],
+      "tags": [
+        "sales",
+        "pipeline",
+        "outbound",
+        "crm"
+      ],
+      "counts": {
+        "agents": 3,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 2,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "revenue-lead"
+      ],
+      "agentSlugs": [
+        "research-analyst",
+        "revenue-lead",
+        "sdr-agent"
+      ],
+      "projectSlugs": [
+        "pipeline"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "account-brief",
+          "agentSlugs": [
+            "research-analyst",
+            "sdr-agent"
+          ],
+          "resolved": true,
+          "localPath": "skills/account-brief/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "pipeline-review",
+          "agentSlugs": [
+            "revenue-lead"
+          ],
+          "resolved": true,
+          "localPath": "skills/pipeline-review/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 1536,
+          "sha256": "ee4193e23da6181ba53e9b89c4d28f710d15f01aebbf33349d608fc20eb847e2"
+        },
+        {
+          "path": "agents/research-analyst/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 293,
+          "sha256": "498424d8aad544f8aa95c700d935e8cbf91d8dd715d56a50bbde3f90e1896824"
+        },
+        {
+          "path": "agents/revenue-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 256,
+          "sha256": "2fb60fcf4d9069e0844179d93e69dc62e960efaa3d7d29570a652d7fcf98e43a"
+        },
+        {
+          "path": "agents/sdr-agent/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 271,
+          "sha256": "54eb667b1f84c6e13035dfe9987e035cd754098f0c7fb17b5843080a6c9966e0"
+        },
+        {
+          "path": "projects/pipeline/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 154,
+          "sha256": "d3c9c7e0c38e69f0c710f2b9e1805b98d267983664d6c4e59a7339538ebaf135"
+        },
+        {
+          "path": "projects/pipeline/tasks/weekly-pipeline-review/TASK.md",
+          "kind": "task",
+          "sizeBytes": 226,
+          "sha256": "6d2dd04ff9ee9f259c825862742508fa64c995eb9c94c146242cbb2fa4346363"
+        },
+        {
+          "path": "skills/account-brief/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 617,
+          "sha256": "ec9a7dacd8e39a1df6dd26df8f4dc45620748ceaea94ac2c5895b42735f31442"
+        },
+        {
+          "path": "skills/pipeline-review/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 599,
+          "sha256": "fe895bd8894e693308c773dbb9c5fb6b516f8ea94831009d0f297be13a0ed3be"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:97c748d6a006d5f9951d11c1e896588f21c8a11d7754e92efc5229b61a2813c3"
+    },
+    {
+      "id": "paperclipai:optional:support:customer-support-desk",
+      "key": "paperclipai/optional/support/customer-support-desk",
+      "kind": "optional",
+      "category": "support",
+      "slug": "customer-support-desk",
+      "name": "Customer Support Desk",
+      "description": "Ticket triage, answer drafting from the knowledge base, escalation routing, and knowledge-base upkeep for support teams.",
+      "path": "catalog/optional/support/customer-support-desk",
+      "entrypoint": "TEAM.md",
+      "schema": "agentcompanies/v1",
+      "defaultInstall": false,
+      "recommendedForCompanyTypes": [
+        "saas",
+        "services",
+        "ecommerce"
+      ],
+      "tags": [
+        "support",
+        "helpdesk",
+        "knowledge-base",
+        "csat"
+      ],
+      "counts": {
+        "agents": 3,
+        "projects": 1,
+        "tasks": 0,
+        "routines": 1,
+        "localSkills": 2,
+        "catalogSkills": 0,
+        "externalSkillSources": 0
+      },
+      "rootAgentSlugs": [
+        "support-lead"
+      ],
+      "agentSlugs": [
+        "knowledge-editor",
+        "support-lead",
+        "triage-agent"
+      ],
+      "projectSlugs": [
+        "support-queue"
+      ],
+      "requiredSkills": [
+        {
+          "type": "local",
+          "ref": "knowledge-gap-report",
+          "agentSlugs": [
+            "knowledge-editor",
+            "support-lead"
+          ],
+          "resolved": true,
+          "localPath": "skills/knowledge-gap-report/SKILL.md"
+        },
+        {
+          "type": "local",
+          "ref": "ticket-triage",
+          "agentSlugs": [
+            "triage-agent"
+          ],
+          "resolved": true,
+          "localPath": "skills/ticket-triage/SKILL.md"
+        }
+      ],
+      "envInputs": [],
+      "sourceRefs": [],
+      "files": [
+        {
+          "path": "TEAM.md",
+          "kind": "team",
+          "sizeBytes": 1739,
+          "sha256": "f81eedf577d16ef1bf268fb348cf1aa7298a8bee2c98e9de491193d2b884aca8"
+        },
+        {
+          "path": "agents/knowledge-editor/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 261,
+          "sha256": "112ded7a197916bb89bc9515ac4210fef238f40cccc236ac7adc22f49abd51cc"
+        },
+        {
+          "path": "agents/support-lead/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 235,
+          "sha256": "7eb797eb56f46178299f51853f23237063ce984e5cd168e9a8522fe313694675"
+        },
+        {
+          "path": "agents/triage-agent/AGENTS.md",
+          "kind": "agent",
+          "sizeBytes": 300,
+          "sha256": "65da5f79fd632fe83fcd4ea458cd03e34cbdf3bb4a56f1f40b32aa0a87fb8a39"
+        },
+        {
+          "path": "projects/support-queue/PROJECT.md",
+          "kind": "project",
+          "sizeBytes": 176,
+          "sha256": "f6922a119239e2b012d5cb63d6c55e3cac686cdb2d54b8a6fb37bb537309778a"
+        },
+        {
+          "path": "projects/support-queue/tasks/weekly-knowledge-review/TASK.md",
+          "kind": "task",
+          "sizeBytes": 218,
+          "sha256": "98e58c5dd2a8061fa5b053bb4714ee38632ee9beebb848c50bd5cb67e75e5688"
+        },
+        {
+          "path": "skills/knowledge-gap-report/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 591,
+          "sha256": "55f3496872b616140bd3b7cc79fed13c7af9f84c2ba909fde36f31debcff8855"
+        },
+        {
+          "path": "skills/ticket-triage/SKILL.md",
+          "kind": "skill",
+          "sizeBytes": 672,
+          "sha256": "7c583f010fbf0116223e5b65ed94c4d1a50d43a06809cc410363d7f259407a5e"
+        }
+      ],
+      "trustLevel": "markdown_only",
+      "compatibility": "compatible",
+      "contentHash": "sha256:ecafb7cd8f4e50f3a6c4d9eddeb1282931429a6a2b0a15d5b2bea8eb33b6ce5b"
+    }
+  ]
+}
