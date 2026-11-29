@@ -26,7 +26,12 @@ export function AuthPage() {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [error, setError] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(() =>
+    searchParams.get("sso") === "failed"
+      ? "Single sign-on did not complete. Try again, or ask your administrator whether your account is allowed."
+      : null,
+  );
+  const [ssoPending, setSsoPending] = useState(false);
   const errorId = "auth-error";
 
   const nextPath = useMemo(
@@ -85,6 +90,8 @@ export function AuthPage() {
     },
   });
 
+  const sso = healthQuery.data?.sso ?? null;
+
   const canSubmit =
     email.trim().length > 0 &&
     password.trim().length > 0 &&
@@ -138,6 +145,29 @@ export function AuthPage() {
               ? "Use your email and password to access this instance."
               : "Create an account for this instance. Email confirmation is not required in v1."}
           </p>
+
+          {sso ? (
+            <div className="mt-6 space-y-4">
+              <Button
+                type="button"
+                className="w-full"
+                disabled={ssoPending}
+                onClick={async () => {
+                  setSsoPending(true);
+                  setError(null);
+                  try {
+                    window.location.assign(await authApi.startSso({ providerId: sso.providerId, callbackURL: nextPath }));
+                  } catch (err) {
+                    setError(describeError(err).body);
+                    setSsoPending(false);
+                  }
+                }}
+              >
+                {ssoPending ? "Redirecting…" : `Continue with ${sso.displayName}`}
+              </Button>
+              <p className="text-center text-xs text-muted-foreground">or use your email and password</p>
+            </div>
+          ) : null}
 
           <form
             className="mt-6 space-y-4"

@@ -1,6 +1,7 @@
 import type { Request, RequestHandler } from "express";
 import type { IncomingHttpHeaders } from "node:http";
-import { betterAuth, type Auth } from "better-auth";
+import { betterAuth, type Auth, type BetterAuthPlugin } from "better-auth";
+import { genericOAuth } from "better-auth/plugins";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { toNodeHandler } from "better-auth/node";
 import type { Db } from "@paperclipai/db";
@@ -11,6 +12,7 @@ import {
   authVerifications,
 } from "@paperclipai/db";
 import type { Config } from "../config.js";
+import { isEmailDomainAllowed, type OidcSsoConfig } from "./oidc-sso.js";
 import { resolvePaperclipInstanceId } from "../home-paths.js";
 import {
   workspaceLoginHandoffPlugin,
@@ -48,6 +50,27 @@ type BetterAuthInstance = BetterAuthHandlerTarget & BetterAuthSessionResolver;
 
 const AUTH_COOKIE_PREFIX_FALLBACK = "default";
 const AUTH_COOKIE_PREFIX_INVALID_SEGMENTS_RE = /[^a-zA-Z0-9_-]+/g;
+
+/** One OpenID Connect provider with PKCE and verified ID tokens. */
+export function buildOidcSsoPlugin(sso: OidcSsoConfig, disableSignUp: boolean): BetterAuthPlugin {
+  return genericOAuth({
+    config: [
+      {
+        providerId: sso.providerId,
+        name: sso.displayName,
+        discoveryUrl: sso.discoveryUrl,
+        clientId: sso.clientId,
+        clientSecret: sso.clientSecret,
+        scopes: sso.scopes,
+        pkce: true,
+        requireIdTokenVerification: true,
+        // Mirror the instance sign-up policy: with sign-up closed, SSO only
+        // signs in people who already have an account (for example invited).
+        disableImplicitSignUp: disableSignUp,
+      },
+    ],
+  }) as BetterAuthPlugin;
+}
 
 export function legacyAccountIssuerForCreate(account: { providerId: string; issuer?: unknown }): string | null {
   if (typeof account.issuer === "string" && account.issuer.trim()) return account.issuer;
@@ -262,6 +285,30 @@ export function createBetterAuthInstance(db: Db, config: Config, trustedOrigins:
     publicUrl,
   });
 
+  const plugins: BetterAuthPlugin[] = [];
+  // Registered only for a managed workspace instance: the plugin is what makes
+  // `Open workspace` password-independent, and a control-plane instance that
+  // was never handed a workspace key must not expose the exchange at all.
+  if (resolveWorkspaceHandoffIdentity(config)) {
+    plugins.push(
+      workspaceLoginHandoffPlugin({
+        db,
+        // Re-resolved per exchange so a hot restart cannot keep validating
+        // against an origin the control plane has since republished.
+        resolveExpectedIdentity: () =>
+          resolveWorkspaceHandoffIdentity(config) ?? {
+            key: null,
+            instanceId: null,
+            executionWorkspaceId: null,
+            companyId: null,
+            origin: null,
+          },
+      }),
+    );
+  }
+  if (config.authOidcSso) plugins.push(buildOidcSsoPlugin(config.authOidcSso, config.authDisableSignUp));
+  const allowedEmailDomains = config.authAllowedEmailDomains ?? [];
+
   const authConfig = {
     baseURL: baseUrl,
     secret,
@@ -281,6 +328,12 @@ export function createBetterAuthInstance(db: Db, config: Config, trustedOrigins:
       },
     },
     databaseHooks: {
+      user: {
+        create: {
+          // Returning false makes Better Auth refuse the new account.
+          before: async (user: { email: string }) => isEmailDomainAllowed(user.email, allowedEmailDomains),
+        },
+      },
       account: {
         create: {
           before: async (account: { providerId: string; issuer?: unknown }) => ({
@@ -300,28 +353,7 @@ export function createBetterAuthInstance(db: Db, config: Config, trustedOrigins:
       override: process.env.PAPERCLIP_AUTH_RATE_LIMIT_ENABLED,
     }),
     advanced: buildBetterAuthAdvancedOptions({ disableSecureCookies }),
-    // Registered only for a managed workspace instance: the plugin is what makes
-    // `Open workspace` password-independent, and a control-plane instance that
-    // was never handed a workspace key must not expose the exchange at all.
-    ...(resolveWorkspaceHandoffIdentity(config)
-      ? {
-          plugins: [
-            workspaceLoginHandoffPlugin({
-              db,
-              // Re-resolved per exchange so a hot restart cannot keep validating
-              // against an origin the control plane has since republished.
-              resolveExpectedIdentity: () =>
-                resolveWorkspaceHandoffIdentity(config) ?? {
-                  key: null,
-                  instanceId: null,
-                  executionWorkspaceId: null,
-                  companyId: null,
-                  origin: null,
-                },
-            }),
-          ],
-        }
-      : {}),
+    ...(plugins.length > 0 ? { plugins } : {}),
   };
 
   if (!baseUrl) {

@@ -36,6 +36,8 @@ export type HealthStatus = {
   deploymentExposure?: "private" | "public";
   localAiLoginSupported?: boolean;
   hostedGoogleAiLoginSupported?: boolean;
+  /** Enterprise SSO sign-in option, when the operator configured one. */
+  sso?: { providerId: string; displayName: string } | null;
   authReady?: boolean;
   bootstrapStatus?: "ready" | "bootstrap_pending";
   bootstrapInviteActive?: boolean;

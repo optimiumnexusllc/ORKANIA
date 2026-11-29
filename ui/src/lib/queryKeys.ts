@@ -240,6 +240,7 @@ export const queryKeys = {
     installed: (companyId: string) =>
       ["team-catalog", "installed", companyId] as const,
   },
+  aiRegistry: (companyId: string) => ["ai-registry", companyId] as const,
   agents: {
     projectAccess: (id: string) => ["agents", "detail", id, "project-access"] as const,
     identity: (id: string) => ["agents", "identity", id] as const,

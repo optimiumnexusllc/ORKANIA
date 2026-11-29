@@ -1,5 +1,6 @@
 import { createAgentSetupProgressSchema, setAgentSetupChecklistSchema, updateAgentSetupItemSchema, finishAgentSetupSchema } from "@paperclipai/shared";
 import { catalogTeamInstallSchema, catalogTeamPreviewSchema, updateWorkspacePreferenceSchema, issueDocumentBatchQuerySchema } from "@paperclipai/shared";
+import { AI_ACT_ANNEX_III_AREAS, AI_RISK_LEVELS } from "@paperclipai/shared";
 import { MUSE_ASSET_VERSION, museStopBoundarySchema, museDetectorCleanupAttestationSchema, createGrokInvitationSchema, configureGrokRoutineSchema, verifyGrokRoutineSchema, recoverGrokRoutineSchema, pairGrokBindingSchema, stopGrokWorkSchema, retryGrokDeliverySchema, updateFastResponseSchema } from "@paperclipai/shared";
 import { slackTestMessageSchema, slackTestMessageResultSchema, slackManagerAuthorizationSchema, slackSetupOptionsSchema, slackManagedProvisionSchema, slackManagedResultSchema, slackRegistrationSchema, slackSetupActionSchema, slackInstallAuthorizationSchema, slackRegistrationStateSchema, slackAppConfigurationSchema, slackAvatarStateSchema, slackAccountStateSchema } from "@paperclipai/shared";
 import { experimentalApiMetadata } from "./experimental-api-metadata.js";
@@ -6622,6 +6623,48 @@ registry.registerPath({
     401: r.unauthorized,
     403: r.forbidden,
   },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/api/companies/{companyId}/ai-registry",
+  tags: ["activity"],
+  summary: "List the company's AI system registry (board only)",
+  description: "One entry per agent with its configuration and EU AI Act classification. Requires agents:read.",
+  request: { params: z.object({ companyId: z.string() }) },
+  responses: { 200: r.ok(), 401: r.unauthorized, 403: r.forbidden },
+});
+
+registry.registerPath({
+  method: "get",
+  path: "/api/companies/{companyId}/ai-registry.csv",
+  tags: ["activity"],
+  summary: "Export the AI system registry as CSV (board only)",
+  request: { params: z.object({ companyId: z.string() }) },
+  responses: {
+    200: { description: "AI system registry export", content: { "text/csv": { schema: z.string() } } },
+    401: r.unauthorized,
+    403: r.forbidden,
+  },
+});
+
+registry.registerPath({
+  method: "put",
+  path: "/api/companies/{companyId}/ai-registry/agents/{agentId}",
+  tags: ["activity"],
+  summary: "Set an agent's EU AI Act classification (board only)",
+  description: "High-risk classifications need an Annex III area and a human oversight description. Requires agents:configure.",
+  request: {
+    params: z.object({ companyId: z.string(), agentId: z.string() }),
+    body: jsonBody(z.object({
+      riskLevel: z.enum(AI_RISK_LEVELS),
+      annexIIIArea: z.enum(AI_ACT_ANNEX_III_AREAS).nullable().optional(),
+      purpose: z.string().max(500).optional(),
+      humanOversight: z.string().max(1000).optional(),
+      dataCategories: z.array(z.string().max(80)).max(20).optional(),
+    })),
+  },
+  responses: { 200: r.ok(), 400: r.badRequest, 401: r.unauthorized, 403: r.forbidden, 404: r.notFound },
 });
 
 registry.registerPath({

@@ -1000,6 +1000,9 @@ async function startServerWithDatabaseTeardown(
   // provider-limit Retry workers read it.
   const budgetResumeDelivery: BudgetResumeDelivery = {};
   const app = await createApp(db as any, {
+    sso: config.authOidcSso
+      ? { providerId: config.authOidcSso.providerId, displayName: config.authOidcSso.displayName }
+      : null,
     idleDeadlineOwners,
     budgetResumeDelivery,
     prepareIdleDatabaseBackup: idleDatabaseBackupEnabled

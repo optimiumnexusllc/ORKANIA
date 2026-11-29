@@ -126,6 +126,8 @@ const ACTIVITY_ROW_VERBS: Record<string, string> = {
   "company.reactivated": "reactivated",
   "company.budget_updated": "updated budget for",
   "audit.exported": "exported the agent audit log for",
+  "ai_registry.exported": "exported the AI system registry for",
+  "agent.ai_governance_classified": "updated the AI Act classification of",
   "tool_app.connected": "connected",
   "tool_app.oauth_connected": "connected credentials for",
   "tool_app.oauth_failed": "failed to connect credentials for",

@@ -1,4 +1,5 @@
 import { validateManagedCloudBootstrapPrerequisites, validateManagedCloudPrerequisites } from "./managed-cloud-prerequisites.js";
+import { resolveAllowedEmailDomains, resolveOidcSsoConfig, type OidcSsoConfig } from "./auth/oidc-sso.js";
 import { readConfigFile, resolveDeploymentMode } from "./config-file.js";
 import { isCloudManagedInstance } from "./services/cloud-instance.js";
 import { StartupRefusalError } from "./startup-refusals.js";
@@ -74,6 +75,10 @@ export interface Config extends StorageConfig {
   authPublicBaseUrl: string | undefined;
   chatWebhookPublicBaseUrl: string | undefined;
   authDisableSignUp: boolean;
+  /** Enterprise SSO (one OIDC provider); absent or null when not configured. */
+  authOidcSso?: OidcSsoConfig | null;
+  /** When non-empty, only these email domains can create accounts. */
+  authAllowedEmailDomains?: string[];
   databaseMode: DatabaseMode;
   databaseUrl: string | undefined;
   databaseMigrationUrl: string | undefined;
@@ -385,6 +390,8 @@ export function loadConfig(override?: PaperclipConfig | null): Config {
       process.env.PAPERCLIP_CHAT_WEBHOOK_PUBLIC_URL,
     ),
     authDisableSignUp,
+    authOidcSso: resolveOidcSsoConfig(),
+    authAllowedEmailDomains: resolveAllowedEmailDomains(),
     databaseMode: fileDatabaseMode,
     databaseUrl: process.env.DATABASE_URL ?? fileDbUrl,
     databaseMigrationUrl: process.env.DATABASE_MIGRATION_URL,

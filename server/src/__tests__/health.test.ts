@@ -398,6 +398,7 @@ describe("GET /health", () => {
       deploymentExposure: "public",
       localAiLoginSupported: false,
       hostedGoogleAiLoginSupported: true,
+      sso: null,
       commit: testServerInfo.git.fullSha,
       bootstrapStatus: "ready",
       bootstrapInviteActive: false,
@@ -418,6 +419,34 @@ describe("GET /health", () => {
         },
       ],
     });
+  });
+
+  it("tells anonymous visitors which SSO provider to offer, and nothing secret", async () => {
+    const devServerStatus = await import("../dev-server-status.js");
+    vi.spyOn(devServerStatus, "readPersistedDevServerStatus").mockReturnValue(null);
+    const { healthRoutes } = await import("../routes/health.js");
+    const db = {
+      execute: vi.fn().mockResolvedValue([{ "?column?": 1 }]),
+      select: vi.fn(() => ({ from: vi.fn(() => ({ where: vi.fn().mockResolvedValue([{ count: 1 }]) })) })),
+    } as unknown as Db;
+    const app = express();
+    app.use((req, _res, next) => {
+      (req as any).actor = { type: "none", source: "none" };
+      next();
+    });
+    app.use("/health", healthRoutes(db, {
+      deploymentMode: "authenticated",
+      deploymentExposure: "public",
+      authReady: true,
+      companyDeletionEnabled: false,
+      serverInfo: testServerInfo,
+      sso: { providerId: "sso", displayName: "Microsoft Entra ID" },
+    }));
+
+    const res = await request(app).get("/health");
+
+    expect(res.body.sso).toEqual({ providerId: "sso", displayName: "Microsoft Entra ID" });
+    expect(JSON.stringify(res.body)).not.toMatch(/clientSecret|client_secret|issuer/i);
   });
 
   it("redacts detailed metadata for anonymous requests in authenticated mode", async () => {
@@ -457,6 +486,7 @@ describe("GET /health", () => {
       deploymentExposure: "public",
       localAiLoginSupported: false,
       hostedGoogleAiLoginSupported: true,
+      sso: null,
       commit: testServerInfo.git.fullSha,
       bootstrapStatus: "ready",
       bootstrapInviteActive: false,
@@ -497,6 +527,7 @@ describe("GET /health", () => {
       deploymentExposure: "public",
       localAiLoginSupported: false,
       hostedGoogleAiLoginSupported: true,
+      sso: null,
       commit: testServerInfo.git.fullSha,
       bootstrapStatus: "ready",
       bootstrapInviteActive: false,

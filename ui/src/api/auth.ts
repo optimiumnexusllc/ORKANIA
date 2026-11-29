@@ -190,6 +190,22 @@ export const authApi = {
     await authPost("/sign-up/email", input);
   },
 
+  /**
+   * Start enterprise SSO. Returns the identity provider URL to navigate to;
+   * the provider redirects back to `callbackURL` once the person signs in.
+   */
+  startSso: async (input: { providerId: string; callbackURL: string }): Promise<string> => {
+    // Better Auth registers generic OIDC providers as social providers.
+    const payload = await authPost("/sign-in/social", {
+      provider: input.providerId,
+      callbackURL: input.callbackURL,
+      errorCallbackURL: "/auth?sso=failed",
+    });
+    const url = payload && typeof payload === "object" ? (payload as { url?: unknown }).url : null;
+    if (typeof url !== "string" || !url) throw new Error("Single sign-on is not available right now.");
+    return url;
+  },
+
   getProfile: async (): Promise<CurrentUserProfile> => {
     const res = await fetch("/api/auth/profile", {
       credentials: "include",

@@ -131,6 +131,8 @@ export function healthRoutes(
     databaseBackupHealth?: InspectDatabaseBackupHealthOptions;
     runtimeEnv?: CloudInstanceEnv;
     isWarmStandby?: () => boolean;
+    /** Public sign-in option for enterprise SSO; never includes secrets. */
+    sso?: { providerId: string; displayName: string } | null;
   } = {
     deploymentMode: "local_trusted",
     deploymentExposure: "private",
@@ -415,6 +417,7 @@ export function healthRoutes(
         deploymentExposure: opts.deploymentExposure,
         localAiLoginSupported: supportsLocalAiLogin(opts),
         hostedGoogleAiLoginSupported: supportsHostedGoogleAiLogin(opts),
+        sso: opts.sso ?? null,
         commit,
         bootstrapStatus,
         bootstrapInviteActive,
@@ -440,6 +443,7 @@ export function healthRoutes(
       deploymentExposure: opts.deploymentExposure,
       localAiLoginSupported: supportsLocalAiLogin(opts),
       hostedGoogleAiLoginSupported: supportsHostedGoogleAiLogin(opts),
+      sso: opts.sso ?? null,
       authReady: opts.authReady,
       bootstrapStatus,
       bootstrapInviteActive,

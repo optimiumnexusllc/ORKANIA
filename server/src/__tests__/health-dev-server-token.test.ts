@@ -108,6 +108,7 @@ describe("GET /health dev-server supervisor access", () => {
         deploymentExposure: "private",
         localAiLoginSupported: true,
         hostedGoogleAiLoginSupported: true,
+        sso: null,
         commit: null,
         bootstrapStatus: "ready",
         bootstrapInviteActive: false,
