@@ -1,5 +1,6 @@
 import { validateManagedCloudBootstrapPrerequisites, validateManagedCloudPrerequisites } from "./managed-cloud-prerequisites.js";
 import { resolveAllowedEmailDomains, resolveOidcSsoConfig, type OidcSsoConfig } from "./auth/oidc-sso.js";
+import { resolveBillingConfig, type BillingConfig } from "./billing/config.js";
 import { readConfigFile, resolveDeploymentMode } from "./config-file.js";
 import { isCloudManagedInstance } from "./services/cloud-instance.js";
 import { StartupRefusalError } from "./startup-refusals.js";
@@ -79,6 +80,8 @@ export interface Config extends StorageConfig {
   authOidcSso?: OidcSsoConfig | null;
   /** When non-empty, only these email domains can create accounts. */
   authAllowedEmailDomains?: string[];
+  /** Stripe SaaS billing; null when not configured. */
+  billing?: BillingConfig | null;
   databaseMode: DatabaseMode;
   databaseUrl: string | undefined;
   databaseMigrationUrl: string | undefined;
@@ -392,6 +395,7 @@ export function loadConfig(override?: PaperclipConfig | null): Config {
     authDisableSignUp,
     authOidcSso: resolveOidcSsoConfig(),
     authAllowedEmailDomains: resolveAllowedEmailDomains(),
+    billing: resolveBillingConfig(),
     databaseMode: fileDatabaseMode,
     databaseUrl: process.env.DATABASE_URL ?? fileDbUrl,
     databaseMigrationUrl: process.env.DATABASE_MIGRATION_URL,

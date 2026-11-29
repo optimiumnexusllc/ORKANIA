@@ -1,0 +1,52 @@
+{
+  "plans": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "description": "For a first AI team in one department.",
+      "monthlyPriceCents": 4900,
+      "currency": "usd",
+      "aiUsageMarkupPercent": 25,
+      "highlights": ["All industry team templates", "AI registry and ROI report", "Email support"],
+      "stripePriceId": "price_REPLACE_starter_monthly",
+      "stripeUsagePriceId": "price_REPLACE_ai_usage_25",
+      "contactUrl": null
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "description": "For companies running agents across several teams.",
+      "monthlyPriceCents": 19900,
+      "currency": "usd",
+      "aiUsageMarkupPercent": 15,
+      "highlights": ["Everything in Starter", "Priority email support", "Lower AI usage markup"],
+      "stripePriceId": "price_REPLACE_pro_monthly",
+      "stripeUsagePriceId": "price_REPLACE_ai_usage_15",
+      "contactUrl": null
+    },
+    {
+      "id": "business",
+      "name": "Business",
+      "description": "For regulated or multi-entity organizations.",
+      "monthlyPriceCents": 79900,
+      "currency": "usd",
+      "aiUsageMarkupPercent": 10,
+      "highlights": ["Everything in Pro", "Onboarding session", "Compliance review of your AI registry"],
+      "stripePriceId": "price_REPLACE_business_monthly",
+      "stripeUsagePriceId": "price_REPLACE_ai_usage_10",
+      "contactUrl": null
+    },
+    {
+      "id": "enterprise",
+      "name": "Enterprise",
+      "description": "On-premise or dedicated deployment, custom contract and SLA.",
+      "monthlyPriceCents": null,
+      "currency": "usd",
+      "aiUsageMarkupPercent": null,
+      "highlights": ["Dedicated or on-premise deployment", "Custom SLA and DPA", "Invoice billing"],
+      "stripePriceId": null,
+      "stripeUsagePriceId": null,
+      "contactUrl": "mailto:sales@example.com"
+    }
+  ]
+}

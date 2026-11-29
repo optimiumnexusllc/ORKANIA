@@ -6678,6 +6678,47 @@ registry.registerPath({
 });
 
 registry.registerPath({
+  method: "get",
+  path: "/api/companies/{companyId}/billing",
+  tags: ["companies"],
+  summary: "Read the company's subscription, access state and plan catalog (board only)",
+  description: "Returns { enabled: false } when the deployment has not configured Stripe billing.",
+  request: { params: z.object({ companyId: z.string() }) },
+  responses: { 200: r.ok(), 401: r.unauthorized, 403: r.forbidden, 404: r.notFound },
+});
+
+registry.registerPath({
+  method: "post",
+  path: "/api/companies/{companyId}/billing/checkout",
+  tags: ["companies"],
+  summary: "Start a Stripe Checkout session for a plan (company owners and admins)",
+  request: {
+    params: z.object({ companyId: z.string() }),
+    body: jsonBody(z.object({ planId: z.string().max(40) })),
+  },
+  responses: { 200: r.ok(), 400: r.badRequest, 401: r.unauthorized, 403: r.forbidden, 409: r.conflict, 422: r.unprocessable },
+});
+
+registry.registerPath({
+  method: "post",
+  path: "/api/companies/{companyId}/billing/portal",
+  tags: ["companies"],
+  summary: "Open the Stripe billing portal (company owners and admins)",
+  request: { params: z.object({ companyId: z.string() }) },
+  responses: { 200: r.ok(), 400: r.badRequest, 401: r.unauthorized, 403: r.forbidden, 422: r.unprocessable },
+});
+
+registry.registerPath({
+  method: "post",
+  path: "/api/billing/stripe/webhook",
+  tags: ["companies"],
+  summary: "Stripe webhook receiver",
+  description: "Authenticated by the Stripe-Signature header, not a session. Updates subscription state.",
+  request: { body: jsonBody(z.object({ id: z.string(), type: z.string(), created: z.number() }).passthrough()) },
+  responses: { 200: r.ok(), 400: r.badRequest, 404: r.notFound },
+});
+
+registry.registerPath({
   method: "post",
   path: "/api/companies/{companyId}/activity",
   tags: ["activity"],

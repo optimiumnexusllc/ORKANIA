@@ -147,6 +147,7 @@ import { initializeCloudRuntimeConfig } from "./services/cloud-runtime-config.js
 import { loadCloudBootstrapConfig, loadConfig, type Config } from "./config.js";
 import { logger } from "./middleware/logger.js";
 import { startEventLoopStallMonitor } from "./event-loop-stall-monitor.js";
+import { startBillingLoop } from "./billing/loop.js";
 import { setStartupQueuedRunPassPending, setStartupRecoveryPhase } from "./startup-recovery-state.js";
 import { startupTimeline } from "./startup-timeline.js";
 import {
@@ -1003,6 +1004,7 @@ async function startServerWithDatabaseTeardown(
     sso: config.authOidcSso
       ? { providerId: config.authOidcSso.providerId, displayName: config.authOidcSso.displayName }
       : null,
+    billing: config.billing ?? null,
     idleDeadlineOwners,
     budgetResumeDelivery,
     prepareIdleDatabaseBackup: idleDatabaseBackupEnabled
@@ -1049,6 +1051,7 @@ async function startServerWithDatabaseTeardown(
   });
   
   startupTimeline.mark("app_created");
+  if (config.billing) startBillingLoop(db as any, config.billing);
   if (listenPort !== requestedListenPort) {
     logger.warn(`Requested port is busy; using next free port (requestedPort=${requestedListenPort}, selectedPort=${listenPort})`);
   }

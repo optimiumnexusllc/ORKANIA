@@ -128,6 +128,7 @@ const CompanySkills = lazy(() => import("./pages/CompanySkills").then((module) =
 const LegalPage = lazy(() => import("./pages/Legal").then((module) => ({ default: module.LegalPage })));
 const AiRegistry = lazy(() => import("./pages/AiRegistry").then((module) => ({ default: module.AiRegistry })));
 const Roi = lazy(() => import("./pages/Roi").then((module) => ({ default: module.Roi })));
+const Billing = lazy(() => import("./pages/Billing").then((module) => ({ default: module.Billing })));
 const TeamCatalog = lazy(() => import("./pages/TeamCatalog").then((module) => ({ default: module.TeamCatalog })));
 const SkillSources = lazy(() => import("./pages/SkillSources").then((module) => ({ default: module.SkillSources })));
 const SkillStudio = lazy(() => import("./pages/SkillStudio").then((module) => ({ default: module.SkillStudio })));
@@ -287,6 +288,7 @@ function boardRoutes(streamlinedUiEnabled: boolean, combinedInboxTasksEnabled: b
       <Route path="teams-catalog/*" element={<TeamCatalog />} />
       <Route path="ai-registry" element={<AiRegistry />} />
       <Route path="roi" element={<Roi />} />
+      <Route path="billing" element={<Billing />} />
       <Route path="skills/sources" element={<SkillSources />} />
       <Route path="skills/sources/:sourceId" element={<SkillSources />} />
       <Route path="skills/studio" element={streamlinedUiEnabled ? <CompanySkills collectionView="authored" /> : <SkillStudio />} />
