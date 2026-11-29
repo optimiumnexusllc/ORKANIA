@@ -1,5 +1,6 @@
 import { importProviderDailyCosts } from "../services/provider-billing-import.js";
-import { subscriptionPriceSchema, mergeSubscriptionsSchema } from "@paperclipai/shared";
+import { subscriptionPriceSchema, mergeSubscriptionsSchema, roiQuerySchema } from "@paperclipai/shared";
+import { roiService } from "../services/roi.js";
 import { subscriptionService } from "../services/subscriptions.js";
 import { subscriptionCostReport } from "../services/subscription-report.js";
 import { refreshCompanySubscriptions } from "../services/subscription-refresh.js";
@@ -79,6 +80,7 @@ export function costRoutes(
     cancelWorkForScope: heartbeat.cancelBudgetScopeWork,
   };
   const costs = costService(db, budgetHooks);
+  const roi = roiService(db);
   const finance = financeService(db);
   const budgets = budgetService(db, budgetHooks);
   const companies = companyService(db);
@@ -228,6 +230,16 @@ export function costRoutes(
     const range = parseCostDateRange(req.query);
     const summary = await costs.summary(companyId, range);
     res.json(summary);
+  });
+
+  router.get("/companies/:companyId/costs/roi", async (req, res) => {
+    const companyId = req.params.companyId as string;
+    assertBoard(req);
+    assertCompanyAccess(req, companyId);
+    if (!(await assertCompanyCostReadAllowed(req, res, companyId))) return;
+    const parsed = roiQuerySchema.safeParse(req.query);
+    if (!parsed.success) throw badRequest("Invalid ROI query", parsed.error.issues);
+    res.json(await roi.get(companyId, parsed.data));
   });
 
   router.get("/issues/:id/cost-summary", async (req, res) => {

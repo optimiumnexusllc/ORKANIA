@@ -1,3 +1,4 @@
+import type { RoiSummary } from "@paperclipai/shared";
 import type {
   CostSummary,
   CostDataQualityReport,
@@ -26,6 +27,11 @@ function dateParams(from?: string, to?: string): string {
 }
 
 export const costsApi = {
+  /** Agent ROI; minutesPerTask and hourlyRateCents are the caller's stated assumptions. */
+  roi: (companyId: string, query: { days: number; minutesPerTask: number; hourlyRateCents: number }) =>
+    api.get<RoiSummary>(
+      `/companies/${companyId}/costs/roi?days=${query.days}&minutesPerTask=${query.minutesPerTask}&hourlyRateCents=${query.hourlyRateCents}`,
+    ),
   dataQuality: (companyId: string, from?: string, to?: string) =>
     api.get<CostDataQualityReport>(`/companies/${companyId}/costs/data-quality${dateParams(from, to)}`),
   retryAccounting: (companyId: string, runId: string) =>
