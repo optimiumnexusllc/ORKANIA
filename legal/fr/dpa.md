@@ -2,7 +2,7 @@
 
 > **Modèle.** À faire relire par un avocat avant publication. Les champs **[À COMPLÉTER]** doivent être renseignés.
 
-Le présent accord de traitement des données (l'« **Accord** ») fait partie des Conditions générales d'utilisation d'ORKANIA conclues entre le Client (le « **Responsable de traitement** ») et Optimium Nexus LLC (le « **Sous-traitant** »). Il s'applique lorsque le Sous-traitant traite des Données Personnelles pour le compte du Responsable de traitement, conformément à l'article 28 du règlement (UE) 2016/679 (le « **RGPD** »).
+Le présent accord de traitement des données (l'« **Accord** ») fait partie des Conditions générales d'utilisation d'ORKANIA conclues entre le Client (le « **Responsable de traitement** ») et Optimium Nexus, LLC (le « **Sous-traitant** »). Il s'applique lorsque le Sous-traitant traite des Données Personnelles pour le compte du Responsable de traitement, conformément à l'article 28 du règlement (UE) 2016/679 (le « **RGPD** »).
 
 ## 1. Définitions
 
@@ -51,7 +51,7 @@ Lorsque des Données Personnelles soumises au RGPD sont transférées vers un pa
 - module 2 (responsable de traitement vers sous-traitant) entre le Responsable de traitement et le Sous-traitant ;
 - module 3 (sous-traitant vers sous-traitant) entre le Sous-traitant et ses sous-traitants ultérieurs, le cas échéant.
 
-Pour ces clauses : la clause d'adhésion facultative (clause 7) s'applique ; l'option 2 de la clause 9 (autorisation générale) s'applique avec le délai de l'article 4.2 ; la mention facultative de la clause 11 ne s'applique pas ; le droit applicable de la clause 17 est celui de [À COMPLÉTER : un État membre de l'UE, par ex. l'Irlande ou la France] ; les juridictions de la clause 18 sont celles de cet État membre. Les annexes I et II des clauses sont complétées par l'article 2 et l'annexe 2 du présent Accord. Pour les transferts depuis le Royaume-Uni et la Suisse, l'addendum britannique et les adaptations suisses s'appliquent si nécessaire.
+Pour ces clauses : la clause d'adhésion facultative (clause 7) s'applique ; l'option 2 de la clause 9 (autorisation générale) s'applique avec le délai de l'article 4.2 ; la mention facultative de la clause 11 ne s'applique pas ; le droit applicable de la clause 17 est le droit irlandais ; les juridictions de la clause 18 sont celles d'Irlande. Les annexes I et II des clauses sont complétées par l'article 2 et l'annexe 2 du présent Accord. Pour les transferts depuis le Royaume-Uni et la Suisse, l'addendum britannique et les adaptations suisses s'appliquent si nécessaire. Les transferts depuis d'autres pays suivent l'[Addendum international sur la protection des données](international.md).
 
 ## 6. Violations de données personnelles
 
@@ -74,7 +74,7 @@ La responsabilité au titre du présent Accord est soumise à la limitation de r
 ## Annexe 1 : Parties
 
 **Responsable de traitement :** le Client désigné dans le compte ou le bon de commande. Contact : l'administrateur du compte.
-**Sous-traitant :** Optimium Nexus LLC, [À COMPLÉTER : adresse]. Contact : [À COMPLÉTER : e-mail confidentialité].
+**Sous-traitant :** Optimium Nexus, LLC, 251 Little Falls Drive, Wilmington, DE 19808, États-Unis. Contact : [À COMPLÉTER : e-mail confidentialité].
 
 ## Annexe 2 : Mesures techniques et organisationnelles
 

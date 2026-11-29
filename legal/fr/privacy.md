@@ -4,7 +4,7 @@
 
 **Date d'entrée en vigueur :** [À COMPLÉTER]
 
-Cette politique explique comment Optimium Nexus LLC (« **nous** ») traite les données personnelles dans le cadre du site et du Service hébergé ORKANIA.
+Cette politique explique comment Optimium Nexus, LLC (« **nous** ») traite les données personnelles dans le cadre du site et du Service hébergé ORKANIA.
 
 ## 1. Deux rôles
 
@@ -13,7 +13,7 @@ Cette politique explique comment Optimium Nexus LLC (« **nous** ») traite les 
 
 ## 2. Qui sommes-nous
 
-**Responsable de traitement :** Optimium Nexus LLC, [À COMPLÉTER : adresse du siège].
+**Responsable de traitement :** Optimium Nexus, LLC, 251 Little Falls Drive, Wilmington, DE 19808, États-Unis.
 **Contact confidentialité :** [À COMPLÉTER : e-mail]
 **Représentant dans l'UE (article 27 du RGPD) :** [À COMPLÉTER : nom et adresse du représentant établi dans l'UE]
 **Délégué à la protection des données :** [À COMPLÉTER, s'il est désigné]
@@ -41,7 +41,7 @@ Nous partageons des données avec des prestataires agissant sur nos instructions
 
 ## 6. Transferts internationaux
 
-Nous sommes établis aux États-Unis. Lorsque des données personnelles de l'Espace économique européen, du Royaume-Uni ou de Suisse sont transférées vers les États-Unis ou un autre pays sans décision d'adéquation, nous nous appuyons sur les clauses contractuelles types de la Commission européenne (décision (UE) 2021/914) et, le cas échéant, sur [À COMPLÉTER : le Data Privacy Framework UE–États-Unis si Optimium Nexus est certifiée], avec des mesures complémentaires si nécessaire.
+Nous sommes établis aux États-Unis. Lorsque des données personnelles de l'Espace économique européen, du Royaume-Uni ou de Suisse sont transférées vers les États-Unis ou un autre pays sans décision d'adéquation, nous nous appuyons sur les clauses contractuelles types de la Commission européenne (décision (UE) 2021/914) et, le cas échéant, sur [À COMPLÉTER : le Data Privacy Framework UE–États-Unis si Optimium Nexus est certifiée], avec des mesures complémentaires si nécessaire. Les règles propres aux autres régions, dont les États-Unis, le Canada, l'Afrique, l'Asie-Pacifique et l'Amérique latine, figurent dans l'[Addendum international sur la protection des données](international.md).
 
 ## 7. Vos droits
 

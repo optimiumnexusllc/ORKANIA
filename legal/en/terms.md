@@ -3,7 +3,7 @@
 > **Template.** Review by qualified counsel before publication. Fields marked **[TO COMPLETE]** must be filled in.
 
 **Effective date:** [TO COMPLETE]
-**Provider:** Optimium Nexus LLC, a limited liability company organized under the laws of the State of [TO COMPLETE], registered office [TO COMPLETE] ("**Optimium Nexus**", "**we**").
+**Provider:** Optimium Nexus, LLC, a Delaware limited liability company (Delaware file number 10548558), registered office 251 Little Falls Drive, Wilmington, DE 19808, United States ("**Optimium Nexus**", "**we**").
 **Contact:** [TO COMPLETE: legal@ email]
 
 These Terms of Service ("**Terms**") govern access to and use of the ORKANIA hosted platform, its applications, APIs and related services (the "**Service**") by the organization that accepts them ("**Customer**", "**you**"). The Service is offered to businesses only. It is not offered to consumers.
@@ -52,7 +52,7 @@ By creating an account, signing an order form, or using the Service, you accept 
 
 6.2 Customer retains all rights in Customer Data. Customer grants us a limited right to host, process and transmit Customer Data only to provide, secure and support the Service and as instructed by Customer.
 
-6.3 Where we process personal data on Customer's behalf, the [Data Processing Agreement](dpa.md) applies and forms part of these Terms.
+6.3 Where we process personal data on Customer's behalf, the [Data Processing Agreement](dpa.md) and the [International Data Protection Addendum](international.md) apply and form part of these Terms.
 
 6.4 **Export and deletion.** Customer can export its data during the subscription. After termination, Customer Data is available for export for 30 days, then deleted from active systems within a further 30 days and from backups within [TO COMPLETE: e.g. 90] days, unless law requires retention.
 
@@ -120,7 +120,7 @@ We maintain the technical and organizational measures described in the DPA. Cust
 
 ## 16. General
 
-16.1 **Governing law and venue.** These Terms are governed by the laws of the State of [TO COMPLETE], excluding its conflict-of-law rules. The courts of [TO COMPLETE] have exclusive jurisdiction. Mandatory provisions of the law of the Customer's country continue to apply where they cannot be excluded.
+16.1 **Governing law and venue.** These Terms are governed by the laws of the State of Delaware, United States, excluding its conflict-of-law rules. The state and federal courts located in the State of Delaware have exclusive jurisdiction. Mandatory provisions of the law of the Customer's country continue to apply where they cannot be excluded. The United Nations Convention on Contracts for the International Sale of Goods does not apply.
 
 16.2 **Export and sanctions.** Customer does not use the Service in violation of applicable export control or sanctions laws.
 
@@ -132,4 +132,4 @@ We maintain the technical and organizational measures described in the DPA. Cust
 
 16.6 **Entire agreement.** These Terms, the DPA, the Acceptable Use Policy and any order form are the entire agreement on their subject. If a provision is unenforceable, the rest remains in force.
 
-16.7 **Language.** These Terms are available in English and French. If they conflict, the [TO COMPLETE: English] version prevails.
+16.7 **Language.** These Terms are available in English and French. If they conflict, the English version prevails.

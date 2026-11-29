@@ -3,7 +3,7 @@
 > **Modèle.** À faire relire par un avocat avant publication. Les champs **[À COMPLÉTER]** doivent être renseignés.
 
 **Date d'entrée en vigueur :** [À COMPLÉTER]
-**Prestataire :** Optimium Nexus LLC, société à responsabilité limitée constituée selon le droit de l'État de [À COMPLÉTER], siège [À COMPLÉTER] (« **Optimium Nexus** », « **nous** »).
+**Prestataire :** Optimium Nexus, LLC, société à responsabilité limitée de droit du Delaware (numéro de dossier au Delaware 10548558), siège 251 Little Falls Drive, Wilmington, DE 19808, États-Unis (« **Optimium Nexus** », « **nous** »).
 **Contact :** [À COMPLÉTER : e-mail juridique]
 
 Les présentes conditions générales (les « **Conditions** ») régissent l'accès et l'utilisation de la plateforme hébergée ORKANIA, de ses applications, API et services associés (le « **Service** ») par l'organisation qui les accepte (le « **Client** », « **vous** »). Le Service est réservé aux professionnels. Il n'est pas proposé aux consommateurs.
@@ -52,7 +52,7 @@ En créant un compte, en signant un bon de commande ou en utilisant le Service, 
 
 6.2 Le Client conserve tous ses droits sur les Données Client. Il nous accorde un droit limité d'héberger, traiter et transmettre les Données Client uniquement pour fournir, sécuriser et assister le Service, et selon ses instructions.
 
-6.3 Lorsque nous traitons des données personnelles pour le compte du Client, l'[Accord de traitement des données](dpa.md) s'applique et fait partie des Conditions.
+6.3 Lorsque nous traitons des données personnelles pour le compte du Client, l'[Accord de traitement des données](dpa.md) et l'[Addendum international sur la protection des données](international.md) s'appliquent et font partie des Conditions.
 
 6.4 **Export et suppression.** Le Client peut exporter ses données pendant l'abonnement. Après la résiliation, les Données Client restent exportables pendant 30 jours, puis sont supprimées des systèmes actifs dans un nouveau délai de 30 jours et des sauvegardes dans un délai de [À COMPLÉTER : par ex. 90] jours, sauf obligation légale de conservation.
 
@@ -120,7 +120,7 @@ Nous appliquons les mesures techniques et organisationnelles décrites dans l'Ac
 
 ## 16. Dispositions générales
 
-16.1 **Droit applicable et juridiction.** Les Conditions sont régies par le droit de l'État de [À COMPLÉTER], à l'exclusion de ses règles de conflit de lois. Les tribunaux de [À COMPLÉTER] sont seuls compétents. Les dispositions impératives du droit du pays du Client continuent de s'appliquer lorsqu'elles ne peuvent être écartées.
+16.1 **Droit applicable et juridiction.** Les Conditions sont régies par le droit de l'État du Delaware (États-Unis), à l'exclusion de ses règles de conflit de lois. Les juridictions étatiques et fédérales situées dans l'État du Delaware sont seules compétentes. Les dispositions impératives du droit du pays du Client continuent de s'appliquer lorsqu'elles ne peuvent être écartées. La Convention des Nations unies sur les contrats de vente internationale de marchandises ne s'applique pas.
 
 16.2 **Export et sanctions.** Le Client n'utilise pas le Service en violation des lois applicables sur le contrôle des exportations ou les sanctions.
 
@@ -132,4 +132,4 @@ Nous appliquons les mesures techniques et organisationnelles décrites dans l'Ac
 
 16.6 **Intégralité.** Les Conditions, l'Accord de traitement des données, la Politique d'usage acceptable et tout bon de commande constituent l'intégralité de l'accord sur leur objet. Si une stipulation est inapplicable, les autres restent en vigueur.
 
-16.7 **Langue.** Les Conditions existent en anglais et en français. En cas de contradiction, la version [À COMPLÉTER : anglaise] prévaut.
+16.7 **Langue.** Les Conditions existent en anglais et en français. En cas de contradiction, la version anglaise prévaut.

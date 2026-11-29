@@ -15,6 +15,7 @@ export const LEGAL_DOCUMENTS = [
   { slug: "terms", en: "Terms of Service", fr: "Conditions d'utilisation" },
   { slug: "privacy", en: "Privacy Policy", fr: "Confidentialité" },
   { slug: "dpa", en: "Data Processing Agreement", fr: "Traitement des données" },
+  { slug: "international", en: "International Addendum", fr: "Addendum international" },
   { slug: "subprocessors", en: "Sub-processors", fr: "Sous-traitants" },
   { slug: "acceptable-use", en: "Acceptable Use", fr: "Usage acceptable" },
   { slug: "cookies", en: "Cookies", fr: "Cookies" },

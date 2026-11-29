@@ -4,7 +4,7 @@
 
 **Effective date:** [TO COMPLETE]
 
-This policy explains how Optimium Nexus LLC ("**we**") handles personal data in connection with the ORKANIA website and hosted Service.
+This policy explains how Optimium Nexus, LLC ("**we**") handles personal data in connection with the ORKANIA website and hosted Service.
 
 ## 1. Two roles
 
@@ -13,7 +13,7 @@ This policy explains how Optimium Nexus LLC ("**we**") handles personal data in 
 
 ## 2. Who we are
 
-**Controller:** Optimium Nexus LLC, [TO COMPLETE: registered address].
+**Controller:** Optimium Nexus, LLC, 251 Little Falls Drive, Wilmington, DE 19808, United States.
 **Privacy contact:** [TO COMPLETE: privacy@ email].
 **EU representative (GDPR Article 27):** [TO COMPLETE: name and address of the representative established in the EU].
 **Data protection officer:** [TO COMPLETE, if appointed].
@@ -41,7 +41,7 @@ We share personal data with service providers acting on our instructions (hostin
 
 ## 6. International transfers
 
-We are established in the United States. When personal data from the European Economic Area, the United Kingdom or Switzerland is transferred to the United States or another country without an adequacy decision, we rely on the European Commission's Standard Contractual Clauses (Decision (EU) 2021/914) and, where applicable, [TO COMPLETE: the EU-U.S. Data Privacy Framework if Optimium Nexus is certified], with supplementary measures where needed.
+We are established in the United States. When personal data from the European Economic Area, the United Kingdom or Switzerland is transferred to the United States or another country without an adequacy decision, we rely on the European Commission's Standard Contractual Clauses (Decision (EU) 2021/914) and, where applicable, [TO COMPLETE: the EU-U.S. Data Privacy Framework if Optimium Nexus is certified], with supplementary measures where needed. Country-specific rules for other regions, including the United States, Canada, Africa, Asia-Pacific and Latin America, are in the [International Data Protection Addendum](international.md).
 
 ## 7. Your rights
 

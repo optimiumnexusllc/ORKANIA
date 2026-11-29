@@ -2,7 +2,7 @@
 
 > **Template.** Review by qualified counsel before publication. Fields marked **[TO COMPLETE]** must be filled in.
 
-This Data Processing Agreement ("**DPA**") forms part of the ORKANIA Terms of Service between the Customer ("**Controller**") and Optimium Nexus LLC ("**Processor**"). It applies when the Processor processes Personal Data on the Controller's behalf, and it reflects Article 28 of Regulation (EU) 2016/679 ("**GDPR**").
+This Data Processing Agreement ("**DPA**") forms part of the ORKANIA Terms of Service between the Customer ("**Controller**") and Optimium Nexus, LLC ("**Processor**"). It applies when the Processor processes Personal Data on the Controller's behalf, and it reflects Article 28 of Regulation (EU) 2016/679 ("**GDPR**").
 
 ## 1. Definitions
 
@@ -51,7 +51,7 @@ Where Personal Data subject to the GDPR is transferred to a country without an a
 - Module 2 (controller to processor) between the Controller and the Processor;
 - Module 3 (processor to processor) between the Processor and its sub-processors, where applicable.
 
-For the Clauses: the optional docking clause (Clause 7) applies; Clause 9 option 2 (general authorization) applies with the notice period in Section 4.2; the optional language in Clause 11 does not apply; Clause 17 governing law is the law of [TO COMPLETE: an EU Member State, e.g. Ireland or France]; Clause 18 courts are those of that Member State. Annexes I and II of the Clauses are completed by Section 2 and Annex 2 of this DPA. For UK and Swiss transfers, the UK Addendum and the Swiss amendments apply as needed.
+For the Clauses: the optional docking clause (Clause 7) applies; Clause 9 option 2 (general authorization) applies with the notice period in Section 4.2; the optional language in Clause 11 does not apply; Clause 17 governing law is the law of Ireland; Clause 18 courts are those of Ireland. Annexes I and II of the Clauses are completed by Section 2 and Annex 2 of this DPA. For UK and Swiss transfers, the UK Addendum and the Swiss amendments apply as needed. Transfers from other countries follow the [International Data Protection Addendum](international.md).
 
 ## 6. Personal data breaches
 
@@ -74,7 +74,7 @@ Liability under this DPA is subject to the limitation of liability in the Terms,
 ## Annex 1: Parties
 
 **Controller:** the Customer named in the account or order form. Contact: the account administrator.
-**Processor:** Optimium Nexus LLC, [TO COMPLETE: address]. Contact: [TO COMPLETE: privacy@ email].
+**Processor:** Optimium Nexus, LLC, 251 Little Falls Drive, Wilmington, DE 19808, United States. Contact: [TO COMPLETE: privacy@ email].
 
 ## Annex 2: Technical and organizational measures
 
