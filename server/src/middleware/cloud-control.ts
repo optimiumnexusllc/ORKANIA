@@ -80,7 +80,7 @@ export function cloudControlMiddleware(): RequestHandler {
     req.actor = {
       type: "board",
       userId: "paperclip-cloud",
-      userName: "Paperclip Cloud",
+      userName: "Orkania Cloud",
       userEmail: null,
       isInstanceAdmin: true,
       source: "cloud_control",

@@ -443,8 +443,10 @@ export function loadConfig(override?: PaperclipConfig | null): Config {
     heartbeatSchedulerIntervalMs: Math.max(10000, Number(process.env.HEARTBEAT_SCHEDULER_INTERVAL_MS) || 30000),
     companyDeletionEnabled,
     telemetryEnabled: fileConfig?.telemetry?.enabled ?? true,
-    announcementsEnabled: process.env.PAPERCLIP_ANNOUNCEMENTS_ENABLED !== "false",
-    announcementsFeedUrl: process.env.PAPERCLIP_ANNOUNCEMENTS_FEED_URL?.trim() || "https://pages.paperclip.ing/announcements/v1/current.json",
+    // ORKANIA: no default upstream feed; announcements need an explicit feed URL.
+    announcementsEnabled:
+      process.env.PAPERCLIP_ANNOUNCEMENTS_ENABLED !== "false" && Boolean(process.env.PAPERCLIP_ANNOUNCEMENTS_FEED_URL?.trim()),
+    announcementsFeedUrl: process.env.PAPERCLIP_ANNOUNCEMENTS_FEED_URL?.trim() || "",
   };
 }
 

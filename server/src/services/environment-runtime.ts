@@ -1692,7 +1692,7 @@ function createSandboxEnvironmentDriver(
       // text can carry credentials and stays in the probe result.
       const reason = result.ok
         ? (typeof result.details?.platformQualificationDiagnostic === "string" ? result.details.platformQualificationDiagnostic : null)
-        : "The check sandbox could not start. Paperclip tries again in a few minutes.";
+        : "The check sandbox could not start. Orkania tries again in a few minutes.";
       return { environment: await environments.getById(environmentId), reason,
         recorded: result.ok && result.details?.platformQualificationRecorded === true };
     })().then(
@@ -1747,7 +1747,7 @@ function createSandboxEnvironmentDriver(
               pinnedSnapshotId = qualifiedSandboxSnapshotId(requalified.environment, input.companyId, parsed.config, selectedTemplate.value);
             }
             if (!pinnedSnapshotId) {
-              throw new Error(`sandbox_snapshot_qualification_required: Paperclip could not re-check this sandbox image before starting Paperclip Runner.${requalified.reason ? ` ${requalified.reason}` : ""}`);
+              throw new Error(`sandbox_snapshot_qualification_required: Orkania could not re-check this sandbox image before starting Orkania Runner.${requalified.reason ? ` ${requalified.reason}` : ""}`);
             }
           }
         }

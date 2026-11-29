@@ -2,7 +2,7 @@ import { assertPublicRemoteHttpEndpoint, type RemoteHttpEndpointLookup } from ".
 
 /**
  * Where this deployment publishes its Client ID Metadata Document. The document's
- * own URL is the `client_id` Paperclip presents, so this path is a stable part of
+ * own URL is the `client_id` Orkania presents, so this path is a stable part of
  * the deployment's public contract with every authorization server that has seen
  * it — changing it invalidates existing CIMD registrations.
  */
@@ -10,10 +10,10 @@ export const OAUTH_CLIENT_ID_METADATA_DOCUMENT_PATH =
   "/api/tools/oauth/client-metadata";
 
 /**
- * Resolve the URL Paperclip would use as a CIMD client id, but only when its
+ * Resolve the URL Orkania would use as a CIMD client id, but only when its
  * hostname is not known to resolve into a private network.
  *
- * An authorization server fetches this URL from outside Paperclip's network and
+ * An authorization server fetches this URL from outside Orkania's network and
  * will normally apply an SSRF guard. Tailscale/MagicDNS names are HTTPS but
  * resolve into 100.64.0.0/10, so presenting one as a client id can only produce
  * an `invalid_client` response. A local DNS failure remains inconclusive because
@@ -59,12 +59,12 @@ export async function resolveOAuthClientIdMetadataDocumentUrl(
 }
 
 /**
- * Paperclip's client metadata for CIMD (RFC 7591 metadata, served rather than
+ * Orkania's client metadata for CIMD (RFC 7591 metadata, served rather than
  * registered). Only the callback for this deployment appears in it, so an
  * authorization server that fetches it can see exactly one legal redirect target.
  */
 /**
- * OIDC registration `application_type` for a callback. Paperclip's callback is
+ * OIDC registration `application_type` for a callback. Orkania's callback is
  * normally a server-side HTTPS endpoint (`web`); a local install calls back to
  * localhost, which OIDC servers only accept for `native` clients.
  */
@@ -83,7 +83,7 @@ export function oauthClientIdMetadataDocument(input: {
 }): Record<string, unknown> {
   return {
     client_id: input.clientId,
-    client_name: `Paperclip (${new URL(input.redirectUri).host})`,
+    client_name: `Orkania (${new URL(input.redirectUri).host})`,
     client_uri: new URL("/", input.clientId).toString(),
     redirect_uris: [input.redirectUri],
     grant_types: ["authorization_code", "refresh_token"],

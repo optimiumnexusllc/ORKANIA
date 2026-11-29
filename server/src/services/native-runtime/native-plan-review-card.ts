@@ -42,7 +42,7 @@ export function planReviewCardIdempotencyKey(revisionId: string): string {
 }
 
 /**
- * The one Plan-review card shape, for the card Paperclip opens from a
+ * The one Plan-review card shape, for the card Orkania opens from a
  * provider's plan event (Codex, Claude) and the one it opens on settle.
  */
 export function planReviewConfirmationInput(input: {
@@ -60,7 +60,7 @@ export function planReviewConfirmationInput(input: {
     sourceRunId: input.sourceRunId,
     title: `Review plan revision ${input.revisionNumber}`,
     summary: input.source === "provider_plan"
-      ? "Review the synchronized Paperclip plan."
+      ? "Review the synchronized Orkania plan."
       : "Review the plan before the agent starts the work.",
     continuationPolicy: "wake_assignee" as const,
     payload: {

@@ -86,7 +86,7 @@ export function legacyToolsAppDefinition(row: {
       auth: "none",
       ownershipModes: ["customer"],
       whenToUse: `Give agents the tools of the ${name} plugin.`,
-      guidanceMd: `The ${name} plugin runs these tools on this Paperclip instance. Choose which agents can use them.`,
+      guidanceMd: `The ${name} plugin runs these tools on this Orkania instance. Choose which agents can use them.`,
       riskTier: "S2",
       tools: {
         kind: "static",

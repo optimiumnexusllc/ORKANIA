@@ -276,7 +276,7 @@ export const connectionGrantSchema = z.object({
     ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["kind"], message: "User and agent grants require exactly their matching subject; organization grants cannot have a subject" });
   }
   if (grant.externalCredential && grant.credentialSecretRefs.length > 0) {
-    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["credentialSecretRefs"], message: "External grants cannot also contain Paperclip secret references" });
+    ctx.addIssue({ code: z.ZodIssueCode.custom, path: ["credentialSecretRefs"], message: "External grants cannot also contain Orkania secret references" });
   }
 });
 
@@ -359,7 +359,7 @@ export type DisableToolStdioCommandTemplate = z.infer<typeof disableToolStdioCom
 /**
  * How an operator says a generic remote MCP endpoint authenticates (PAP-17087).
  *
- * `auto` is the default and the only value the simple path sends: Paperclip
+ * `auto` is the default and the only value the simple path sends: Orkania
  * probes the endpoint and branches on what it finds. The rest are the explicit
  * choices behind the sign-in Change control, where the operator already knows.
  */
@@ -372,7 +372,7 @@ export type GenericMcpAuthMode = z.infer<typeof genericMcpAuthModeSchema>;
 /**
  * A preregistered OAuth client an operator pasted in because the authorization
  * server supports neither CIMD nor dynamic registration. The secret is write-only:
- * it becomes a Paperclip secret ref and is never read back.
+ * it becomes an Orkania secret ref and is never read back.
  */
 export const genericMcpOAuthClientSchema = z.object({
   clientId: z.string().trim().min(1).max(4096),
@@ -383,7 +383,7 @@ export type GenericMcpOAuthClient = z.infer<typeof genericMcpOAuthClientSchema>;
 
 /**
  * Machine sign-in (MCP OAuth client credentials) for organization-owned
- * connections. "paperclip_key" means Paperclip holds a signing key and the admin
+ * connections. "paperclip_key" means Orkania holds a signing key and the admin
  * registers its public half with the provider; "client_secret" stores a secret
  * the provider issued. Secret values are write-only.
  */
@@ -421,7 +421,7 @@ export const rotateMachineSignInSchema = z.discriminatedUnion("method", [
 export type RotateMachineSignIn = z.infer<typeof rotateMachineSignInSchema>;
 
 /**
- * Reject `headers.*` credential paths whose header name Paperclip refuses to
+ * Reject `headers.*` credential paths whose header name Orkania refuses to
  * send, and any value that could split the outbound request. This runs at the
  * API boundary so both the guided wizard and normalized paste-config go through
  * exactly one gate; the service re-checks when it projects the headers.

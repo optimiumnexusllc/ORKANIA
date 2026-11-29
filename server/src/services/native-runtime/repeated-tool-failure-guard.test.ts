@@ -37,7 +37,7 @@ describe("repeated identical failing tool calls", () => {
     expect(second?.message).toContain(first!.message);
     expect(second?.message).toContain("failed 2 times with the same arguments");
     expect(second?.message).toContain("Arguments received each time: operationId, pathParams, query, responseText.");
-    expect(second?.message).toContain("Paperclip will not run this exact call again in this run");
+    expect(second?.message).toContain("Orkania will not run this exact call again in this run");
 
     // Both the correction and the refusal name a call the model can copy.
     const example = '{"operationId":"PATCH /api/issues/{id}","pathParams":{"id":"issue-a"},"body":{"title":"<title>"}}';
@@ -99,7 +99,7 @@ describe("repeated identical failing tool calls", () => {
   });
 
   it("passes failures that may not repeat through unchanged and keeps running them", async () => {
-    const outage = new HttpError(503, "Paperclip API unavailable");
+    const outage = new HttpError(503, "Orkania API unavailable");
     const { authority, epoch } = epochWith(async () => { throw outage; });
     for (const n of [1, 2, 3]) expect(await failure(epoch, { tool: "call_api", callId: `${n}`, arguments: dropped })).toBe(outage);
     expect(authority.execute).toHaveBeenCalledTimes(3);
@@ -147,7 +147,7 @@ describe("repeated identical failing tool calls", () => {
     expect(second).toMatchObject({ ok: false, status: 422, data: rejected(422).data });
     expect(second.guidance).toContain("failed 2 times with the same arguments");
     expect(second.guidance).toContain("Arguments received each time: body, operationId, pathParams.");
-    expect(second.guidance).toContain("Paperclip will not run this exact call again in this run");
+    expect(second.guidance).toContain("Orkania will not run this exact call again in this run");
 
     for (const n of [3, 4]) {
       const blocked = await failure(epoch, call(n));

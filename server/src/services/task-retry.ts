@@ -244,14 +244,14 @@ type TaskRetryRequest = {
   db: Db; companyId: string; issueId: string; actorId: string;
   idempotencyKey: string; observedRunId: string | null; actorSource?: string;
   retryAction?: "move_forward";
-  /** Paperclip requests the user's Retry itself: after a restart lost an
+  /** Orkania requests the user's Retry itself: after a restart lost an
    * unstarted turn, or once a provider usage limit it waited on has reset. */
   initiatedBy?: "restart_recovery" | "provider_limit_reset";
   prepareChatRetry?: (tx: Db, scope: { companyId: string; issueId: string; agentId: string;
     failedRunId: string; initiatedByUserId: string; retryIntentId?: string }) => Promise<{ actionId: string }>;
 };
 
-/** Activity actor for a Retry: the user, or the Paperclip hook acting for them. */
+/** Activity actor for a Retry: the user, or the Orkania hook acting for them. */
 function automaticRetryActor(input: Pick<TaskRetryRequest, "initiatedBy" | "actorId">) {
   if (!input.initiatedBy) return { actorType: "user" as const, actorId: input.actorId };
   return { actorType: "system" as const,

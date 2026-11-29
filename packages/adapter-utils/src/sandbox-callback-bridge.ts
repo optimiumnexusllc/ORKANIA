@@ -122,7 +122,7 @@ export interface SandboxCallbackBridgeRouteRule {
 // Routes the in-sandbox heartbeat skill is documented to call. The server
 // still enforces actor-level permissions on top of this allowlist; the list
 // exists to bound the surface area a compromised CLI could reach via the
-// reverse bridge. Keep this in sync with the Paperclip skill in
+// reverse bridge. Keep this in sync with the Orkania skill in
 // `skills/paperclip/SKILL.md` and `references/api-reference.md`.
 export const DEFAULT_SANDBOX_CALLBACK_BRIDGE_ROUTE_ALLOWLIST: readonly SandboxCallbackBridgeRouteRule[] = [
   // Runtime capability authentication is independently checked by the controller.
@@ -2292,7 +2292,7 @@ function tokensMatch(received) {
 
 // Read the bridge token a local caller presented. The gateway accepts two
 // header conventions for the same token. "Authorization: Bearer <token>" is the
-// bridge convention. "X-API-Key: <token>" is the convention the public Paperclip
+// bridge convention. "X-API-Key: <token>" is the convention the public Orkania
 // API documents, so an agent that follows those docs sends it first. Both
 // headers carry the same per-run token and both reach the same constant-time
 // comparison in tokensMatch, so the second header removes a needless 401 without

@@ -24,7 +24,7 @@ export function tailscaleConnectionService(db: Db, dependencies: {
   const connector = () => {
     const config = dependencies.connector ? null : paperclipCloudConnectorConfigFromEnv();
     const result = dependencies.connector?.() ?? (config ? createPaperclipCloudConnector({ config }) : null);
-    if (!result) throw unprocessable("Connect this Paperclip instance to Paperclip Cloud before connecting Tailscale.", { code: "tailscale_oauth_unavailable" });
+    if (!result) throw unprocessable("Connect this Orkania instance to Orkania Cloud before connecting Tailscale.", { code: "tailscale_oauth_unavailable" });
     return result;
   };
 

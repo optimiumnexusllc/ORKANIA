@@ -152,7 +152,7 @@ function renderPaperclipEnvNote(env: Record<string, string>): string {
     .sort();
   if (paperclipKeys.length === 0) return "";
   return [
-    "Paperclip runtime note:",
+    "Orkania runtime note:",
     `The following PAPERCLIP_* environment variables are available in this run: ${paperclipKeys.join(", ")}`,
     "Do not assume these variables are missing without checking your shell environment.",
     "",
@@ -163,8 +163,8 @@ function renderPaperclipEnvNote(env: Record<string, string>): string {
 function renderApiAccessNote(env: Record<string, string>): string {
   if (!hasNonEmptyEnvValue(env, "PAPERCLIP_API_URL") || !hasNonEmptyEnvValue(env, "PAPERCLIP_API_KEY")) return "";
   return [
-    "Paperclip API access note:",
-    "Use shell commands with curl to make Paperclip API requests when needed.",
+    "Orkania API access note:",
+    "Use shell commands with curl to make Orkania API requests when needed.",
     "Include X-Paperclip-Run-Id on mutating requests.",
     "",
     "",
@@ -396,7 +396,7 @@ export async function execute(ctx: AdapterExecutionContext): Promise<AdapterExec
         // from its isolated per-run location instead of copying it over the
         // shared $KIMI_CODE_HOME/skills home. Overwriting the shared home would
         // delete Kimi skills installed by the operator or other agents that
-        // Paperclip does not own.
+        // Orkania does not own.
         if (desiredKimiSkillNames.length > 0 && preparedExecutionTargetRuntime.assetDirs.skills) {
           remoteSkillsDir = preparedExecutionTargetRuntime.assetDirs.skills;
         }
@@ -532,7 +532,7 @@ export async function execute(ctx: AdapterExecutionContext): Promise<AdapterExec
       if (!executionTargetIsRemote && instructionsFilePath) {
         args.push("--add-dir", path.dirname(instructionsFilePath));
       }
-      // Load desired Paperclip skills from the dedicated per-run directory
+      // Load desired Orkania skills from the dedicated per-run directory
       // (local snapshot, or the synced remote snapshot) instead of the shared
       // skills home. Only passed when skills are desired so unconfigured agents
       // keep Kimi's default skill discovery.

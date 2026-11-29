@@ -548,7 +548,7 @@ export function createChatPublicationWorker(db: Db, options: PublicationWorkerOp
                 .update(chatPublications)
                 .set({
                   state: "cancelled",
-                  redactedError: "Direct messages are disabled in Paperclip",
+                  redactedError: "Direct messages are disabled in Orkania",
                   updatedAt: new Date(),
                 })
                 .where(
@@ -583,7 +583,7 @@ export function createChatPublicationWorker(db: Db, options: PublicationWorkerOp
                 .update(chatPublications)
                 .set({
                   state: "cancelled",
-                  redactedError: "Destination is disabled in Paperclip",
+                  redactedError: "Destination is disabled in Orkania",
                   updatedAt: new Date(),
                 })
                 .where(
@@ -675,7 +675,7 @@ export function createChatPublicationWorker(db: Db, options: PublicationWorkerOp
         }
         // Status is sampled when it reaches the head of the provider lane,
         // not when the command was admitted. If an already-streaming final
-        // publication won the race, this reply reflects Paperclip's latest
+        // publication won the race, this reply reflects Orkania's latest
         // authoritative task state after that earlier send commits.
         let payload = await currentTaskControlPayload(publication);
         await withCredentialMutationLease(

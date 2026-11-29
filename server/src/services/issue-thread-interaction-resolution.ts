@@ -149,13 +149,13 @@ function reviewPolicyDeniedDecision(
     code: "review_policy_denied",
     message: requesterKnown
       ? "Whoever sent this task for review cannot also approve or reject it; someone else must submit the verdict."
-      : "Someone other than whoever sent this task for review must decide it, and Paperclip could not tell who sent it.",
+      : "Someone other than whoever sent this task for review must decide it, and Orkania could not tell who sent it.",
     details: {
       policy: "not_creator",
       allowedActor: "writer_other_than_review_requester",
       remediation: requesterKnown
         ? "Have someone else with access to this task submit the verdict, or let anyone review it by setting the task's review policy to anyone."
-        : "Let anyone review it by setting the task's review policy to anyone, or move the task out of review and back into review so Paperclip records who sent it, then have someone else submit the verdict.",
+        : "Let anyone review it by setting the task's review policy to anyone, or move the task out of review and back into review so Orkania records who sent it, then have someone else submit the verdict.",
     },
   };
 }

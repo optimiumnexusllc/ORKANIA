@@ -22,8 +22,8 @@ const idSchema = z.string().uuid();
 
 /**
  * The agent's side of a setup checklist. A person's own agent (outside
- * Paperclip) calls these with the bearer token from the setup prompt; they
- * need no Paperclip sign-in, so the token is the only credential and it can
+ * Orkania) calls these with the bearer token from the setup prompt; they
+ * need no Orkania sign-in, so the token is the only credential and it can
  * only write to this one checklist.
  */
 export function agentSetupProgressAgentRoutes(db: Db) {

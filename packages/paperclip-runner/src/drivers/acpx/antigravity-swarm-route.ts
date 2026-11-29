@@ -22,7 +22,7 @@ const HAND_IN_VALUE = /^[A-Za-z0-9][A-Za-z0-9_.:-]{0,127}$/;
 /**
  * A swarm's only prompt is the user's request, so the hand-in values that the
  * first message's `completionContract` gives an ordinary turn reach the
- * coordinator through Paperclip's own instructions instead. Only the
+ * coordinator through Orkania's own instructions instead. Only the
  * server-written contract revision and criterion IDs are rendered, never a
  * criterion's requirement (which quotes task and comment text), and a value
  * outside the closed identifier shape is never rendered at all.
@@ -31,7 +31,7 @@ export function antigravitySwarmHandInInstructions(contract: { revision: string;
   const criterionIds = contract.criteria.map(criterion => criterion.id);
   if (!HAND_IN_VALUE.test(contract.revision) || !criterionIds.every(id => HAND_IN_VALUE.test(id))) return null;
   return [
-    "## Paperclip hand-in",
+    "## Orkania hand-in",
     `When you call paperclip_finish or paperclip_block, set completionClaim.contractRevision to ${JSON.stringify(contract.revision)} and list each of these criterion IDs exactly once in completionClaim.criteria: ${JSON.stringify(criterionIds)}.`,
   ].join("\n");
 }
@@ -146,7 +146,7 @@ export function antigravitySwarmLaunchEnvironment(
 }
 
 /**
- * Paperclip operations that create, assign or hand off work, hire, or reach the
+ * Orkania operations that create, assign or hand off work, hire, or reach the
  * generic API (which can do any of those). A swarm is one run with one
  * assignee, so none of them is offered on a swarm turn. Production catalogs
  * name tools by bare operation id; prefixed names are matched canonically.

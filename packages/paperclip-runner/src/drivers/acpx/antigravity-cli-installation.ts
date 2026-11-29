@@ -82,7 +82,7 @@ export async function resolveAntigravityCliLaunch(options: AntigravityCliLaunchO
   try { lstatSync(distributionRoot); } catch (error) {
     if ((error as NodeJS.ErrnoException).code !== "ENOENT") throw error;
     throw new AntigravityCliRuntimeError("ANTIGRAVITY_CLI_RUNTIME_MISSING",
-      `The Antigravity CLI ${ANTIGRAVITY_CLI_DISTRIBUTION.version} is not installed on this host. Run ${SETUP_COMMAND} as the user that runs Paperclip.`);
+      `The Antigravity CLI ${ANTIGRAVITY_CLI_DISTRIBUTION.version} is not installed on this host. Run ${SETUP_COMMAND} as the user that runs Orkania.`);
   }
   const fixedArguments = Object.freeze([...ANTIGRAVITY_CLI_DISTRIBUTION.args, ...extra]);
   const spec: NativeAcpxDistributionInput = {

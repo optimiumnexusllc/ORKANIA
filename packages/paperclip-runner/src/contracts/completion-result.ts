@@ -15,7 +15,7 @@ export const PRP_BLOCKER_ALREADY_REPORTED_MESSAGE =
   "This turn already reported a blocker, and " + PRP_STOP_REPORTING_INSTRUCTION +
   "In your final response, list the steps that are complete, say whether the blocker still applies, and add any extra notes, then end the turn.";
 export const PRP_ENVIRONMENT_BLOCKER_ALREADY_REPORTED_MESSAGE = PRP_BLOCKER_ALREADY_REPORTED_MESSAGE +
-  " Paperclip continues this environment or tool blocker automatically in a fresh session that checks the saved work.";
+  " Orkania continues this environment or tool blocker automatically in a fresh session that checks the saved work.";
 
 export const PRP_ENVIRONMENT_BLOCKER_REASON_CODES: ReadonlySet<string> = new Set(["environment_unavailable", "tool_unavailable"]);
 export const PRP_PERSON_BLOCKER_REASON_CODES: ReadonlySet<string> = new Set(["permission_denied", "credential_missing", "policy_restricted", "budget_exhausted"]);

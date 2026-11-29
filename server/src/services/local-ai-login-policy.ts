@@ -14,7 +14,7 @@ export function supportsLocalAiLogin(options: LocalAiLoginPolicyOptions) {
 }
 
 /**
- * Antigravity Google sign-in launches Paperclip's pinned, isolated
+ * Antigravity Google sign-in launches Orkania's pinned, isolated
  * `agy_acp_server.par` closure with a private per-attempt home rather than
  * touching an ambient host CLI, so authenticated public deployments can safely
  * relay the user's pasted loopback redirect.

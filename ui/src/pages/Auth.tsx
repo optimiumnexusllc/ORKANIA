@@ -236,6 +236,12 @@ export function AuthPage() {
               {mode === "sign_in" ? "Create one" : "Sign in"}
             </button>
           </div>
+
+          <p className="mt-6 text-xs text-muted-foreground">
+            By continuing you agree to the{" "}
+            <a href="/legal/terms" className="underline underline-offset-2">Terms of Service</a> and acknowledge the{" "}
+            <a href="/legal/privacy" className="underline underline-offset-2">Privacy Policy</a>.
+          </p>
         </div>
       </div>
 

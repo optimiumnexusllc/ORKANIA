@@ -4,15 +4,15 @@ import { canonicalRunnerToolName } from "../runner-tool-bridge.js";
  * yolo), and its native `/plan` command does not reach the harness intact: the
  * pinned SDK hands the harness the command name as
  * "BuiltinSlashCommandName.PLAN", which the harness shows the model as text and
- * never treats as planning mode (observed live on 1.5.2). Paperclip's Plan mode
+ * never treats as planning mode (observed live on 1.5.2). Orkania's Plan mode
  * therefore keeps the run read-only here, at the provider's permission prompt.
  *
  * Allowed, and nothing else (fail closed):
  * - the 1.5.2 server's built-in research tools, named by the exact
  *   `Run <tool>?` title its permission prompt uses for non-MCP tools, when the
  *   reported kind also matches that tool's kind (tools.py infer_tool_kind);
- * - tools the runner's own Paperclip bridge registered for this run, on the
- *   runner-owned server named `paperclip`. The Paperclip server applies its
+ * - tools the runner's own Orkania bridge registered for this run, on the
+ *   runner-owned server named `paperclip`. The Orkania server applies its
  *   Plan-mode rules to these, and the plan document is written through them.
  * The provider's kind alone never grants a read, and no other MCP server is
  * trusted, runner-owned or not. */
@@ -26,7 +26,7 @@ const RESEARCH_TOOL_KINDS: ReadonlyMap<string, string> = new Map([
 ]);
 
 export interface AntigravityPlanModePolicy {
-  /** The run's `paperclip` MCP server is the runner-owned Paperclip bridge. */
+  /** The run's `paperclip` MCP server is the runner-owned Orkania bridge. */
   paperclipServerOwned: boolean;
   /** Canonical names of the tools that bridge registered for this run. */
   paperclipTools: ReadonlySet<string>;

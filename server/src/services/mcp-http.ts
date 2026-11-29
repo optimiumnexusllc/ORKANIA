@@ -17,7 +17,7 @@ import { markMcpHttpResponseFailure, retainMcpConnectionFailure, withMcpConnecti
 /** The Accept header value required by the MCP Streamable HTTP transport. */
 export const MCP_HTTP_ACCEPT = "application/json, text/event-stream";
 /**
- * The newest legacy (initialize-handshake) protocol version Paperclip requests.
+ * The newest legacy (initialize-handshake) protocol version Orkania requests.
  * Servers that only speak an older legacy version answer `initialize` with it.
  */
 export const MCP_PROTOCOL_VERSION = "2025-11-25";
@@ -54,13 +54,13 @@ export function isModernMcpProtocolVersion(version: unknown): version is string 
 
 /**
  * Capabilities for the version in use. Modern servers learn them per request;
- * they may then return URL input requests, which Paperclip shows as a link.
+ * they may then return URL input requests, which Orkania shows as a link.
  * Legacy sessions keep the handshake capabilities they have always received.
  */
 export function mcpClientCapabilities(protocolVersion: string, options: { declareTasks?: boolean; elicitationForm?: boolean; declareClientCredentials?: boolean } = {}): Record<string, unknown> {
   const version: string = protocolVersion;
   // The skills and tasks extensions are defined against stateless MCP only.
-  // Tasks are declared only where Paperclip can wait on one: a provider tool
+  // Tasks are declared only where Orkania can wait on one: a provider tool
   // call over HTTP and the task requests themselves (spec: per request).
   // Form questions are declared only where a person can answer them: an HTTP
   // tool call that belongs to a task, or an HTTP session (whose questions
@@ -498,7 +498,7 @@ async function discoverMcpProtocol(input: McpInitializeInput): Promise<DiscoverO
   const result = record(record(payload)?.result);
   if (result && Array.isArray(result.supportedVersions)) {
     const selected = selectMcpProtocolVersion(result.supportedVersions);
-    if (!selected) throw new McpHttpInitializationError("This app uses an MCP version Paperclip does not support yet.", "initialize", response.status);
+    if (!selected) throw new McpHttpInitializationError("This app uses an MCP version Orkania does not support yet.", "initialize", response.status);
     const capabilities = record(result.capabilities);
     return { protocolVersion: selected, ...(capabilities ? { capabilities } : {}) };
   }
@@ -506,7 +506,7 @@ async function discoverMcpProtocol(input: McpInitializeInput): Promise<DiscoverO
   if (modernError) {
     if (modernError.code !== MCP_ERROR_UNSUPPORTED_PROTOCOL_VERSION || !modernError.supported) return { protocolVersion: MCP_MODERN_PROTOCOL_VERSION };
     const selected = selectMcpProtocolVersion(modernError.supported);
-    if (!selected) throw new McpHttpInitializationError("This app uses an MCP version Paperclip does not support yet.", "initialize", response.status);
+    if (!selected) throw new McpHttpInitializationError("This app uses an MCP version Orkania does not support yet.", "initialize", response.status);
     return { protocolVersion: selected };
   }
   return { legacy: true };
@@ -542,7 +542,7 @@ export async function initializeMcpHttpSession(input: McpInitializeInput): Promi
 /**
  * The version to use with this server: the remembered one, or the newest
  * mutually supported version from `server/discover`. A legacy server yields
- * the legacy version Paperclip requests in its `initialize` handshake.
+ * the legacy version Orkania requests in its `initialize` handshake.
  */
 export async function negotiateMcpProtocolVersion(input: McpInitializeInput): Promise<string> {
   const known = input.eraKey ? knownMcpProtocolVersion(input.eraKey) : null;

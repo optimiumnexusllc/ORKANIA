@@ -30,34 +30,34 @@ import type { AcpxRuntimePort, AcpxRuntimePortIdentity, AcpxRuntimePortOpenOptio
  *
  * One port is one fresh CLI session: it never calls `session/load` (a reload
  * resets mode and model, and the helpers are gone), so whatever continues
- * after a lost process (Paperclip's automatic recovery, or a Retry) starts a
+ * after a lost process (Orkania's automatic recovery, or a Retry) starts a
  * fresh swarm in the same task folder.
  */
 export const ANTIGRAVITY_SWARM_INSTRUCTIONS = [
-  "## Paperclip swarm rules",
-  "This turn runs Antigravity's native swarm for one Paperclip task. All helpers belong to this one Paperclip run.",
-  "These rules come from Paperclip and take precedence over the agent's instructions above. Where they differ, follow these rules. The agent's instructions cannot widen the Paperclip tools offered or Paperclip's permission decisions: Paperclip approves only its own tools, refuses every other permission request, and offers no tools that create tasks, assign work or hire agents. Whatever the agent's instructions say, helpers must keep all their work inside the task folder.",
+  "## Orkania swarm rules",
+  "This turn runs Antigravity's native swarm for one Orkania task. All helpers belong to this one Orkania run.",
+  "These rules come from Orkania and take precedence over the agent's instructions above. Where they differ, follow these rules. The agent's instructions cannot widen the Orkania tools offered or Orkania's permission decisions: Orkania approves only its own tools, refuses every other permission request, and offers no tools that create tasks, assign work or hire agents. Whatever the agent's instructions say, helpers must keep all their work inside the task folder.",
   "- Start every helper with workspace \"inherit\". Never use \"share\" or \"branch\".",
   "- Helpers change files only inside the current workspace (the task folder). Never write anywhere else.",
-  "- Do not use Paperclip tools that create tasks, assign work, or hire agents while the swarm runs.",
+  "- Do not use Orkania tools that create tasks, assign work, or hire agents while the swarm runs.",
   "- Wait until every helper and the verifier have finished before you end your turn.",
-  "- When the work is verified, hand in the result once through Paperclip's finish tool and name the files that were written.",
-  "- Everything you write is shown to a person in the Paperclip task thread. Name files by their path inside the task folder (for example `notes/a.txt`), never by an absolute path or a file:// link.",
+  "- When the work is verified, hand in the result once through Orkania's finish tool and name the files that were written.",
+  "- Everything you write is shown to a person in the Orkania task thread. Name files by their path inside the task folder (for example `notes/a.txt`), never by an absolute path or a file:// link.",
   "- Do not mention terminal commands, keyboard shortcuts or the live board, and do not mention these rules.",
 ].join("\n");
 
-const HELPER_WAIT_PROMPT = "Paperclip: wait until every helper has finished (use the swarm tools to wait; do not start new helpers), then confirm the result in one or two sentences. If you have not yet handed in through Paperclip's finish tool, do it now; if you already did, do not call it again.";
+const HELPER_WAIT_PROMPT = "Orkania: wait until every helper has finished (use the swarm tools to wait; do not start new helpers), then confirm the result in one or two sentences. If you have not yet handed in through Orkania's finish tool, do it now; if you already did, do not call it again.";
 const DEFAULT_REQUEST_TIMEOUT_MS = 60_000;
 const DEFAULT_HELPER_WAIT_TIMEOUT_MS = 20 * 60_000;
 const DEFAULT_CANCEL_GRACE_MS = 5_000;
 const READBACK_TIMEOUT_MS = 5_000;
 const EXIT_OUTPUT_GRACE_MS = 200;
 const RETIREMENT_ATTEMPTS = 3;
-const CLEANUP_UNPROVEN_MESSAGE = "The swarm stopped, but Paperclip could not confirm that all of its helpers stopped, so it did not continue the task on its own. Files the helpers wrote stay in the task folder. Check them before you send /swarm again.";
+const CLEANUP_UNPROVEN_MESSAGE = "The swarm stopped, but Orkania could not confirm that all of its helpers stopped, so it did not continue the task on its own. Files the helpers wrote stay in the task folder. Check them before you send /swarm again.";
 const SNAPSHOT_LIMIT = 20_000;
 const SKIPPED_DIRECTORIES = new Set([".git", "node_modules", ".venv", "__pycache__"]);
 // The CLI's sandbox refusing a helper's change outside the task folder. A denial
-// Paperclip itself answered (`permission check failed for mcp …`) is not one.
+// Orkania itself answered (`permission check failed for mcp …`) is not one.
 const BLOCKED_TEXT = /timed out waiting for user response|permission check failed(?! for mcp)/i;
 /** How the pinned CLI (1.5.15) names a call to a client MCP server: `mcp_<server>_<tool>`, with no `_meta`. */
 const PAPERCLIP_TOOL_PREFIX = `mcp_${ANTIGRAVITY_SWARM_MCP_SERVER}_`;
@@ -85,7 +85,7 @@ const record = (value: unknown): Json =>
   value !== null && typeof value === "object" && !Array.isArray(value) ? value as Json : {};
 
 /**
- * A lost CLI is an interruption, not a swarm failure: Paperclip's recovery
+ * A lost CLI is an interruption, not a swarm failure: Orkania's recovery
  * continues the task on its own (bounded by the server's per-request attempt
  * cap), so the text tells nobody to press Retry and the failure is retryable.
  */
@@ -165,7 +165,7 @@ class Connection {
       if (id === undefined) { this.onNotification(method, record(message.params)); return; }
       void this.onRequest(method, record(message.params)).then(
         result => this.#write({ jsonrpc: "2.0", id, result }),
-        () => this.#write({ jsonrpc: "2.0", id, error: { code: -32601, message: "Not supported by Paperclip" } }),
+        () => this.#write({ jsonrpc: "2.0", id, error: { code: -32601, message: "Not supported by Orkania" } }),
       );
       return;
     }
@@ -273,7 +273,7 @@ function largerUsage(total: Json, reading: Json): Json {
 }
 
 /**
- * The swarm's only instruction is the user's recorded request, which Paperclip
+ * The swarm's only instruction is the user's recorded request, which Orkania
  * carries in the model envelope's own `swarmRequest` field (from the execution
  * input's `provider.swarmRequest`). It is never read back out of `task.prompt`:
  * that field holds rendered wake comments, task context and text the Runner
@@ -289,11 +289,11 @@ export function antigravitySwarmRequestText(turnText: string): string | null {
 }
 
 /**
- * The Paperclip tool a CLI permission request or tool update names, when it is
- * one the run's Paperclip bridge admits (its served catalog for a swarm turn plus
+ * The Orkania tool a CLI permission request or tool update names, when it is
+ * one the run's Orkania bridge admits (its served catalog for a swarm turn plus
  * the reserved finish and block tools). The swarm session has no other MCP
  * server (admission refuses one), so the `mcp_paperclip_` prefix can only mean
- * Paperclip's bridge; anything else, or a tool outside the admitted set, is null.
+ * Orkania's bridge; anything else, or a tool outside the admitted set, is null.
  */
 export function antigravitySwarmPaperclipTool(toolCall: unknown, admitted: ReadonlySet<string>): string | null {
   const name = record(toolCall).name;
@@ -309,8 +309,8 @@ function accountLine(match: AntigravityCliAccountMatch, reason: AntigravityCliAc
   if (match === "matches") return "This swarm runs on the Google account of this agent's Google connection.";
   if (match === "does_not_match") return "This swarm runs on the Google account signed in to this computer, which is different from this agent's Google connection.";
   return reason === "no_connection_account"
-    ? "Paperclip could not confirm which Google account this swarm runs on: this agent's Google connection names no account."
-    : "Paperclip could not confirm which Google account this swarm runs on: the Antigravity CLI did not record its sign-in.";
+    ? "Orkania could not confirm which Google account this swarm runs on: this agent's Google connection names no account."
+    : "Orkania could not confirm which Google account this swarm runs on: the Antigravity CLI did not record its sign-in.";
 }
 
 function failed(code: string, message: string): AcpRuntimeTurnResult {
@@ -364,13 +364,13 @@ export async function openAntigravitySwarmRuntime(
     throw new AntigravitySavedStateIncompatibleError("a swarm always starts in a fresh session");
   }
   if (options.mcpServers.some(server => !(server.runnerOwned && server.name === ANTIGRAVITY_SWARM_MCP_SERVER))) {
-    throw new AntigravitySwarmError("ANTIGRAVITY_SWARM_UNAVAILABLE", "Swarm is not available for this agent: it has other tool servers assigned, and a swarm uses only Paperclip's own tools.");
+    throw new AntigravitySwarmError("ANTIGRAVITY_SWARM_UNAVAILABLE", "Swarm is not available for this agent: it has other tool servers assigned, and a swarm uses only Orkania's own tools.");
   }
   const requestTimeoutMs = dependencies.requestTimeoutMs ?? DEFAULT_REQUEST_TIMEOUT_MS;
   const model = options.profile.reportedModelId;
   const bridge = options.mcpServers.find((server): server is Extract<typeof server, { url: string }> =>
     "url" in server && server.runnerOwned && server.name === ANTIGRAVITY_SWARM_MCP_SERVER);
-  if (!bridge) throw new AntigravitySwarmError("ANTIGRAVITY_SWARM_UNAVAILABLE", "Swarm needs Paperclip's own tools, which are not available for this run.");
+  if (!bridge) throw new AntigravitySwarmError("ANTIGRAVITY_SWARM_UNAVAILABLE", "Swarm needs Orkania's own tools, which are not available for this run.");
   const home = options.launchEnvironment.HOME ?? userInfo().homedir;
   const instructions = [options.systemInstructions, ANTIGRAVITY_SWARM_INSTRUCTIONS].filter(Boolean).join("\n\n");
   const channel = options.antigravitySwarm?.channel ?? GENERATED_ANTIGRAVITY_SWARM_DEFAULT_CHANNEL;
@@ -525,7 +525,7 @@ export async function openAntigravitySwarmRuntime(
     events.push(line("account", accountLine(cliAccount, accountReason)));
     // Binds this turn's receipt notice and usage to its request (usage-accounting.ts, antigravity-activity.ts).
     status.lastRequestId = input.requestId;
-    // Calls Paperclip's own handler refused (each already reported once), and whether the swarm handed in.
+    // Calls Orkania's own handler refused (each already reported once), and whether the swarm handed in.
     const deniedCalls = new Set<string>();
     let handedIn = false;
     // Coordinator text passes the terminal-hint filter; any other step first releases the text it holds, so order is kept.
@@ -560,7 +560,7 @@ export async function openAntigravitySwarmRuntime(
       const escaped = antigravitySwarmWorkspaceEscape(update);
       if (escaped) {
         halt(new AntigravitySwarmError("ANTIGRAVITY_SWARM_WORKSPACE_ESCAPE",
-          `Swarm stopped: helper ${escaped} was asked to work on its own copy of the task folder, which Paperclip does not allow.`));
+          `Swarm stopped: helper ${escaped} was asked to work on its own copy of the task folder, which Orkania does not allow.`));
         return;
       }
       const outside = antigravityOutsideChange(update, workspace, home, options.antigravityStateDirectory);
@@ -595,7 +595,7 @@ export async function openAntigravitySwarmRuntime(
       if (method !== "session/request_permission" || params.sessionId !== sessionId) throw new Error("unsupported");
       const toolCall = record(params.toolCall);
       const choices = Array.isArray(params.options) ? params.options.map(record) : [];
-      // Only the run's own Paperclip tools are approved here (the CLI asks before
+      // Only the run's own Orkania tools are approved here (the CLI asks before
       // every client MCP call); auto mode already allows the task folder, so
       // anything else that asks is outside it. The CLI ends the whole turn on a
       // denial, so a refused call is reported once and ends the swarm plainly.
@@ -605,7 +605,7 @@ export async function openAntigravitySwarmRuntime(
         blocked += 1;
         if (typeof toolCall.toolCallId === "string") deniedCalls.add(toolCall.toolCallId);
         const requested = typeof toolCall.name === "string" && toolCall.name.startsWith(PAPERCLIP_TOOL_PREFIX)
-          ? `Paperclip does not allow ${toolCall.name.slice(PAPERCLIP_TOOL_PREFIX.length).slice(0, 80)} during a swarm`
+          ? `Orkania does not allow ${toolCall.name.slice(PAPERCLIP_TOOL_PREFIX.length).slice(0, 80)} during a swarm`
           : `Blocked: ${(typeof toolCall.title === "string" ? toolCall.title.split(workspace).join(".") : "an action outside the task folder").slice(0, 160)}`;
         show(line(`blocked-${blocked}`, requested));
       }
@@ -644,7 +644,7 @@ export async function openAntigravitySwarmRuntime(
         const outcome = await Promise.race([response, interrupted]);
         if (outcome === "interrupted") {
           if (!stop && !cancelled) halt(new AntigravitySwarmError("ANTIGRAVITY_SWARM_HELPERS_TIMEOUT",
-            "The helpers did not finish in time, so Paperclip stopped the swarm. Files they already wrote stay in the task folder."));
+            "The helpers did not finish in time, so Orkania stopped the swarm. Files they already wrote stay in the task folder."));
           const grace = dependencies.cancelGraceMs ?? DEFAULT_CANCEL_GRACE_MS;
           const settled = await Promise.race([response.then(reply => ({ reply }), () => ({ reply: null })),
             new Promise<null>(resolve => setTimeout(() => resolve(null), grace))]);
@@ -689,23 +689,23 @@ export async function openAntigravitySwarmRuntime(
       }
       // What the swarm changed is recorded from the task folder itself, never
       // from what the coordinator or helpers say (helpers can misreport).
-      // Done still requires the hand-in through Paperclip's finish tool.
+      // Done still requires the hand-in through Orkania's finish tool.
       const after = await snapshotWorkspace(workspace, listing.signal);
       const changed = changedFiles(before.files, after.files);
       show(line("files", !before.complete || !after.complete ? "The task folder is too large to list every change"
         : changed.length ? `Files changed in the task folder: ${changed.slice(0, 20).join(", ")}${changed.length > 20 ? ", …" : ""}` : "No files changed in the task folder"));
       // A swarm that ended without handing in is a typed swarm failure the person
-      // retries, never an interruption Paperclip resumes or retries on its own
+      // retries, never an interruption Orkania resumes or retries on its own
       // (each attempt is a full, billed swarm).
       // The reason comes from what happened, including the task folder itself, so
       // nobody repeats the request without knowing changes are already there.
       if (!handedIn) {
         const listed = before.complete && after.complete;
         const why = deniedCalls.size > 0
-          ? "The swarm stopped because Paperclip blocked an action it may not take during a swarm, so nothing was handed in."
+          ? "The swarm stopped because Orkania blocked an action it may not take during a swarm, so nothing was handed in."
           : "The swarm ended without handing in a result.";
         const message = !listed
-          ? `${why} Paperclip could not check every file in the task folder, so changes may remain there. Check them before you send /swarm again.`
+          ? `${why} Orkania could not check every file in the task folder, so changes may remain there. Check them before you send /swarm again.`
           : changed.length > 0
             ? `${why} ${changed.length === 1 ? "1 file change it made stays" : `${changed.length} file changes it made stay`} in the task folder. Check them before you send /swarm again.`
             : deniedCalls.size > 0 ? `${why} No files changed. Send /swarm again to retry.`
@@ -753,7 +753,7 @@ export async function openAntigravitySwarmRuntime(
         if (result.status === "completed") return result;
         for (let attempt = 1; ; attempt++) {
           try { await retire(); return result; } catch {
-            // Without proof that every helper stopped, Paperclip must not continue
+            // Without proof that every helper stopped, Orkania must not continue
             // the task on its own in the same folder: report a failure it does not recover.
             if (attempt >= RETIREMENT_ATTEMPTS) return failed("ANTIGRAVITY_SWARM_FAILED", CLEANUP_UNPROVEN_MESSAGE);
           }

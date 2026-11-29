@@ -57,7 +57,7 @@ export function readTransientEnvironmentProviderFailure(error: unknown): Transie
  * A sandbox creation that a request started directly (an interactive setup or
  * a login sandbox), refused by the provider with a transient status. Only the
  * worker's validated RPC envelope on the error itself counts: a wrapper means
- * that Paperclip failed afterwards, for example while recording cleanup, and
+ * that Orkania failed afterwards, for example while recording cleanup, and
  * must still be reported. Ownership of a provisional allocation stays with its
  * creation-cleanup record; this only decides the HTTP answer.
  */
@@ -175,9 +175,9 @@ export class EnvironmentProviderUnavailableError extends Error {
       phase: "startup",
       category: category(input.evidence),
       message: (status
-        ? `The provider for "${input.environmentName}" was temporarily unavailable while Paperclip was starting it (${status}). `
+        ? `The provider for "${input.environmentName}" was temporarily unavailable while Orkania was starting it (${status}). `
         : `The sandbox for "${input.environmentName}" did not finish starting in time. `)
-        + "No agent work had started. Paperclip keeps retrying automatically until the provider is back; if it stays unavailable for 30 minutes, use Retry once it is available.",
+        + "No agent work had started. Orkania keeps retrying automatically until the provider is back; if it stays unavailable for 30 minutes, use Retry once it is available.",
       ...(input.evidence.httpStatus !== undefined ? { httpStatus: input.evidence.httpStatus } : {}),
       ...(providerCode !== undefined ? { providerCode } : {}),
       retryability: "transient",

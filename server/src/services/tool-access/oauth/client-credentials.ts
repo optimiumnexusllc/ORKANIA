@@ -4,7 +4,7 @@ import { asRecord, normalizeOauthScopes, oauthConfig } from "./metadata.js";
 
 /**
  * MCP OAuth Client Credentials extension (2026-07-28): machine-to-machine sign-in
- * for organization-owned connections. No person signs in; Paperclip presents a
+ * for organization-owned connections. No person signs in; Orkania presents a
  * client it was registered as, either with a signed assertion (RFC 7523,
  * `private_key_jwt`, recommended) or a client secret.
  *

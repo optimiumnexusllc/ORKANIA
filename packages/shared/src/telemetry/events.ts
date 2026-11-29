@@ -10,7 +10,7 @@ function asEventDimension<T extends string>(value: RawDimension<T>): T {
 /**
  * Emitted form of a private task reference. The default collector path always
  * hashes it with `hashPrivateRef()`. Only a client whose transport declares
- * `hashesPrivateRefs: false` (Paperclip Cloud direct delivery) emits the raw id.
+ * `hashesPrivateRefs: false` (Orkania Cloud direct delivery) emits the raw id.
  */
 function emitPrivateRef(client: TelemetryClient, value: string): string {
   return client.privateRefsHashed === false ? value : client.hashPrivateRef(value);

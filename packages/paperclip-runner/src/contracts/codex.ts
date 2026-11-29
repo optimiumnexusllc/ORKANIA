@@ -41,7 +41,7 @@ export interface CodexModelContextSnapshot {
   codexVersion: string;
   clientInfo: {
     name: "paperclip-runner";
-    title: "Paperclip Runner";
+    title: "Orkania Runner";
     version: string;
   };
   model: string;
@@ -50,7 +50,7 @@ export interface CodexModelContextSnapshot {
   collaborationMode: "default" | "plan";
   sandbox: unknown;
   approvalPolicy: unknown;
-  /** Historical trace field for the Paperclip instruction fragment, supplied
+  /** Historical trace field for the Orkania instruction fragment, supplied
    * to Codex as developerInstructions rather than replacing its stock base. */
   baseInstructions: string;
   instructionSources: string[];

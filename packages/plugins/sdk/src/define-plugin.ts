@@ -3,7 +3,7 @@ import type { PluginEnvironmentTaskParams, PluginEnvironmentTaskResult } from ".
 import type { AgentLifecycleRequest, AgentLifecycleResult } from "@paperclipai/shared";
 import type { AiConnectionRouterRequest, AiConnectionRouterResult } from "@paperclipai/shared";
 /**
- * `definePlugin` — the top-level helper for authoring a Paperclip plugin.
+ * `definePlugin` — the top-level helper for authoring an Orkania plugin.
  *
  * Plugin authors call `definePlugin()` and export the result as the default
  * export from their worker entrypoint. The host imports the worker module,
@@ -349,7 +349,7 @@ export interface PluginDefinition {
   onApiRequest?(input: PluginApiRequestInput): Promise<PluginApiResponse>;
 
   /**
-   * Called when Paperclip scans issue/comment/document content and asks this
+   * Called when Orkania scans issue/comment/document content and asks this
    * plugin whether any sanitized URL candidates belong to its external object
    * providers. The host has already stripped URL userinfo, query strings, and
    * fragments unless provider-safe identity components were explicitly hashed.
@@ -380,7 +380,7 @@ export interface PluginDefinition {
   onRouteAiConnection?(params: AiConnectionRouterRequest): Promise<AiConnectionRouterResult>;
 
   /**
-   * Called when Paperclip needs the current normalized status for one external
+   * Called when Orkania needs the current normalized status for one external
    * object owned by a manifest-declared provider.
    *
    * Requires `external.objects.read`.
@@ -593,7 +593,7 @@ export interface PaperclipPlugin {
 // ---------------------------------------------------------------------------
 
 /**
- * Define a Paperclip plugin.
+ * Define an Orkania plugin.
  *
  * Call this function in your worker entrypoint and export the result as the
  * default export. The host will import the module and call lifecycle methods

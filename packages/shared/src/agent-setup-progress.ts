@@ -1,7 +1,7 @@
 import { z } from "zod";
 
 /**
- * Agent setup progress: a checklist a person's own agent (outside Paperclip,
+ * Agent setup progress: a checklist a person's own agent (outside Orkania,
  * such as Claude Code on their computer) fills in while it sets something up
  * for them. The setup page creates it and shows the agent's updates live; the
  * agent writes to it with a token from the setup prompt.
@@ -50,7 +50,7 @@ export interface AgentSetupProgress {
 /** Returned once, when the page creates the checklist: everything the agent needs to write to it. */
 export interface AgentSetupProgressHandoff {
   progress: AgentSetupProgress;
-  /** Sent as `Authorization: Bearer <token>`. Shown only in this response; Paperclip keeps a hash. */
+  /** Sent as `Authorization: Bearer <token>`. Shown only in this response; Orkania keeps a hash. */
   token: string;
   urls: {
     /** PUT: replace the checklist. */

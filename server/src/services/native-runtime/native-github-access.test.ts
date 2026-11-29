@@ -358,7 +358,7 @@ it("tells a local provider adopted after a restart that managed GitHub is unavai
   after.activate(run("run-a"));
   const adopted = await operation();
   expect(adopted.value).toBe("anonymous");
-  expect(adopted.stderr).toMatch(/^Paperclip: GitHub (broker_transport_unavailable|capability_rejected|broker_response_unavailable); continuing without managed credentials\.\n$/);
+  expect(adopted.stderr).toMatch(/^Orkania: GitHub (broker_transport_unavailable|capability_rejected|broker_response_unavailable); continuing without managed credentials\.\n$/);
   expect(after.resolveCredentials).not.toHaveBeenCalled();
 }, 45_000);
 it("keeps the broker capability out of local launcher files", async () => {

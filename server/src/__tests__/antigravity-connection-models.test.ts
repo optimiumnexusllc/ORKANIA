@@ -52,7 +52,7 @@ it("uses the selected account lifecycle and returns only its model catalog", asy
 it("reports a missing server runtime plainly and logs its reason code", async () => {
   mocks.discover.mockRejectedValueOnce(new mocks.UnavailableError("runtime missing"));
   await expect(antigravityConnectionModels({} as never, input)).rejects.toThrow(
-    "This server does not have the current Google Antigravity runtime, so Google account models cannot load. Use a Google API key instead, or update Paperclip on this server.");
+    "This server does not have the current Google Antigravity runtime, so Google account models cannot load. Use a Google API key instead, or update Orkania on this server.");
   expect(mocks.warn).toHaveBeenCalledWith({ companyId: "company", code: "ANTIGRAVITY_RUNTIME_UNAVAILABLE" }, "Antigravity model discovery runtime is unavailable");
   expect(mocks.cleanup).toHaveBeenCalledExactlyOnceWith();
 });

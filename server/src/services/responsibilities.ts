@@ -140,7 +140,7 @@ const LIVE_STATUSES = ["proposed", "active"] as const;
 const LIVE_STATUS_SQL = sql`('proposed', 'active')`;
 const DAY_MS = 86_400_000;
 
-/** Paperclip's own coordination and onboarding skills: plumbing, not capabilities behind a responsibility. */
+/** Orkania's own coordination and onboarding skills: plumbing, not capabilities behind a responsibility. */
 const PLUMBING_SKILL_KEYS = new Set<string>([
   ...PAPERCLIP_CORE_SKILL_KEYS,
   ONBOARDING_FIRST_TASK_SKILL_KEY,

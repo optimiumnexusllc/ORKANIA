@@ -137,7 +137,7 @@ describe("workspace provider call failures", () => {
 
     const generic = buildNoRunningExecutionNoticeSeed({ status: "todo" });
     expect(generic.body).toBe(
-      "Paperclip tried to start this task again, but it still could not start. Press Retry to start it again.",
+      "Orkania tried to start this task again, but it still could not start. Press Retry to start it again.",
     );
 
     // Arbitrary/raw provider strings are never echoed into user-facing notices.

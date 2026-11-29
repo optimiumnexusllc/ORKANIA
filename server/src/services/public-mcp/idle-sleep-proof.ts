@@ -38,7 +38,7 @@ function reportFrontDoorHold(frontDoor: IdleDeadlineSnapshot) {
   const state = frontDoor.blocked ? JSON.stringify(Array.isArray(frontDoor.state) ? frontDoor.state[0] : frontDoor.state) : null;
   if (state === lastReportedFrontDoorHold) return;
   lastReportedFrontDoorHold = state;
-  if (state !== null) logger.warn({ frontDoorState: JSON.parse(state) }, "Idle sleep is held until the assistant connection front door is published to Paperclip Cloud");
+  if (state !== null) logger.warn({ frontDoorState: JSON.parse(state) }, "Idle sleep is held until the assistant connection front door is published to Orkania Cloud");
 }
 export async function readIdleMcpSleepProof(tx: Pick<Db, "select">, owner: object, context: {
   stackId: string; ownerId: string; capabilityGeneration: string; challenge: string; now: number; budget: IdleMcpInspectionBudget;

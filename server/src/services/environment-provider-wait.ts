@@ -69,5 +69,5 @@ export function environmentProviderWaitRetry(run: WaitRun, now: Date) {
 
 export function environmentProviderWaitMessage(environmentName: string | null): string {
   const name = environmentName?.trim() ? `"${environmentName.trim()}"` : "the sandbox provider";
-  return `Waiting for ${name} to come back. Paperclip continues this task automatically when it does.`;
+  return `Waiting for ${name} to come back. Orkania continues this task automatically when it does.`;
 }

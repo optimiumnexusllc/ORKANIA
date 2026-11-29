@@ -38,13 +38,13 @@ interface AcpFieldBinding {
 
 export interface NormalizedAcpForm {
   questionSet: PaperclipQuestionSet;
-  /** Convert a validated Paperclip response back into typed ACP content. */
+  /** Convert a validated Orkania response back into typed ACP content. */
   accept(response: unknown): AcpAcceptElicitationResponse;
 }
 
 /**
  * ACP remains private to this adapter. Only the normalized question set is
- * allowed to cross the Paperclip runtime-request boundary.
+ * allowed to cross the Orkania runtime-request boundary.
  */
 export function normalizeAcpFormElicitation(
   request: AcpFormElicitationRequest,

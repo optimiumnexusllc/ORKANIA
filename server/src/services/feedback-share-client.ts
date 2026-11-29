@@ -4,7 +4,6 @@ import type { Config } from "../config.js";
 
 export const FEEDBACK_UPLOAD_TIMEOUT_MS = 30_000;
 
-const DEFAULT_FEEDBACK_EXPORT_BACKEND_URL = "https://telemetry.paperclip.ing";
 
 function buildFeedbackShareObjectKey(bundle: FeedbackTraceBundle, exportedAt: Date) {
   const year = String(exportedAt.getUTCFullYear());
@@ -20,12 +19,17 @@ export interface FeedbackTraceShareClient {
 export function createFeedbackTraceShareClientFromConfig(
   config: Pick<Config, "feedbackExportBackendUrl" | "feedbackExportBackendToken">,
 ): FeedbackTraceShareClient {
-  const baseUrl = config.feedbackExportBackendUrl?.trim() || DEFAULT_FEEDBACK_EXPORT_BACKEND_URL;
+  // ORKANIA: no default upstream backend. Sharing works only when
+  // PAPERCLIP_FEEDBACK_EXPORT_BACKEND_URL points at a backend you operate.
+  const baseUrl = config.feedbackExportBackendUrl?.trim();
   const token = config.feedbackExportBackendToken?.trim();
-  const endpoint = new URL("/feedback-traces", baseUrl).toString();
+  const endpoint = baseUrl ? new URL("/feedback-traces", baseUrl).toString() : null;
 
   return {
     async uploadTraceBundle(bundle, shutdownSignal) {
+      if (!endpoint) {
+        throw new Error("Feedback sharing is not configured: set PAPERCLIP_FEEDBACK_EXPORT_BACKEND_URL.");
+      }
       const deadline = AbortSignal.timeout(FEEDBACK_UPLOAD_TIMEOUT_MS);
       const signal = shutdownSignal ? AbortSignal.any([shutdownSignal, deadline]) : deadline;
       signal.throwIfAborted();

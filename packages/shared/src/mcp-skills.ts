@@ -1,6 +1,6 @@
 /**
  * MCP Skills extension (SEP-2640): skills that a connected MCP server
- * publishes alongside its tools. Paperclip is the host. It lists each server's
+ * publishes alongside its tools. Orkania is the host. It lists each server's
  * skills, asks the board to approve each one against its exact file manifest,
  * and delivers approved skills to agents that can use the connection.
  *
@@ -11,7 +11,7 @@ import { z } from "zod";
 
 export const MCP_SKILLS_EXTENSION_ID = "io.modelcontextprotocol/skills";
 
-/** Client capability Paperclip declares in each request's `_meta`. */
+/** Client capability Orkania declares in each request's `_meta`. */
 export const MCP_SKILLS_CLIENT_CAPABILITY = { [MCP_SKILLS_EXTENSION_ID]: {} } as const;
 
 /** Per-skill limits every conforming host accepts (spec: Limits). */

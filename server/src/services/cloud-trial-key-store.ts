@@ -101,7 +101,7 @@ function buildCloudStackAuthHeaders(
 /**
  * In-process custody for the tenant stack's Cloud-issued OpenRouter starter key.
  *
- * Paperclip Cloud tenant stacks run as a single Node instance per stack; the
+ * Orkania Cloud tenant stacks run as a single Node instance per stack; the
  * raw OpenRouter key is intentionally held only in server process memory so it
  * never touches Postgres, sandboxes, logs, or UI responses.
  */

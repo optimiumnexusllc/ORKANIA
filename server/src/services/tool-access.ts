@@ -254,7 +254,7 @@ const APPROVED_STDIO_TEMPLATES: Record<
   }
 > = {
   "paperclip.echo-calculator-time": {
-    name: "Paperclip Echo / Calculator / Time fixture",
+    name: "Orkania Echo / Calculator / Time fixture",
     tools: [
       {
         name: "echo",
@@ -295,7 +295,7 @@ const APPROVED_STDIO_TEMPLATES: Record<
     ],
   },
   "paperclip.synthetic-todo-kv": {
-    name: "Paperclip Synthetic Todo / KV fixture",
+    name: "Orkania Synthetic Todo / KV fixture",
     tools: [
       {
         name: "list_items",
@@ -459,15 +459,15 @@ const TOOL_EXAMPLES: ToolExampleDefinition[] = [
     description:
       "Installs a deterministic local MCP fixture and grants only its read-only catalog entries.",
     applicationKey: "paperclip.examples.safe-read-only-todo-kv",
-    applicationName: "Paperclip example: Safe read-only Todo / KV",
+    applicationName: "Orkania example: Safe read-only Todo / KV",
     applicationDescription:
       "Deterministic MCP fixture for first-run tool governance checks.",
-    connectionName: "Paperclip example: Safe read-only Todo / KV",
+    connectionName: "Orkania example: Safe read-only Todo / KV",
     templateId: "paperclip.synthetic-todo-kv",
     profileKey: "paperclip.examples.safe-read-only-todo-kv.profile",
     profileName: "Example safe read-only tools",
     profileDescription:
-      "Allows only the read-only tools from the Paperclip Todo / KV example fixture.",
+      "Allows only the read-only tools from the Orkania Todo / KV example fixture.",
   },
 ];
 
@@ -1809,7 +1809,7 @@ export function toolAccessService(
       const requestedSource =
         galleryEntry?.slug ?? (input.link ? "link" : null);
       // A pasted address names its own server. Default names can repeat
-      // across hosts (two `acme Paperclip`s), so a removed link connection is
+      // across hosts (two `acme Orkania`s), so a removed link connection is
       // revived only for the same endpoint; otherwise the new server would
       // inherit another server's identity, instructions and tool prefix.
       const sameLinkEndpoint = async (applicationId: string) => {
@@ -1832,7 +1832,7 @@ export function toolAccessService(
     }
 
     await assertConnectorConnectionSetupEnabled(requestedResumeConnection ?? {}, existingApplication?.applicationKey);
-    // Another Paperclip reached by address: tell agents those tools act on a
+    // Another Orkania reached by address: tell agents those tools act on a
     // different instance. Derived from the typed address, never from the server.
     const paperclipPeer = galleryEntry ? null : paperclipPeerFromMcpUrl(input.link);
     const newConnectionAgentInstructions = paperclipPeer
@@ -1873,10 +1873,10 @@ export function toolAccessService(
       && requestedResumeConnection?.config.sourceTemplateKey === galleryEntry?.slug,
     ));
     if (galleryEntry && input.link && paperclipPeerFromMcpUrl(input.link)) {
-      // Another Paperclip needs its own name, instructions and tool prefix,
+      // Another Orkania needs its own name, instructions and tool prefix,
       // which only the "Connect your own MCP server" path sets up.
       throw badRequest(
-        `That is a Paperclip address. Connect it with "Connect your own MCP server" instead of ${galleryEntry.name}.`,
+        `That is an Orkania address. Connect it with "Connect your own MCP server" instead of ${galleryEntry.name}.`,
         { code: "paperclip_peer_requires_generic_connection" },
       );
     }
@@ -2140,7 +2140,7 @@ export function toolAccessService(
       const integration = vercelConnectIntegrationStatus();
       if (!integration.enabled || !integration.configured || !vercelConnect) {
         throw unprocessable(
-          "Vercel Connect setup is not available on this Paperclip instance",
+          "Vercel Connect setup is not available on this Orkania instance",
           {
             code: "vercel_connect_unavailable",
           },
@@ -2218,7 +2218,7 @@ export function toolAccessService(
           .limit(1);
         if (connectorInUse) {
           throw conflict(
-            "App-subject Vercel connectors are dedicated to one Paperclip connection. Create or attach a separate connector in Vercel.",
+            "App-subject Vercel connectors are dedicated to one Orkania connection. Create or attach a separate connector in Vercel.",
             {
               code: "vercel_connect_app_connector_in_use",
             },
@@ -2308,7 +2308,7 @@ export function toolAccessService(
           } : {}),
           ...(galleryEntry.slug === "posthog" ? { safeDefault: true } : {}),
           ...(galleryEntry.plugin?.legacyTools ? { legacyPluginTools: true } : {}),
-          // Telem.AI attributes each search to the Paperclip company, agent,
+          // Telem.AI attributes each search to the Orkania company, agent,
           // run and issue, so its catalog connection forwards those context
           // headers by default (the gateway still drops empty values). A
           // reconnect keeps the policy the operator saved on the connection.
@@ -2360,7 +2360,7 @@ export function toolAccessService(
     }
     // A pasted URL or an explicitly customer-owned curated method may arrive
     // with a client the operator preregistered in the provider's console. Record
-    // the client id now; the secret becomes an encrypted Paperclip secret below.
+    // the client id now; the secret becomes an encrypted Orkania secret below.
     if (input.oauthClient) {
       config.oauth = {
         clientId: input.oauthClient.clientId.trim(),
@@ -2677,7 +2677,7 @@ export function toolAccessService(
         }
         if (!applicationRow) {
           throw conflict(
-            "Paperclip could not allocate a unique connection name",
+            "Orkania could not allocate a unique connection name",
             {
               code: "tool_access_name_allocation_exhausted",
             },
@@ -3029,7 +3029,7 @@ export function toolAccessService(
             .where(eq(toolConnections.id, connectionRow.id));
           const endpoints = await discoverOAuthEndpoints(oauthConnection).catch(
             (discoveryError: unknown) => {
-              // "This server advertised an address Paperclip refuses to open" is a
+              // "This server advertised an address Orkania refuses to open" is a
               // refusal, not a failed discovery: keep it instead of collapsing it
               // into the generic sign-in-required error.
               if (isOAuthEndpointRejection(discoveryError))
@@ -3870,7 +3870,7 @@ export function toolAccessService(
       throw conflict("Archived app connections cannot be reconnected");
     if (connection.credentialSource === "vercel_connect") {
       throw conflict(
-        "Manage this connector in Vercel Connect, then run a Paperclip health check to verify it.",
+        "Manage this connector in Vercel Connect, then run an Orkania health check to verify it.",
         {
           code: "vercel_connect_managed_externally",
           manageUrl: vercelConnectIntegrationStatus().manageUrl,
@@ -4081,11 +4081,11 @@ export function toolAccessService(
     if (!isAwsMcpConnection(row) || row.config.connectionMethodKey !== "aws-role") {
       throw unprocessable("This connection does not use an AWS role.", { code: "aws_role_setup_unavailable" });
     }
-    // Without a usable public address Paperclip cannot sign, so a recorded issuer would only look usable.
+    // Without a usable public address Orkania cannot sign, so a recorded issuer would only look usable.
     const origin = workloadIdentityIssuerOrigin();
     if (!origin.available) return { available: false, reason: origin.reason };
     const issuer = workloadIdentityIssuer(origin.origin, companyId);
-    // Paperclip signs only as its current address, so a draft set up for an older one could never pass
+    // Orkania signs only as its current address, so a draft set up for an older one could never pass
     // the test: it is saved again first. Reconnecting a connection records the current address, so it
     // gets setup for that address.
     const recorded = row.config[AWS_MCP_ISSUER_CONFIG_KEY];
@@ -5158,7 +5158,7 @@ export function toolAccessService(
             .sort()
             .map((key) => {
               warnings.push(
-                `Header ${key} will be stored as a Paperclip secret before activation.`,
+                `Header ${key} will be stored as an Orkania secret before activation.`,
               );
               return {
                 configPath: `headers.${key}`,
@@ -5181,7 +5181,7 @@ export function toolAccessService(
         }
         if (typeof server.command === "string") {
           warnings.push(
-            "Imported stdio commands stay draft-only unless mapped to an approved Paperclip template.",
+            "Imported stdio commands stay draft-only unless mapped to an approved Orkania template.",
           );
           return {
             name,

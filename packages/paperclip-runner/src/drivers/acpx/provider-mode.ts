@@ -22,7 +22,7 @@ const adapters: Readonly<Record<string, ProviderModeAdapter | undefined>> = {
     admit: mode => createCursorModeAdmission(resolveCursorSessionMode(mode)),
     configKey: "mode",
   },
-  // `swarm` is set by Paperclip only for a turn the signed-in user started with
+  // `swarm` is set by Orkania only for a turn the signed-in user started with
   // a trusted /swarm. It selects the Antigravity CLI route, whose own runtime
   // sets and verifies the native mode (antigravity-swarm-runtime.ts).
   antigravity: {

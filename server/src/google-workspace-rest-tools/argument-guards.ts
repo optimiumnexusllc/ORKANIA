@@ -94,7 +94,7 @@ function eventFrom(read: GoogleCalendarEventRead): Record<string, unknown> | nul
 export function googleCalendarSeriesRefusal(read: GoogleCalendarEventRead): GoogleWorkspaceRefusal | null {
   const event = read.isError ? null : eventFrom(read);
   if (!event || (event.id === undefined && event.eventId === undefined && event.start === undefined)) {
-    return { code: "delete_target_unverified", message: "Paperclip reads an event before it deletes it, to make sure the ID is not a whole recurring series, and that read did not return the event. Check the eventId and calendarId with get_event. Nothing was deleted." };
+    return { code: "delete_target_unverified", message: "Orkania reads an event before it deletes it, to make sure the ID is not a whole recurring series, and that read did not return the event. Check the eventId and calendarId with get_event. Nothing was deleted." };
   }
   const recurrence = event.recurrence;
   return Array.isArray(recurrence) && recurrence.length > 0 && !event.recurringEventId ? SERIES_REFUSAL : null;

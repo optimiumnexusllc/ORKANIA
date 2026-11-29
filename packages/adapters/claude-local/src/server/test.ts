@@ -180,7 +180,7 @@ export async function testEnvironment(
       });
     }
 
-    // When probing a remote target, the Paperclip host's process.env does not
+    // When probing a remote target, the Orkania host's process.env does not
     // reflect what the agent will actually see at runtime. Only consider env
     // vars from the adapter config in that case; the probe itself will surface
     // any auth issues on the remote box.
@@ -306,7 +306,7 @@ export async function testEnvironment(
             ? `Detected Claude Code ${detectedCliVersion}.`
             : "Could not determine the installed Claude Code version.",
           hint: targetIsSandbox && command === "claude"
-            ? "Paperclip could not prepare a compatible Claude runtime. Retry connecting."
+            ? "Orkania could not prepare a compatible Claude runtime. Retry connecting."
             : "Upgrade Claude Code or restore the default ACP lane, then retry the Test.",
         });
       }
@@ -327,8 +327,8 @@ export async function testEnvironment(
         checks.push({
           code: "claude_hello_probe_skipped_unresolved_command",
           level: "warn",
-          message: "Skipped the Claude hello probe because `claude` is not installed on the Paperclip host.",
-          hint: "Install the `claude` CLI on the Paperclip host, then retry the Test.",
+          message: "Skipped the Claude hello probe because `claude` is not installed on the Orkania host.",
+          hint: "Install the `claude` CLI on the Orkania host, then retry the Test.",
         });
       } else {
         const model = configuredModel;

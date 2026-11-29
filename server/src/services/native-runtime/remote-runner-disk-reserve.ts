@@ -3,7 +3,7 @@ import { SANDBOX_DISK_FULL_FAILURE_CODE } from "../../vendor/paperclip-runner/in
 
 /**
  * The agent can fill a managed sandbox's disk. runnerd then cannot write its
- * state and exits, and its relaunch cannot upload its launch files. Paperclip
+ * state and exits, and its relaunch cannot upload its launch files. Orkania
  * holds this much disk in each managed sandbox and releases it to relaunch the
  * runner, so the agent's turn continues and its tools report the full disk.
  */

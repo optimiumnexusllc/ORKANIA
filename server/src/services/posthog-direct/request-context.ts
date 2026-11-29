@@ -4,7 +4,7 @@ import { isPostHogDirectDeliveryEnabled, resolveCloudPostHogConfig } from "../cl
 import { scopedTelemetryCompanyId, scopedTelemetryPerson } from "../../telemetry-company-scope.js";
 
 /**
- * Request-scoped analytics context for Paperclip Cloud direct delivery.
+ * Request-scoped analytics context for Orkania Cloud direct delivery.
  *
  * The store holds the live request so the acting user is read from the
  * authenticated actor when an event is tracked, whichever middleware set it.

@@ -3,7 +3,7 @@ import type { HeartbeatQueueDependencies } from "./queue.js";
 
 export const QUEUED_RUN_STALLED_CODE = "queued_run_stalled";
 export const QUEUED_RUN_STALLED_MESSAGE =
-  "Paperclip replaced this run with a new one: it had waited over an hour to start while its agent started other work.";
+  "Orkania replaced this run with a new one: it had waited over an hour to start while its agent started other work.";
 
 type StalledRunLifecycle = Pick<HeartbeatQueueDependencies,
   "setRunStatusFromLive" | "setWakeupStatus" | "appendRunEvent" | "releaseIssueExecutionAndPromote">;

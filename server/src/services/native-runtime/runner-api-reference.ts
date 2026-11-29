@@ -521,7 +521,7 @@ export const runnerApiReference: Record<string, { section: string; description?:
       },
       {
         "body": {
-          "name": "Paperclip Mobile App",
+          "name": "Orkania Mobile App",
           "description": "Ship iOS + Android client",
           "status": "planned",
           "goalIds": [
@@ -538,7 +538,7 @@ export const runnerApiReference: Record<string, { section: string; description?:
       },
       {
         "body": {
-          "name": "Paperclip Mobile App",
+          "name": "Orkania Mobile App",
           "description": "Ship iOS + Android client",
           "status": "planned"
         }
@@ -807,7 +807,7 @@ export const runnerApiReference: Record<string, { section: string; description?:
           "instructionsBundle": {
             "entryFile": "AGENTS.md",
             "files": {
-              "AGENTS.md": "# Marketing Analyst\nResearch markets and competitors. Report findings with sources to your manager. Follow the Paperclip operational skill.\n"
+              "AGENTS.md": "# Marketing Analyst\nResearch markets and competitors. Report findings with sources to your manager. Follow the Orkania operational skill.\n"
             }
           },
           "runtimeConfig": {

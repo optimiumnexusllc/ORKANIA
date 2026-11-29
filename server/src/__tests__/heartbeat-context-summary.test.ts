@@ -335,9 +335,9 @@ describe("buildPaperclipTaskMarkdown", () => {
       expect(markdown).toContain("Access → Invite people");
       expect(markdown).toContain("expires after 15 minutes");
       expect(markdown).toContain("wait for an admin to approve before confirming");
-      expect(markdown).toContain("their own current Paperclip permissions");
+      expect(markdown).toContain("their own current Orkania permissions");
       expect(markdown).toContain("does not send an invitation or grant access");
-      expect(markdown).toContain("does not authorize that person in Paperclip");
+      expect(markdown).toContain("does not authorize that person in Orkania");
     }
   });
 
@@ -467,7 +467,7 @@ describe("buildPaperclipTaskMarkdown", () => {
       "do not ask for another chat connection",
     );
     expect(markdown).toContain(
-      "attach the file directly to this Paperclip task or paste the needed text",
+      "attach the file directly to this Orkania task or paste the needed text",
     );
     expect(markdown).toContain(
       "Never borrow browser cookies or forward credentials to an attachment URL",

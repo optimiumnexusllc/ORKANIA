@@ -35,7 +35,7 @@ export function resolveCloudTrialInferenceEnabled(env: CloudInstanceEnv = proces
 }
 
 /**
- * PostHog settings for a Paperclip Cloud stack. Present only on a
+ * PostHog settings for an Orkania Cloud stack. Present only on a
  * Cloud-managed instance that has a project token and a stack id; every
  * self-hosted install resolves `null` and keeps the collector path.
  */

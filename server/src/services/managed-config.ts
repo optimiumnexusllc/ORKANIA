@@ -1,7 +1,7 @@
 /**
  * Cloud managed-config bootstrap (harness → app contract).
  *
- * Instances managed by the Paperclip Cloud harness receive one environment
+ * Instances managed by the Orkania Cloud harness receive one environment
  * variable, `PAPERCLIP_MANAGED_CONFIG`, holding a single JSON document:
  *
  *   {

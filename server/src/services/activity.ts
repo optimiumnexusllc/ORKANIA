@@ -62,7 +62,7 @@ export function activityActorFallbackName(actorType: string, actorId: string) {
   if (actorType === "user") return actorId === "local-board" ? "Board" : "A board member";
   if (actorType === "agent") return "An agent";
   if (actorType === "plugin") return "A plugin";
-  return "Paperclip";
+  return "Orkania";
 }
 
 /** Wake reasons recorded when a person presses Retry on a failed run or task. */
@@ -87,11 +87,11 @@ export function describeRunRetry(
   // The run's own start decides first: automatic recovery after a person's
   // Task Retry inherits that Retry's request, but the person did not start it.
   if (run.invocationSource === "automation") {
-    return { kind: "automatic", summary: "Paperclip retried the failed run automatically; no person pressed Retry." };
+    return { kind: "automatic", summary: "Orkania retried the failed run automatically; no person pressed Retry." };
   }
   if (wake?.requestedByActorType === "user" && wake.reason && PERSON_RETRY_WAKE_REASONS.has(wake.reason)) {
     const name = personName?.trim() || "A board member";
-    return { kind: "person", personName: name, summary: `${name} pressed Retry on the failed run. Paperclip did not retry it automatically.` };
+    return { kind: "person", personName: name, summary: `${name} pressed Retry on the failed run. Orkania did not retry it automatically.` };
   }
   return null;
 }

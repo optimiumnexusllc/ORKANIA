@@ -12,9 +12,9 @@ import { GENERATED_ANTIGRAVITY_SWARM_PROVIDER_MODE, type GeneratedAntigravitySwa
  * closed on any difference:
  *
  * - agent identity and version from `initialize` equal the pinned CLI;
- * - the CLI accepts Paperclip's instructions through `systemPrompt.append`;
+ * - the CLI accepts Orkania's instructions through `systemPrompt.append`;
  * - the session's working directory is the task workspace, and the only MCP
- *   server is the runner-owned Paperclip bridge;
+ *   server is the runner-owned Orkania bridge;
  * - session mode reads back as `auto` after `session/set_mode`;
  * - model family and thinking level read back as the agent's configured model;
  * - none of those change later in the session;
@@ -33,7 +33,7 @@ export type AntigravitySwarmErrorCode =
   | "ANTIGRAVITY_SWARM_RECEIPT_MISMATCH"
   | "ANTIGRAVITY_SWARM_WORKSPACE_ESCAPE"
   | "ANTIGRAVITY_SWARM_HELPERS_TIMEOUT"
-  /** The swarm turn ended without handing in (no helpers ran, or Paperclip blocked an action). */
+  /** The swarm turn ended without handing in (no helpers ran, or Orkania blocked an action). */
   | "ANTIGRAVITY_SWARM_NO_RESULT";
 
 const CATEGORY: Record<AntigravitySwarmErrorCode, ProviderFailure["category"]> = {
@@ -181,7 +181,7 @@ export function createAntigravitySwarmGuard(options: AntigravitySwarmGuardOption
         mismatch("the Antigravity CLI did not report its pinned version");
       }
       const append = record(record(record(record(value.agentCapabilities)._meta).antigravity).systemPrompt).append;
-      if (append !== true) mismatch("the Antigravity CLI cannot receive Paperclip's instructions");
+      if (append !== true) mismatch("the Antigravity CLI cannot receive Orkania's instructions");
       state.agentName = info.name as string;
       state.agentVersion = info.version as string;
     },
@@ -190,11 +190,11 @@ export function createAntigravitySwarmGuard(options: AntigravitySwarmGuardOption
       if (params.cwd !== options.workspace) mismatch("the session is not in the task folder");
       const servers = Array.isArray(params.mcpServers) ? params.mcpServers.map(record) : [];
       if (servers.length !== 1 || servers[0]!.name !== ANTIGRAVITY_SWARM_MCP_SERVER || servers[0]!.type !== "http") {
-        mismatch("the session must use only Paperclip's own tools");
+        mismatch("the session must use only Orkania's own tools");
       }
       const appended = record(record(record(params._meta).antigravity).systemPrompt).append;
       if (typeof appended !== "string" || antigravitySwarmInstructionDigest(appended) !== instructionDigest) {
-        mismatch("Paperclip's instructions are missing from the session");
+        mismatch("Orkania's instructions are missing from the session");
       }
       state.mcpServers = [ANTIGRAVITY_SWARM_MCP_SERVER];
     },

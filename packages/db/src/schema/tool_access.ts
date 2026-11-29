@@ -938,7 +938,7 @@ export const toolMcpTasks = pgTable(
     status: text("status").notNull(),
     pollIntervalMs: integer("poll_interval_ms"),
     ttlMs: integer("ttl_ms"),
-    /** When Paperclip stops tracking the task (the provider's TTL, capped). */
+    /** When Orkania stops tracking the task (the provider's TTL, capped). */
     expiresAt: timestamp("expires_at", { withTimezone: true }).notNull(),
     /** Next background check; null when nothing is left to do. */
     nextPollAt: timestamp("next_poll_at", { withTimezone: true }),

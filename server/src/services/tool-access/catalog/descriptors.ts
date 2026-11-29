@@ -18,7 +18,7 @@ function asRecord(value: unknown): Record<string, unknown> {
 export type McpToolDescriptor = {
   name: string;
   title?: string | null;
-  /** Raw upstream title before Paperclip substitutes a local display title; in-memory only. */
+  /** Raw upstream title before Orkania substitutes a local display title; in-memory only. */
   upstreamTitle?: string | null;
   description?: string | null;
   inputSchema?: Record<string, unknown>;

@@ -556,7 +556,7 @@ export async function testCodexAcpEnvironment(
       code: "codex_acp_remote_target",
       level: "info",
       message: "Codex ACP will run against the remote execution environment.",
-      hint: "Remote ACP requires a bidirectional process target such as SSH or Paperclip's sandbox process-session bridge.",
+      hint: "Remote ACP requires a bidirectional process target such as SSH or Orkania's sandbox process-session bridge.",
     });
   }
 
@@ -647,13 +647,13 @@ export async function testCodexAcpEnvironment(
       checks.push({
         code: "codex_acp_credentials_missing",
         level: "warn",
-        message: "No Codex ACP credentials visible to the Paperclip server were detected.",
-        hint: "Set OPENAI_API_KEY in the agent adapter env, set it in the Paperclip server environment, or run `codex login` for the same OS user that runs the Paperclip server before starting a Codex ACP agent. A `/login` in a separate Codex/chat session does not authenticate the server.",
+        message: "No Codex ACP credentials visible to the Orkania server were detected.",
+        hint: "Set OPENAI_API_KEY in the agent adapter env, set it in the Orkania server environment, or run `codex login` for the same OS user that runs the Orkania server before starting a Codex ACP agent. A `/login` in a separate Codex/chat session does not authenticate the server.",
       });
     }
   } else if (targetIsSandbox) {
     // The ACP Test does not probe the sandbox, so it predicts readiness from the
-    // credentials the Paperclip server can seed into the sandbox. The host
+    // credentials the Orkania server can seed into the sandbox. The host
     // environment is not seeded, so only the adapter config key counts here.
     const configApiKey = isNonEmpty(envConfig.OPENAI_API_KEY) ? envConfig.OPENAI_API_KEY : null;
     const configuredCodexHome = isNonEmpty(envConfig.CODEX_HOME) ? envConfig.CODEX_HOME : null;

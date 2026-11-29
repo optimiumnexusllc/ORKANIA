@@ -17,7 +17,7 @@ export const CODEX_HELLO_PROBE_MODEL_REJECTED_CHECK_CODE = "codex_hello_probe_mo
 /**
  * Run `codex --version` where the run would execute it. Never cached: an
  * operator may upgrade Codex, or promote a new sandbox image, while the
- * Paperclip server keeps running, and the next Test should see the change.
+ * Orkania server keeps running, and the next Test should see the change.
  */
 export async function readCodexCommandVersion(input: {
   runId: string;
@@ -49,7 +49,7 @@ export async function readCodexCommandVersion(input: {
 
 function sandboxUpgradeHint(targetIsSandbox: boolean): string {
   return targetIsSandbox
-    ? "Promote a sandbox image that ships the Codex CLI version Paperclip pins, then retry the Test. Adding a model to the catalog does not update the Codex CLI baked into existing sandbox images."
+    ? "Promote a sandbox image that ships the Codex CLI version Orkania pins, then retry the Test. Adding a model to the catalog does not update the Codex CLI baked into existing sandbox images."
     : "Upgrade Codex (for example `npm install -g @openai/codex@latest`) where this agent runs, then retry the Test.";
 }
 

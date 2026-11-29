@@ -128,7 +128,7 @@ export interface McpAppRunContextEntry {
 /**
  * The context block a run receives. The app's words are quoted as JSON data
  * under a heading that says they are untrusted, so they never read as
- * instructions from Paperclip or the user.
+ * instructions from Orkania or the user.
  */
 export function renderMcpAppRunContext(entries: McpAppRunContextEntry[]): string | null {
   if (entries.length === 0) return null;

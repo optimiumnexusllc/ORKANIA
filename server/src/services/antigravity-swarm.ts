@@ -43,7 +43,7 @@ export function antigravitySwarmRefusal(input: {
   workMode?: string | null;
 }): string | null {
   if (!input.enabled) {
-    return "Swarm is not turned on for this Paperclip. An instance admin can turn on \"Google Antigravity swarm\" in Settings, Experimental.";
+    return "Swarm is not turned on for this Orkania. An instance admin can turn on \"Google Antigravity swarm\" in Settings, Experimental.";
   }
   if (!isAntigravityAgent(input.agent)) return "Swarm works only for tasks assigned to a Google Antigravity agent.";
   if (input.planning || input.workMode === "planning") return "Swarm is not available while the task is in Plan mode: helpers change files. Approve the plan first, then send /swarm.";
@@ -300,7 +300,7 @@ async function selectSwarm(tx: Db, input: Parameters<typeof resolveAntigravitySw
     return { refusal: "The swarm for this request did not finish. Send /swarm again, or use Retry, to start it again." };
   }
   if (!manual && attempts.filter(run => ["failed", "timed_out"].includes(run.status)).length >= ANTIGRAVITY_SWARM_AUTOMATIC_ATTEMPTS) {
-    return { refusal: "The swarm did not finish after three attempts, so Paperclip stopped retrying it. Send /swarm again to start a new one." };
+    return { refusal: "The swarm did not finish after three attempts, so Orkania stopped retrying it. Send /swarm again to start a new one." };
   }
   const refusal = antigravitySwarmRefusal({ enabled: await swarmEnabled(tx), agent: input.agent, remote: input.remote, planning: input.planning,
     ...(input.workMode !== undefined ? { workMode: input.workMode } : {}) });
@@ -318,7 +318,7 @@ async function selectSwarm(tx: Db, input: Parameters<typeof resolveAntigravitySw
       commentId,
       ...(input.replacedCommentIds.length ? { replacedCommentIds: input.replacedCommentIds } : {}),
       summary: (input.replacedCommentIds.length ? "Your latest /swarm request replaced the earlier one, which did not run. " : "") +
-        "Started a Google Antigravity swarm with helpers. Helper actions are approved automatically by Antigravity's auto mode. Paperclip does not sandbox the helpers on this computer and cannot see their shell commands, which can write outside the task folder (for example in temp directories). Usage is one total for the coordinator and its helpers.",
+        "Started a Google Antigravity swarm with helpers. Helper actions are approved automatically by Antigravity's auto mode. Orkania does not sandbox the helpers on this computer and cannot see their shell commands, which can write outside the task folder (for example in temp directories). Usage is one total for the coordinator and its helpers.",
     },
   });
   return { commentId, request };

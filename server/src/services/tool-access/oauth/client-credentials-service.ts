@@ -99,7 +99,7 @@ function issuerChangedError(advertised: string[]) {
     try { return new URL(value).host; } catch { return value; }
   });
   return unprocessable(
-    `This server now sends sign-in to a different service${hosts.length ? ` (${hosts.join(", ")})` : ""}. Paperclip won't send this connection's credentials there. Set up machine sign-in again to trust the new service.`,
+    `This server now sends sign-in to a different service${hosts.length ? ` (${hosts.join(", ")})` : ""}. Orkania won't send this connection's credentials there. Set up machine sign-in again to trust the new service.`,
     { code: "client_credentials_issuer_changed" },
   );
 }
@@ -245,7 +245,7 @@ export function createClientCredentialsService(db: Db, deps: Dependencies) {
     const self = await signInServiceMetadata(new URL(serverUrl).origin);
     if (self) return self;
     throw unprocessable(
-      "Paperclip couldn't find this server's sign-in service. Enter the sign-in service address or token URL from the provider's docs.",
+      "Orkania couldn't find this server's sign-in service. Enter the sign-in service address or token URL from the provider's docs.",
       { code: "client_credentials_server_not_found" },
     );
   }
@@ -304,7 +304,7 @@ export function createClientCredentialsService(db: Db, deps: Dependencies) {
     if (!settings) throw unprocessable("This connection doesn't use machine sign-in", { code: "client_credentials_not_configured" });
     const clientId = overrides.clientId ?? settings.clientId;
     if (!clientId) {
-      throw unprocessable("Enter the client ID the provider gave you for Paperclip.", { code: "client_credentials_client_id_missing" });
+      throw unprocessable("Enter the client ID the provider gave you for Orkania.", { code: "client_credentials_client_id_missing" });
     }
     const authMethod = overrides.authMethod ?? settings.authMethod;
     const scopes = overrides.scopes ?? settings.scopes;
@@ -315,7 +315,7 @@ export function createClientCredentialsService(db: Db, deps: Dependencies) {
       const privateKeyPem = overrides.signingKey?.privateKeyPem
         ?? await vaultValue(connection, overrides.usePendingKey ? CLIENT_PRIVATE_KEY_NEXT_PATH : CLIENT_PRIVATE_KEY_PATH, actor);
       if (!key || !privateKeyPem) {
-        throw unprocessable("This connection's Paperclip key is missing. Set up machine sign-in again.", { code: "client_credentials_key_missing" });
+        throw unprocessable("This connection's Orkania key is missing. Set up machine sign-in again.", { code: "client_credentials_key_missing" });
       }
       // The key ID comes from the private key actually read, never from config
       // alone: a refresh that overlaps a rotation may read the new key while
@@ -332,7 +332,7 @@ export function createClientCredentialsService(db: Db, deps: Dependencies) {
     } else {
       clientSecret = overrides.clientSecret ?? await vaultValue(connection, CLIENT_SECRET_PATH, actor);
       if (!clientSecret) {
-        throw unprocessable("Enter the client secret the provider gave you for Paperclip.", { code: "client_credentials_secret_missing" });
+        throw unprocessable("Enter the client secret the provider gave you for Orkania.", { code: "client_credentials_secret_missing" });
       }
     }
     try {
@@ -352,7 +352,7 @@ export function createClientCredentialsService(db: Db, deps: Dependencies) {
       if (providerError === "invalid_client" || providerError === "unauthorized_client") {
         throw unprocessable(
           authMethod === "private_key_jwt"
-            ? "The provider didn't accept Paperclip's key. Check the client ID and that the public key shown here is registered for it."
+            ? "The provider didn't accept Orkania's key. Check the client ID and that the public key shown here is registered for it."
             : "The provider didn't accept the client ID and secret. Check both and try again.",
           { code: "client_credentials_rejected", providerError },
         );
@@ -480,7 +480,7 @@ export function createClientCredentialsService(db: Db, deps: Dependencies) {
     let generated: Awaited<ReturnType<typeof generateClientKeyPair>> | null = null;
     if (input.method === "paperclip_key") {
       if (service.authMethods.length > 0 && !service.authMethods.includes("private_key_jwt")) {
-        throw unprocessable("This provider doesn't accept Paperclip keys. Choose Client secret instead.", {
+        throw unprocessable("This provider doesn't accept Orkania keys. Choose Client secret instead.", {
           code: "client_credentials_key_unsupported",
         });
       }
@@ -488,7 +488,7 @@ export function createClientCredentialsService(db: Db, deps: Dependencies) {
       generated = await generateClientKeyPair(chooseAssertionAlgorithm(service.signingAlgorithms), createdAt);
     } else {
       if (service.authMethods.length > 0 && !service.authMethods.some((method) => method === "client_secret_basic" || method === "client_secret_post")) {
-        throw unprocessable("This provider doesn't accept client secrets. Choose Paperclip key instead.", {
+        throw unprocessable("This provider doesn't accept client secrets. Choose Orkania key instead.", {
           code: "client_credentials_secret_unsupported",
         });
       }

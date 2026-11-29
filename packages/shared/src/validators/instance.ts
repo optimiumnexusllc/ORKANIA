@@ -103,7 +103,7 @@ export const instanceExperimentalSettingsSchema = z.object({
   // no redeploy. The host reads this per run before it selects the transport.
   enableSandboxDuplexBridge: z.boolean().default(false),
   // MCP Tasks (io.modelcontextprotocol/tasks): durable long provider calls.
-  // Off: Paperclip never declares the extension, so servers never return tasks.
+  // Off: Orkania never declares the extension, so servers never return tasks.
   enableMcpTasks: z.boolean().default(false),
   // Trusted /swarm for Google Antigravity agents (Antigravity CLI route). Default off.
   enableAntigravitySwarm: z.boolean().default(false),

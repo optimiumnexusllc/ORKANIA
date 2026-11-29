@@ -10,8 +10,8 @@ export function toolCallLoopContinuationKey(runId: string): string {
   return `${AGENT_TOOL_CALL_LOOP}:${runId}`;
 }
 
-export const TOOL_CALL_LOOP_HINT = "The previous turn kept sending one tool call that Paperclip had already refused. "
-  + "Do not send it again unchanged. Prefer a dedicated Paperclip tool, such as set_task_title, report_progress or write_document, over call_api. "
+export const TOOL_CALL_LOOP_HINT = "The previous turn kept sending one tool call that Orkania had already refused. "
+  + "Do not send it again unchanged. Prefer a dedicated Orkania tool, such as set_task_title, report_progress or write_document, over call_api. "
   + "If call_api is the only way, send every required argument, including body, as a top-level argument.";
 const MAX_TRACKED_FAILURES = 64;
 const MAX_RESPONSE_EXCERPT = 2_000;
@@ -75,7 +75,7 @@ export class RepeatedToolFailureGuard {
       this.#runRefusals += 1;
       if (prior.refusals >= TOOL_CALL_LOOP_REFUSAL_LIMIT || this.#runRefusals >= TOOL_CALL_LOOP_RUN_REFUSAL_LIMIT) {
         throw new ToolCallLoopError(call.tool, prior.refusals, this.#runRefusals, argumentNames(call.arguments), prior.status,
-          `This call was not run, and Paperclip stopped this turn: ${call.tool} was refused ${prior.refusals} times in this run with these exact arguments. `
+          `This call was not run, and Orkania stopped this turn: ${call.tool} was refused ${prior.refusals} times in this run with these exact arguments. `
           + `${receivedArguments(call.arguments)} The task continues in a fresh session. ${TOOL_CALL_LOOP_HINT}`,
           prior.details);
       }
@@ -157,7 +157,7 @@ function returnedFailure(result: unknown): Omit<Failure, "count"> | null {
 function repeatedNote(count: number, call: ToolCall): string {
   return `This exact call has now failed ${count} times with the same arguments. ${receivedArguments(call.arguments)} `
     + "If you meant to send another argument, it did not arrive; send it as a top-level argument exactly as described above. "
-    + "Paperclip will not run this exact call again in this run. Change the arguments, or stop and tell the user what blocked you.";
+    + "Orkania will not run this exact call again in this run. Change the arguments, or stop and tell the user what blocked you.";
 }
 
 function argumentNames(value: unknown): string[] {

@@ -120,7 +120,7 @@ export function createSpekoProvider(apiKey: string, transport: typeof fetch = fe
       const maxDurationSeconds = z.number().int().min(30).max(1800).parse(input.maxDurationSeconds);
       const firstMessage = input.firstMessage !== undefined
         ? z.string().trim().min(1).max(2000).parse(input.firstMessage)
-        : "Hi, this is your Paperclip agent calling as requested. Is now a good time?";
+        : "Hi, this is your Orkania agent calling as requested. Is now a good time?";
       // Per-call signed pre-call overrides bind automatic reply delivery. Never mutate
       // the shared persona during dialing: browser sessions use result hints.
       const result = await request("/v1/sessions/phone", {
@@ -162,7 +162,7 @@ export function createSpekoProvider(apiKey: string, transport: typeof fetch = fe
     async configureWebhook(agentId: string, url: string, secret: string, webhookId?: string) {
       const callback = new URL(url);
       if (callback.protocol !== "https:" || callback.username || callback.password || callback.hash || callback.search) throw new Error("Public HTTPS callback required");
-      const result = await request(`/v1/webhooks${webhookId ? `/${pathId(webhookId)}` : ""}`, { name: "Paperclip voice calls", url: callback.href, events: ["call.pre_call", "call.status", "call.report"], allAgents: false, agentIds: [providerId.parse(agentId)], timeoutMs: 3500, signingSecretSource: "custom", signingSecret: secret }, webhookId ? "PATCH" : undefined);
+      const result = await request(`/v1/webhooks${webhookId ? `/${pathId(webhookId)}` : ""}`, { name: "Orkania voice calls", url: callback.href, events: ["call.pre_call", "call.status", "call.report"], allAgents: false, agentIds: [providerId.parse(agentId)], timeoutMs: 3500, signingSecretSource: "custom", signingSecret: secret }, webhookId ? "PATCH" : undefined);
       const parsed = z.object({id: providerId}).safeParse(result);
       if (!parsed.success) throw new SpekoProviderError("invalid_response", true);
       return parsed.data;

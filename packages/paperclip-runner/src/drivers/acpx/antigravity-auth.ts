@@ -39,7 +39,7 @@ function recordUsedRedirectCodeDigest(digest: string): void {
 export type AntigravityBrowserLoginFailureReason = "runtime_unavailable" | "start_failed" | "login_incomplete" | "aborted";
 
 const FAILURE_MESSAGES: Readonly<Record<AntigravityBrowserLoginFailureReason, string>> = {
-  runtime_unavailable: "This server does not have the current Google Antigravity runtime, so Google sign-in cannot start. Use a Google API key instead, or update Paperclip on this server.",
+  runtime_unavailable: "This server does not have the current Google Antigravity runtime, so Google sign-in cannot start. Use a Google API key instead, or update Orkania on this server.",
   start_failed: "Google sign-in could not start on this server. Start sign-in again.",
   login_incomplete: LOGIN_ERROR,
   aborted: LOGIN_ERROR,

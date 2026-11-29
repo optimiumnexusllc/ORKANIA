@@ -125,6 +125,7 @@ const AppNotConnected = lazy(() => import("./pages/apps/AppNotConnected").then((
 const GatewaysList = lazy(() => import("./pages/apps/gateways/GatewaysList").then((module) => ({ default: module.GatewaysList })));
 const GatewayDetail = lazy(() => import("./pages/apps/gateways/GatewayDetail").then((module) => ({ default: module.GatewayDetail })));
 const CompanySkills = lazy(() => import("./pages/CompanySkills").then((module) => ({ default: module.CompanySkills })));
+const LegalPage = lazy(() => import("./pages/Legal").then((module) => ({ default: module.LegalPage })));
 const TeamCatalog = lazy(() => import("./pages/TeamCatalog").then((module) => ({ default: module.TeamCatalog })));
 const SkillSources = lazy(() => import("./pages/SkillSources").then((module) => ({ default: module.SkillSources })));
 const SkillStudio = lazy(() => import("./pages/SkillStudio").then((module) => ({ default: module.SkillStudio })));
@@ -804,6 +805,7 @@ export function App() {
     <>
         <Route path="oauth-handoff" element={<PaperclipCloudOAuthHandoffPage />} />
         <Route path="auth" element={<AuthPage />} />
+        <Route path="legal/:doc?" element={<LegalPage />} />
         <Route path="board-claim/:token" element={<BoardClaimPage />} />
         <Route path="mcp-connect/:id" element={<McpConnectPage />} />
         <Route path="dot-connect/:id" element={<McpConnectPage agentPairingOnly />} />

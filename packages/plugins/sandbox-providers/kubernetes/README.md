@@ -1,6 +1,6 @@
 # @paperclipai/plugin-kubernetes (alpha)
 
-First-party Paperclip sandbox-provider plugin for Kubernetes.
+First-party Orkania sandbox-provider plugin for Kubernetes.
 
 **Alpha:** the default backend (`sandbox-cr`) is built on `kubernetes-sigs/agent-sandbox` v1alpha1 — expect breaking changes as that CRD evolves toward Beta. A stable fallback backend (`job`, using `batch/v1` Job) is available for clusters without agent-sandbox installed, but it does NOT support multi-command exec (paperclip-server's adapter-install pattern requires sandbox-cr).
 
@@ -54,7 +54,7 @@ Create a `sandbox` environment with `driver: kubernetes`. One of these auth fiel
 
 - `inCluster: true` — use the in-pod ServiceAccount credentials (when paperclip-server runs inside the same cluster).
 - `kubeconfig: <YAML>` — inline kubeconfig (stored as a company secret).
-- `kubeconfigSecretRef: <secret-uuid>` — reference to an existing Paperclip secret.
+- `kubeconfigSecretRef: <secret-uuid>` — reference to an existing Orkania secret.
 
 Common optional fields:
 

@@ -288,7 +288,7 @@ export function createManagedGoogleAccessRemoval(db: Db, deps: {
           if (summary.result === "not_ended" || summary.result === "retrying") {
             logger.warn(
               { companyId: connection.companyId, connectionId: connection.id, result: summary.result, outcomes: summary.outcomes },
-              "Paperclip Cloud did not end Google access for a removed connection",
+              "Orkania Cloud did not end Google access for a removed connection",
             );
           }
           await recordAudit(connection, actor, scope, summary);

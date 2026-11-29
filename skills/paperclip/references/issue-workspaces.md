@@ -85,7 +85,7 @@ For QA/browser checks, use the service whose `status` is `running` and whose `he
 
 ## MCP Tools
 
-When the Paperclip MCP tools are available, prefer these issue-scoped tools:
+When the Orkania MCP tools are available, prefer these issue-scoped tools:
 
 - `paperclipGetIssueWorkspaceRuntime` — reads `currentExecutionWorkspace` and service URLs for an issue.
 - `paperclipControlIssueWorkspaceServices` — starts, stops, or restarts the current issue workspace services.

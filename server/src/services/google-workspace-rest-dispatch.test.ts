@@ -96,7 +96,7 @@ describe("googleWorkspaceCatalogToolTitle", () => {
     }
   });
 
-  it("uses the Paperclip tool title for services with REST tools, for both transports", () => {
+  it("uses the Orkania tool title for services with REST tools, for both transports", () => {
     expect(googleWorkspaceCatalogToolTitle("google-workspace", "gmail__get_message", null)).toBe("Gmail: Read a message");
     expect(googleWorkspaceCatalogToolTitle("google-workspace", "gmail__get_message", "Get Message")).toBe("Gmail: Read a message");
     expect(googleWorkspaceCatalogToolTitle("google-workspace", "calendar__list_events", null)).toBe("Calendar: List events");
@@ -166,7 +166,7 @@ describe("callGoogleWorkspaceRest", () => {
 
   it("refuses a service the REST tools do not implement", async () => {
     await expect(callGoogleWorkspaceRest({ service: "chat", toolName: "send_message", arguments: {}, maxResultBytes: 1_000_000, credentialHeaders: {}, fetch: vi.fn() }))
-      .rejects.toThrow("no Paperclip REST tools");
+      .rejects.toThrow("no Orkania REST tools");
   });
 });
 

@@ -33,10 +33,10 @@ export function antigravityConnectionRefusal(input: {
   if (input.remote && input.releasePending && !(input.remoteCandidateAdmitted && input.apiKey)) {
     if (input.remoteCandidateAdmitted) {
       return { code: ANTIGRAVITY_REMOTE_SIGN_IN_UNSUPPORTED,
-        message: "Google sign-in for Google Antigravity works only on the Paperclip host. To run this agent in a cloud environment, connect a Google API key instead." };
+        message: "Google sign-in for Google Antigravity works only on the Orkania host. To run this agent in a cloud environment, connect a Google API key instead." };
     }
     return { code: ANTIGRAVITY_REMOTE_UNAVAILABLE,
-      message: "Google Antigravity runs only on the Paperclip host for now. Choose the Paperclip host as this agent's environment." };
+      message: "Google Antigravity runs only on the Orkania host for now. Choose the Orkania host as this agent's environment." };
   }
   return null;
 }

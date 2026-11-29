@@ -2084,7 +2084,7 @@ export function nativeToolCallLoopWaitResult(input: {
   const ref = `wakeup:${input.wakeId}`;
   return {
     ...nativeToolsRefreshWaitResult(input),
-    summary: "Paperclip stopped a tool call that kept failing the same way. The task continues in a fresh session.",
+    summary: "Orkania stopped a tool call that kept failing the same way. The task continues in a fresh session.",
     completionClaim: {
       contractRevision: input.completionContract.revision,
       objectiveSatisfied: false,
@@ -9536,7 +9536,7 @@ function runnerIngressConnectionFailure(error: unknown, depth = 0): boolean {
 }
 
 const NATIVE_PROVIDER_SIDE_EFFECT_PENDING_ACTION =
-  "The saved provider session has an unfinished provider turn, or a tool call whose result never reached the runner, so Paperclip did not replace the session or retry it. Reconcile the action: check whether it ran and record the outcome. The task then continues in a fresh provider session in the same workspace. The saved session and workspace are unchanged.";
+  "The saved provider session has an unfinished provider turn, or a tool call whose result never reached the runner, so Orkania did not replace the session or retry it. Reconcile the action: check whether it ran and record the outcome. The task then continues in a fresh provider session in the same workspace. The saved session and workspace are unchanged.";
 
 const RUNNER_TASK_ADMISSION_REJECTED_ACTION =
   "The execution provider refused to start this task. Review the admission reason before retrying. Automatic retries are stopped.";
@@ -10691,7 +10691,7 @@ export async function executePaperclipNativeSession(input: {
   /** Test seam at the provider boundary; production uses a qualified package backend. */
   backend?: NativeSessionBackend;
   useRunnerd?: boolean;
-  /** Paperclip adapter identity used to scope the durable goal projection. */
+  /** Orkania adapter identity used to scope the durable goal projection. */
   adapterType?: string;
   /** Internal, run-owned file inspection lifetime; never supplied by tool arguments. */
   chatAttachmentReadScope?: NativeChatAttachmentReadScope;
@@ -13551,7 +13551,7 @@ async function executePaperclipNativeSessionAttempt(
         recoveryEvidence.recoveryMode === "bootstrap_retry" &&
         failureCode === "native_session_retry_exhausted";
       const startupExhaustedAction = sourceFailureCode === "runner_ingress_acquisition_failed"
-        ? `Paperclip could not acquire the computer's connection endpoint after ${attempt} attempts. Automatic retries are stopped. Inspect the computer provider's service status before retrying.`
+        ? `Orkania could not acquire the computer's connection endpoint after ${attempt} attempts. Automatic retries are stopped. Inspect the computer provider's service status before retrying.`
         : null;
       const startupRetry =
         recoveryEvidence.recoveryMode === "bootstrap_retry" &&
@@ -13582,7 +13582,7 @@ async function executePaperclipNativeSessionAttempt(
           .then(rows => rows.some(row => nativeCheckpointRecordsCompletedTurn(row.runnerProfileJson, input.execution.binding.runId)))
           .catch(() => false);
       // An exhausted provider allowance is not ambiguous session state: the
-      // provider ended its turn. Say when it resets and whether Paperclip will
+      // provider ended its turn. Say when it resets and whether Orkania will
       // retry then. A failed read only loses that detail.
       // A limit at session start has no turn event; its reset comes from this
       // failure. The hold keeps it: the run row keeps an earlier attempt's failure.
@@ -14812,7 +14812,7 @@ export function assertRemoteRunnerBuildMetadata(
   // Reject them before launch so preparation stages the bundled runner instead.
   if (requiredExternalProvider && (!Array.isArray(metadata.externalProviderCapabilities)
       || !metadata.externalProviderCapabilities.includes(requiredExternalProvider))) {
-    throw new Error(requiredExternalProvider === "muse_external_v1" ? "runner_remote_muse_capability_missing: install the current Paperclip Runner artifact" : "runner_remote_dot_capability_missing: install the current Paperclip Runner artifact");
+    throw new Error(requiredExternalProvider === "muse_external_v1" ? "runner_remote_muse_capability_missing: install the current Orkania Runner artifact" : "runner_remote_dot_capability_missing: install the current Orkania Runner artifact");
   }
   const sessionCapabilities = Array.isArray(metadata.durableSessionCapabilities)
     ? metadata.durableSessionCapabilities
@@ -15099,7 +15099,7 @@ export async function prepareRemoteProviderPackOnTarget(input: {
     }),
     stageAndVerify: async () => {
       if (!configuredProviderPackRoot) {
-        throw new Error("runner_remote_provider_artifact_incompatible: install the matching Paperclip package and Daytona image; the image provider pack did not match the bundled release identity");
+        throw new Error("runner_remote_provider_artifact_incompatible: install the matching Orkania package and Daytona image; the image provider pack did not match the bundled release identity");
       }
       if (!remoteCommandRunner.syncIn) {
         throw new Error(
@@ -16296,7 +16296,7 @@ export function createRemoteRunnerProcessLauncher(input: {
             }
             // The reserve may still be held, so recovery may try again.
             if (released === "failed") throw error;
-            // Nothing Paperclip owns is left to free, and no runner is
+            // Nothing Orkania owns is left to free, and no runner is
             // running to free space, so retrying cannot succeed.
             throw sandboxDiskFullFailure(error);
           }
@@ -16337,7 +16337,7 @@ export function createRemoteRunnerProcessLauncher(input: {
       }
       // Do not keep runnerd as the foreground command of a provider RPC. Some
       // sandbox command/session transports impose a provider-side lifetime on
-      // that RPC even when Paperclip requests a longer timeout. Detach runnerd
+      // that RPC even when Orkania requests a longer timeout. Detach runnerd
       // into its own session instead; its own bounded diagnostics directory and
       // durable PRP state remain the authorities, and the controller monitors
       // the exact persisted process identity below.

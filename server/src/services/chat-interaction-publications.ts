@@ -51,12 +51,12 @@ function terminalNativeInteractionCopy(
       const outcome = interaction.result?.outcome;
       const body =
         outcome === "skipped"
-          ? "Skipped in Paperclip"
+          ? "Skipped in Orkania"
           : outcome === "withdrawn"
-            ? "Withdrawn in Paperclip"
+            ? "Withdrawn in Orkania"
             : outcome === "addressee_deleted"
               ? "Cancelled: addressed agent was removed"
-              : "Cancelled in Paperclip";
+              : "Cancelled in Orkania";
       return { body, text: `${body}.` };
     }
     if (interaction.status === "expired") {
@@ -69,7 +69,7 @@ function terminalNativeInteractionCopy(
               ? "Expired: target is no longer current"
               : interaction.result?.outcome === "issue_closed"
                 ? "Expired: task is closed"
-                : "Expired in Paperclip";
+                : "Expired in Orkania";
       return { body, text: `${body}.` };
     }
     return null;
@@ -99,7 +99,7 @@ function terminalNativeInteractionCopy(
     return { body, text: body };
   }
   if (interaction.kind !== "ask_user_questions") {
-    const body = ({ accepted: "Accepted", rejected: "Rejected", answered: "Answered", cancelled: "Cancelled in Paperclip", expired: "Expired in Paperclip" } as Record<string, string>)[interaction.status];
+    const body = ({ accepted: "Accepted", rejected: "Rejected", answered: "Answered", cancelled: "Cancelled in Orkania", expired: "Expired in Orkania" } as Record<string, string>)[interaction.status];
     return body ? { body, text: `${body}.` } : null;
   }
   if (interaction.status === "answered") {
@@ -122,10 +122,10 @@ function terminalNativeInteractionCopy(
     const outcome = interaction.result?.outcome;
     const body =
       outcome === "skipped"
-        ? "Skipped in Paperclip."
+        ? "Skipped in Orkania."
         : outcome === "withdrawn"
-          ? "Withdrawn in Paperclip."
-          : "Cancelled in Paperclip.";
+          ? "Withdrawn in Orkania."
+          : "Cancelled in Orkania.";
     return { body, text: body };
   }
   if (interaction.status === "expired") {
@@ -137,7 +137,7 @@ function terminalNativeInteractionCopy(
           ? "Expired: replaced by a newer request"
           : interaction.result?.outcome === "issue_closed"
             ? "Expired: task is closed"
-            : "Expired in Paperclip";
+            : "Expired in Orkania";
     return { body, text: `${body}.` };
   }
   return null;
@@ -223,7 +223,7 @@ export function nativeChatCheckbox(interaction: IssueThreadInteraction): Request
 /**
  * Slack and Telegram can render ordinary binary confirmations as inline buttons.
  * Confirmations that collect a rejection reason or authorize a credential,
- * connection, or tool side effect stay in Paperclip, where the complete
+ * connection, or tool side effect stay in Orkania, where the complete
  * governed review UI and permission checks are available.
  */
 export function nativeChatConfirmation(
@@ -303,13 +303,13 @@ export async function enqueueIssueInteractionChatPublications(
   const inserted: Array<typeof chatPublications.$inferSelect> = [];
   for (const { conversation, endpoint } of bindings) {
     if (endpoint.assignedAgentId !== interaction.createdByAgentId) continue;
-    // Routine offers are accepted in Paperclip only; chat actions cannot create routines.
+    // Routine offers are accepted in Orkania only; chat actions cannot create routines.
     if (interaction.kind === "suggest_routine") continue;
-    // Bar proposals are accepted in Paperclip only, by someone who may edit the responsibility.
+    // Bar proposals are accepted in Orkania only, by someone who may edit the responsibility.
     if (interaction.kind === "propose_responsibility_bar") continue;
-    // Automation proposals are accepted in Paperclip only, by someone who may set up routines.
+    // Automation proposals are accepted in Orkania only, by someone who may set up routines.
     if (interaction.kind === "propose_automation") continue;
-    // Dashboard changes are applied in Paperclip only, by someone who may edit that person's responsibilities.
+    // Dashboard changes are applied in Orkania only, by someone who may edit that person's responsibilities.
     if (interaction.kind === "propose_dashboard_changes") continue;
     if (endpoint.provider !== "slack" && interaction.kind !== "ask_user_questions" && interaction.kind !== "request_confirmation") continue;
     let connectionDecline = endpoint.provider === "slack" && endpoint.capabilities.actions && interaction.kind === "connection_intent" ? interaction : null;
@@ -409,14 +409,14 @@ export async function enqueueIssueInteractionChatPublications(
             ? [
                 {
                   type: "link" as const,
-                  label: "Open in Paperclip",
+                  label: "Open in Orkania",
                   url: taskUrl,
                 },
               ]
             : [];
     if (connectionDecline && taskUrl) actions.unshift({ type: "link", label: "Review connection", url: taskUrl });
-    if (suggestions && taskUrl) actions.push({ type: "link", label: "Revise in Paperclip", url: taskUrl });
-    const text = [presentation.title, presentation.body, taskUrl ? `Open the task in Paperclip to respond: ${taskUrl}` : "Open the task in Paperclip to respond."].join("\n\n");
+    if (suggestions && taskUrl) actions.push({ type: "link", label: "Revise in Orkania", url: taskUrl });
+    const text = [presentation.title, presentation.body, taskUrl ? `Open the task in Orkania to respond: ${taskUrl}` : "Open the task in Orkania to respond."].join("\n\n");
     const payload = projectSafeChatPublication({
       classification: "external",
       source: "issue_interaction",
@@ -557,12 +557,12 @@ export async function enqueueIssueInteractionChatPublications(
 /**
  * Settles every delivered question or confirmation card. Providers without a
  * native callback receive the same actionless terminal edit/follow-up as
- * providers with buttons, so an "Open in Paperclip" prompt never remains
+ * providers with buttons, so an "Open in Orkania" prompt never remains
  * visibly pending after the authoritative board decision.
  *
  * The terminal publication shares the provider callback idempotency key. If a
  * provider click wins the race, its handler converges on the same row; if the
- * Paperclip UI wins, all still-issued callback tokens expire in this same
+ * Orkania UI wins, all still-issued callback tokens expire in this same
  * authoritative resolution transaction.
  */
 export async function enqueueTerminalIssueInteractionChatPublications(

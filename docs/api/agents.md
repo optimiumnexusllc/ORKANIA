@@ -163,7 +163,7 @@ Manually triggers a wakeup or heartbeat for the agent.
 POST /api/heartbeat-runs/{runId}/cancel
 ```
 
-Board only. Stops a run that is running or still waiting in line (`queued`). The caller must be able to read the run, or the response is 404. The run and its wake are cancelled, the task's execution lock is released, and a `heartbeat.cancelled` activity entry is logged. Paperclip does not start another run for that task by itself. The agent's next waiting task starts as usual.
+Board only. Stops a run that is running or still waiting in line (`queued`). The caller must be able to read the run, or the response is 404. The run and its wake are cancelled, the task's execution lock is released, and a `heartbeat.cancelled` activity entry is logged. Orkania does not start another run for that task by itself. The agent's next waiting task starts as usual.
 
 When the stopped run was still waiting in line, the task also returns from `in_progress` to `todo`, and an `issue.updated` activity entry is logged with the reason `stopped_while_waiting`. The task is left unchanged when any of these is true:
 
@@ -180,7 +180,7 @@ Send an empty body. The optional `cancellationRequestId` is only for native runs
 GET /api/companies/{companyId}/assigned-work-invariant
 ```
 
-Board only. Read-only. Classifies every open task assigned to an agent (`todo`, `in_progress`, `blocked`): it has a live run, a pending intent that will start one, a named wait that is someone else's move, or it is a violation. Paperclip continues violations automatically; after a deploy, `violationCount` should return to 0.
+Board only. Read-only. Classifies every open task assigned to an agent (`todo`, `in_progress`, `blocked`): it has a live run, a pending intent that will start one, a named wait that is someone else's move, or it is a violation. Orkania continues violations automatically; after a deploy, `violationCount` should return to 0.
 
 The response contains:
 

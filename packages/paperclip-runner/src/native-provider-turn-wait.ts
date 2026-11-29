@@ -60,7 +60,7 @@ export function createProviderTurnWait(input: {
         ...(awaited?.turnId ? { turnId: awaited.turnId } : {}),
         reason: reason === "cap"
           ? "The provider did not start its own next turn within the wait limit."
-          : "A person commented while Paperclip waited for the provider's own next turn.",
+          : "A person commented while Orkania waited for the provider's own next turn.",
       }))
       .catch((error: unknown) => {
         if (!(error instanceof HarnessStaleTurnError)) force();

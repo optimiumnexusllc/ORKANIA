@@ -296,7 +296,7 @@ const RECONNECT_CREDENTIAL_KEYS: Partial<Record<ChatProvider, readonly string[]>
 // A Discord root mention is durably staged before the adapter creates its
 // provider thread. Give the bounded provider retry loop ample time to finish;
 // if the process disappears, the delivery worker verifies that thread over
-// Discord's read-only API before it permits any Paperclip task mutation.
+// Discord's read-only API before it permits any Orkania task mutation.
 const DISCORD_ROOT_THREAD_CONFIRMATION_DELAY_MS = 5 * 60_000;
 const DELIVERY_LEASE_TTL_MS = 90_000;
 const DELIVERY_DRAIN_LIMIT = 100;
@@ -1114,7 +1114,7 @@ export function chatChannelService(db: Db, options: ChatChannelServiceOptions) {
               // auditable social signal, never an approval or task instruction.
               // Telegram exposes bot commands through Chat SDK's slash-command
               // callback even though it does not support arbitrary registered slash
-              // commands. Paperclip still needs that callback for /new, /close, and
+              // commands. Orkania still needs that callback for /new, /close, and
               // /status session controls.
               // Discord must always install the guarded private-response path:
               // an unavailable registration still needs a terminal denial for a
@@ -1855,7 +1855,7 @@ export function chatChannelService(db: Db, options: ChatChannelServiceOptions) {
         (destinationAllowed || setupDestinationCanBeEnabledByEarlierMention)
       ) {
         // GitHub, Slack, and Teams can deliver a thread reply before the older
-        // root callback that creates its Paperclip task. Keep this exact
+        // root callback that creates its Orkania task. Keep this exact
         // delivery for a bounded minute, without admitting or waking it, so
         // the durable thread drain can sort again if a delayed root arrives.
         // A standalone unaddressed message is filtered after the bounded
@@ -1883,13 +1883,13 @@ export function chatChannelService(db: Db, options: ChatChannelServiceOptions) {
         const filteredReason = !endpointAllowed
           ? "Connection is not active"
           : !destinationAllowed
-            ? "Destination is not enabled in Paperclip"
+            ? "Destination is not enabled in Orkania"
             : principalResolution.linkedDenied
-              ? "Linked Paperclip account is not currently permitted"
+              ? "Linked Orkania account is not currently permitted"
               : !principalAllowed
                 ? endpoint.allowUnlinkedPeople
                   ? "Endpoint sponsor can no longer authorize external guests"
-                  : "External identity must be linked to a Paperclip account"
+                  : "External identity must be linked to an Orkania account"
                 : "Message did not address the agent or an active task thread";
         await db.transaction(async (tx) => {
           await notifyChatDeliveryWork(tx);
@@ -2076,7 +2076,7 @@ export function chatChannelService(db: Db, options: ChatChannelServiceOptions) {
             : controlCommand === "new"
               ? isTelegramForumTopic
                 ? telegramForumControlResponse("new", taskLabel, Boolean(existingIssue), Boolean(existingConversation))
-                : "Send your request to start a new Paperclip task."
+                : "Send your request to start a new Orkania task."
               : existingConversation
                 ? isTelegramForumTopic
                   ? telegramForumControlResponse("close", taskLabel, Boolean(existingIssue), true)
@@ -2258,7 +2258,7 @@ export function chatChannelService(db: Db, options: ChatChannelServiceOptions) {
         }
         if (!conversation)
           throw conflict(
-            "Could not bind external conversation to a Paperclip task",
+            "Could not bind external conversation to an Orkania task",
           );
 
         const issue =
@@ -2347,7 +2347,7 @@ export function chatChannelService(db: Db, options: ChatChannelServiceOptions) {
                       type: "key_value",
                       label: "Authority",
                       value: taskUserId
-                        ? "Linked Paperclip user"
+                        ? "Linked Orkania user"
                         : "Sponsored external guest (restricted)",
                     },
                   ],
@@ -2503,11 +2503,11 @@ export function chatChannelService(db: Db, options: ChatChannelServiceOptions) {
                 : endpointStillAllowed
                   ? destinationStillAllowed
                     ? currentPrincipalAuthorization.linkedDenied
-                      ? "Linked Paperclip account is not currently permitted"
+                      ? "Linked Orkania account is not currently permitted"
                       : currentEndpoint.allowUnlinkedPeople
                         ? "Endpoint sponsor can no longer authorize external guests"
-                        : "External identity must be linked to a Paperclip account"
-                    : "Destination is not enabled in Paperclip"
+                        : "External identity must be linked to an Orkania account"
+                    : "Destination is not enabled in Orkania"
                   : "Connection is not active",
               updatedAt: filteredAt,
             })
@@ -3006,7 +3006,7 @@ export function chatChannelService(db: Db, options: ChatChannelServiceOptions) {
       return new Response("superseded", { status: 200 });
     // A pause is a durable ingress fence. Providers generally retry non-2xx
     // webhooks, so acknowledge late callbacks without recreating a runtime or
-    // admitting any Paperclip mutation.
+    // admitting any Orkania mutation.
     if (endpoint.status === "paused") {
       if (replayingDurableGitHubIngress) return ignoreSupersededIngress();
       return new Response("ignored", { status: 200 });

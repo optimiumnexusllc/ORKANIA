@@ -1,7 +1,7 @@
 // Resolves the browser performance tracing settings that the authenticated
 // session hands to the board UI. See doc/browser-performance-tracing.md.
 //
-// Browser tracing is for hosted Paperclip Cloud instances only. It stays off
+// Browser tracing is for hosted Orkania Cloud instances only. It stays off
 // (`null`) unless both hold:
 //   1. the instance is cloud managed (`isCloudManagedInstance`), and
 //   2. an operator set `PAPERCLIP_BROWSER_TRACES_ENDPOINT`.

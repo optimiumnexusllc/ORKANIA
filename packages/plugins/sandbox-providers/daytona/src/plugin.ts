@@ -978,7 +978,7 @@ function leaseMetadata(input: {
     ...(input.resumedLease
       ? { resumedFromState: input.resumedFromState ?? null }
       : {}),
-    // Record the resources Paperclip attempted to request so future diagnosis
+    // Record the resources Orkania attempted to request so future diagnosis
     // can compare requested allocation against what Daytona provisioned.
     ...(input.config.cpu != null ? { cpu: input.config.cpu } : {}),
     ...(input.config.memory != null ? { memory: input.config.memory } : {}),
@@ -3096,7 +3096,7 @@ const plugin = definePlugin(trackDaytonaHooks({
         const shellCommand = await traceLeaseStep("lease.shell", () => detectSandboxShellCommand(sandbox, toTimeoutSeconds(Math.max(1, deadline - Date.now()))));
         assertActive();
         // Configure a provider-side destroy time at or before a caller deadline, so
-        // an abandoned sandbox self-destroys even if Paperclip is down. The lease
+        // an abandoned sandbox self-destroys even if Orkania is down. The lease
         // carries the real provider expiry (or none) as evidence of the bound.
         phase = "expiry";
         const expiresAt = await traceLeaseStep("lease.expiry", () => configureSandboxExpiry({

@@ -37,7 +37,7 @@ export type AcpxTerminalSessionFailure = {
   provider?: AcpxStructuredTurnFailure;
 };
 
-/** Google Antigravity's managed-turn failure, classified by Paperclip's native patch. */
+/** Google Antigravity's managed-turn failure, classified by Orkania's native patch. */
 export type AcpxStructuredTurnFailure = {
   kind: ProviderFailure["category"] | "connection";
   httpStatus?: number; status?: string; retryAfterSeconds?: number;

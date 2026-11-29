@@ -327,7 +327,7 @@ export function createChatConfiguration(db: Db, options: ChatConfigurationOption
           }
           // Fail closed for any legacy or racing delivery that remained open
           // while this endpoint was paused. Resume must never execute traffic
-          // that Paperclip acknowledged during the inactive interval.
+          // that Orkania acknowledged during the inactive interval.
           await notifyChatDeliveryWork(tx);
           await tx
             .update(chatDeliveries)
@@ -573,7 +573,7 @@ export function createChatConfiguration(db: Db, options: ChatConfigurationOption
     }
     if (!getWebhookPublicBaseUrl() && endpoint.provider !== "discord" && endpoint.provider !== "imessage-photon" && !(endpoint.provider === "github" && endpoint.setup.github?.cloudRegistrationId)) {
       throw unprocessable(
-        `A public HTTPS Paperclip URL is required before connecting ${PROVIDER_LABELS[endpoint.provider]}`,
+        `A public HTTPS Orkania URL is required before connecting ${PROVIDER_LABELS[endpoint.provider]}`,
       );
     }
     if (
@@ -604,7 +604,7 @@ export function createChatConfiguration(db: Db, options: ChatConfigurationOption
         );
       }
       if (!endpoint.setup.webhookVerifiedAt) {
-        throw conflict("Paperclip has not received a verified Slack callback yet", {
+        throw conflict("Orkania has not received a verified Slack callback yet", {
           code: "chat_webhook_not_verified",
         });
       }

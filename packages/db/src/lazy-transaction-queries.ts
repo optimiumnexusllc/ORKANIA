@@ -18,7 +18,7 @@ type Transaction = {
  *
  * Drizzle constructs one relational query builder per schema table for every
  * database object it creates, and it creates one for each transaction and each
- * savepoint. With the Paperclip schema that is about 100 KB per transaction,
+ * savepoint. With the Orkania schema that is about 100 KB per transaction,
  * for an API that almost no transaction reads.
  *
  * Transactions are therefore opened through a second Drizzle client on the same

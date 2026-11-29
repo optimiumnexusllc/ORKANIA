@@ -95,7 +95,7 @@ export function publicNativeChatProgressText(
   const item = event.payload as Record<string, unknown> | undefined;
   if (!item || item.kind !== "agentMessage" || item.channel !== "progress" || typeof item.text !== "string" || item.text.length > 16_000) return null;
   const text = projectSafeChatPublicationText(item.text).replace(/\s+/g, " ").trim();
-  if (!text || text === "Update available in Paperclip.") return null;
+  if (!text || text === "Update available in Orkania.") return null;
   const sentences = text.match(/.+?(?:[.!?](?=\s|$)|$)/g) ?? [];
   let note = "";
   for (const sentence of sentences.slice(0, 2)) {

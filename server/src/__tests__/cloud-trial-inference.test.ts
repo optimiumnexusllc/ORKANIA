@@ -260,7 +260,7 @@ describe("cloud-trial-inference", () => {
     const okBody = (await okRes.json()) as { choices: Array<{ message: { content: string } }> };
     expect(okBody.choices[0]!.message.content).toBe("Hello from Luna!");
     expect(seenAuthHeaders[0]).toBe("Bearer sk-or-v1-real-secret-key-never-sent-to-sandbox");
-    expect(seenAttributionHeaders[0]).toBe("Paperclip");
+    expect(seenAttributionHeaders[0]).toBe("Orkania");
 
     // Advance another 3 hours — still valid while the run remains active!
     fakeNow += 3 * 60 * 60_000;

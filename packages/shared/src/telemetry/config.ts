@@ -81,6 +81,12 @@ export function resolveTelemetryConfig(
     return { enabled: false, ...caps };
   }
 
-  const endpoint = process.env.PAPERCLIP_TELEMETRY_ENDPOINT || undefined;
+  // ORKANIA: telemetry is opt-in and has no default collector. It runs only
+  // when explicitly enabled and pointed at an endpoint you operate.
+  const optedIn = fileConfig?.enabled === true || process.env.PAPERCLIP_TELEMETRY_ENABLED === "1";
+  const endpoint = process.env.PAPERCLIP_TELEMETRY_ENDPOINT?.trim() || undefined;
+  if (!optedIn || !endpoint) {
+    return { enabled: false, ...caps };
+  }
   return { enabled: true, endpoint, ...caps };
 }

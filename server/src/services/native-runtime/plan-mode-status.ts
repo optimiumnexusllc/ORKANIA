@@ -28,7 +28,7 @@ export function planNotProducedDecision(input: {
     reasonCode: PLAN_NOT_PRODUCED_REASON, unblockDescriptor: null,
     effects: [{
       kind: "enqueue_continuation", continuationKind: "same_agent",
-      summary: "This task is in Plan mode and there is no new plan to review. Save your plan (or the revised plan) to this task's Plan document; Paperclip then asks the user to approve it. If you need an answer first, ask a question instead of waiting.",
+      summary: "This task is in Plan mode and there is no new plan to review. Save your plan (or the revised plan) to this task's Plan document; Orkania then asks the user to approve it. If you need an answer first, ask a question instead of waiting.",
       // The bounded incomplete-report key: a second miss gets the recovery step.
       idempotencyKey: "native-completion-incomplete", agentId: input.agentId,
     }],

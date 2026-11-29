@@ -137,7 +137,7 @@ const WORK_CHECKS = [
   workCheck("decision_invocations", `SELECT 1 FROM decision_invocations WHERE status = 'running'`),
   workCheck("prompt_injection_invocations", `SELECT 1 FROM prompt_injection_invocations WHERE status = 'running'`),
   // A pending provider task (MCP Tasks) is polled: the provider cannot wake
-  // Paperclip, so the instance stays awake until the task is settled.
+  // Orkania, so the instance stays awake until the task is settled.
   // Only while the MCP Tasks setting is on; off, nothing polls these rows.
   workCheck("tool_mcp_tasks", `SELECT 1 FROM tool_mcp_tasks WHERE next_poll_at IS NOT NULL`),
   workCheck("responsibility_summary_invocations", `SELECT 1 FROM responsibility_summary_invocations WHERE status = 'running'`),

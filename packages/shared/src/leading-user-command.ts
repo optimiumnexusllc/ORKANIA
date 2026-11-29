@@ -2,10 +2,10 @@
  * The one rule for reading a slash command as a real user request.
  *
  * Source of trust: the caller passes only text the signed-in user typed and
- * submitted themselves in Paperclip's task composer (a comment body, or the
+ * submitted themselves in Orkania's task composer (a comment body, or the
  * body of a new task). Never pass agent-authored text, chat or connector
  * messages, API-posted text, issue descriptions written by someone else, or
- * any prompt Paperclip assembles for an agent. Those stay ordinary text, and
+ * any prompt Orkania assembles for an agent. Those stay ordinary text, and
  * harness guards (for example Antigravity's native-command neutraliser) keep
  * them from acting as commands.
  *
@@ -37,7 +37,7 @@ export function parseLeadingUserCommand<Name extends string>(
 /**
  * The longest `/swarm` request (the text after the command) a swarm accepts,
  * in UTF-16 code units. The composer and the server refuse longer requests up
- * front; the Paperclip Runner enforces the same bound on its own.
+ * front; the Orkania Runner enforces the same bound on its own.
  */
 export const SWARM_REQUEST_MAX_CHARS = 16_000;
 

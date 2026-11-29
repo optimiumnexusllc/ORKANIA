@@ -8,7 +8,7 @@ export class AcpxApprovalRequiredError extends Error {
   readonly code = "approval_required";
   constructor() {
     super(
-      "Approval required. This operation is not an automatically allowed Paperclip action, " +
+      "Approval required. This operation is not an automatically allowed Orkania action, " +
       "and this runner has no interactive approval handler. Review the operation and " +
       "update the agent's permission setting before retrying.",
     );
@@ -34,7 +34,7 @@ const AUTOMATIC_PAPERCLIP_WORKFLOW_ACTIONS = new Set([
 
 export const CLAUDE_SELF_SCHEDULING_TOOLS: readonly string[] = Object.freeze(["CronCreate", "CronDelete", "CronList", "ScheduleWakeup"]);
 
-/** Exact SDK rules for the run's runner-owned Paperclip MCP connection. */
+/** Exact SDK rules for the run's runner-owned Orkania MCP connection. */
 export function claudePaperclipPermissionRules(
   tools: readonly Readonly<Record<string, unknown>>[],
   mode: NativeAcpxPermissionMode,
@@ -43,7 +43,7 @@ export function claudePaperclipPermissionRules(
   const names = tools.flatMap((tool) => {
     if (typeof tool.name !== "string") return [];
     const name = canonicalRunnerToolName(tool.name);
-    // Effects come from Paperclip's implementation catalog, never tool hints
+    // Effects come from Orkania's implementation catalog, never tool hints
     // or the provider's permission-request metadata. Unknown operations stay
     // subject to approval even when their names or annotations claim a read.
     const action = paperclipSemanticAction(name);
@@ -93,7 +93,7 @@ export function acpxRuntimePermissionPolicy(
   if (mode === "deny-all") return { defaultAction: "deny" };
   // ACPX derives permission kinds from provider-originated requests. Until the
   // host can bind a request to independent authority, no kind is safe to
-  // auto-approve here. Assigned Paperclip actions are allowed earlier at the
+  // auto-approve here. Assigned Orkania actions are allowed earlier at the
   // Claude SDK dispatch boundary. Other requests require an approval handler.
   return { defaultAction: "escalate" };
 }
@@ -112,7 +112,7 @@ export function decideAcpxPermission(
   if (mode === "approve-all") return "allow_once";
   // inferredKind and raw semantic/MCP metadata both originate outside the
   // runner trust boundary. Neither can grant local semantic authority.
-  // Assigned Paperclip actions use exact SDK rules on the runner-owned MCP
+  // Assigned Orkania actions use exact SDK rules on the runner-owned MCP
   // connection. Anything reaching this fallback still requires approval.
   return "delegate";
 }

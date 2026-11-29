@@ -1,6 +1,6 @@
 # Telemetry Data Contract
 
-This document explains how contributors should use Paperclip's public telemetry
+This document explains how contributors should use Orkania's public telemetry
 contract. It does not duplicate the full list of individual events or
 dimensions. It documents extra semantic and privacy rules where the generated
 shape is not sufficient.
@@ -35,7 +35,7 @@ will drift as the generated contract changes.
 
 ## Emission Boundary
 
-Paperclip telemetry uses named events with explicit dimension fields. Treat
+Orkania telemetry uses named events with explicit dimension fields. Treat
 open-ended string dimensions as public contract values, not as a place for user
 content or private operational data. Do not send PII, secrets, credentials,
 private paths, prompts, model output, or other sensitive values through
@@ -54,7 +54,7 @@ Do not add client-side lowercasing, alias mapping, or fallback mapping unless
 the generated telemetry contract specifically requires that emitted value.
 
 The `adapter_type` dimension on `agent.task_run` and `agent.task_completed` is
-not an alias map. For a Paperclip runner agent, the server sends the harness
+not an alias map. For an Orkania runner agent, the server sends the harness
 that `agentHarnessType()` resolves from the agent configuration. The receiving
 layer does not get that configuration, so it cannot derive the harness from
 `paperclip_runner`. The emitter sends the resolved value raw. It does not fall
@@ -139,7 +139,7 @@ test fails when a code in those sets has no telemetry code.
 
 The `adapter_type` dimension on `agent.task_run` and `agent.task_completed`
 reports the harness the agent runs, as `agentHarnessType()` resolves it. A
-Paperclip runner agent therefore reports its underlying harness (for example
+Orkania runner agent therefore reports its underlying harness (for example
 `claude_local` or `codex_local`), not `paperclip_runner`. The one rename is the
 Copilot harness: `agentHarnessType()` returns `acpx:copilot`, and telemetry
 sends `copilot_runtime`, the name `agentRuntimeSettingsHarness()` also uses.
@@ -157,7 +157,7 @@ awaiting it, so telemetry lookups never block or fail run finalization. A
 rolled-back transaction, a replayed native decision (`replayed: true`), or a
 commit on a task that is already `done` (for example, already closed by the
 issue route) emits nothing. Native completion sends the same dimensions as the
-issue route, including `telemetryAdapterType()` for Paperclip runner harnesses
+issue route, including `telemetryAdapterType()` for Orkania runner harnesses
 and `withTelemetryActor()` / `resolveTelemetryPerson()` for Cloud company and
 person attribution.
 
@@ -256,7 +256,7 @@ private references stay hashed by `hashPrivateRef()`, and the collector and
 its loader apply their anonymization. A self-hosted server never loads
 `posthog-node`.
 
-A Paperclip Cloud stack can send telemetry straight to PostHog instead. The
+An Orkania Cloud stack can send telemetry straight to PostHog instead. The
 server turns this on only when the instance is Cloud-managed and
 `PAPERCLIP_POSTHOG_PROJECT_TOKEN`, `PAPERCLIP_CLOUD_STACK_ID`, and
 `PAPERCLIP_POSTHOG_ENVIRONMENT` are set.
@@ -293,7 +293,7 @@ exposes the `TelemetryTransport` seam on `TelemetryClient`:
   `run_owner`, or `none`. The collector path never reads this scope, so the
   self-hosted envelope does not change.
 
-Cloud is Paperclip's own service under the Cloud terms, so its events carry
+Cloud is Orkania's own service under the Cloud terms, so its events carry
 real identifiers: raw agent and task ids, the stack id, and the company and
 acting user ids when known. Event names, dimension names, metadata keys, the
 deterministic event uuid, and enum fallback normalization stay the same as the
@@ -312,7 +312,7 @@ pre-switch history. No other event carries `install_hash`.
 
 ### Other Data Paths
 
-This document covers Paperclip Telemetry only. The generated Telemetry
+This document covers Orkania Telemetry only. The generated Telemetry
 contract covers neither the Observability path nor the run-log path. Two other
 data paths document their own contract in their own file:
 

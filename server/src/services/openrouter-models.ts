@@ -20,7 +20,7 @@ function catalogUnavailable(): HttpError {
   return error;
 }
 
-/** The public OpenRouter catalog was unreachable; this is not a Paperclip fault. */
+/** The public OpenRouter catalog was unreachable; this is not an Orkania fault. */
 export function isOpenRouterCatalogUnavailable(error: unknown): boolean {
   return error instanceof HttpError && unavailable.has(error);
 }

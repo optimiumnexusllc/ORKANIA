@@ -1,7 +1,7 @@
 import { useId } from "react";
 import { Button } from "@/components/ui/button";
 
-export const PRIVACY_POLICY_URL = "https://paperclip.ing/privacy/";
+export const PRIVACY_POLICY_URL = "/legal/privacy";
 
 export function AnalyticsConsentBanner({
   recordings,

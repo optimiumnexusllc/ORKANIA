@@ -1,5 +1,5 @@
 /**
- * Paperclip plugin UI SDK — types for plugin frontend components.
+ * Orkania plugin UI SDK — types for plugin frontend components.
  *
  * Plugin UI bundles import from `@paperclipai/plugin-sdk/ui`.  This subpath
  * provides the bridge hooks, component prop interfaces, and error types that
@@ -142,7 +142,7 @@ export interface PluginRenderEnvironmentContext
 // ---------------------------------------------------------------------------
 
 /**
- * Options for host-managed Paperclip navigation from plugin UI.
+ * Options for host-managed Orkania navigation from plugin UI.
  */
 export interface HostNavigationOptions {
   /** Replace the current history entry instead of pushing a new one. */

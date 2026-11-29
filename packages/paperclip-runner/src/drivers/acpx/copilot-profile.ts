@@ -10,14 +10,14 @@ export const COPILOT_TASK_ORIENTATION_INSTRUCTIONS = "At the start of every task
 
 /** Compose Copilot-only guidance without changing other providers' sandbox identity. */
 export function composeCopilotSystemInstructions(instructions: string): string {
-  const composed = `${instructions}\n\n# Paperclip task orientation\n${COPILOT_TASK_ORIENTATION_INSTRUCTIONS}`;
+  const composed = `${instructions}\n\n# Orkania task orientation\n${COPILOT_TASK_ORIENTATION_INSTRUCTIONS}`;
   if (composed.includes("\0") || Buffer.byteLength(`${composed}\n`) > 32 * 1024) {
     throw acpxInstructionsAdmissionError("Provider runtime instructions exceed their bounded size");
   }
   return composed;
 }
 
-// Keep permission callbacks enabled even when Paperclip's policy is approve-all.
+// Keep permission callbacks enabled even when Orkania's policy is approve-all.
 // In particular COPILOT_ALLOW_ALL=true also trusts workspace hooks/plugins/MCP.
 export const COPILOT_LAUNCH_ARGUMENTS = Object.freeze([
   "--acp", "--stdio", "--no-auto-update", "--disable-builtin-mcps",

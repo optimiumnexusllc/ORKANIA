@@ -1,5 +1,5 @@
 /**
- * Agents sometimes write a Paperclip link with a hostname they made up, such
+ * Agents sometimes write an Orkania link with a hostname they made up, such
  * as https://paperclip.local/COM/agents/<id> or https://paperclip/api/...
  * Neither host exists, so the link does not open. When the path is a known
  * board or API route, the relative form opens on whatever origin the reader
@@ -29,7 +29,7 @@ export type InventedHostLinkContext = {
   ownOrigin: string | null;
 };
 
-/** A host that only ever names Paperclip and resolves nowhere public. */
+/** A host that only ever names Orkania and resolves nowhere public. */
 function isInventedPaperclipHost(hostname: string): boolean {
   if (hostname === "paperclip") return true;
   const labels = hostname.split(".");
@@ -46,7 +46,7 @@ export function mayContainInventedHostLink(text: string): boolean {
 }
 
 /**
- * The relative app route for an absolute link on a made-up Paperclip host, or
+ * The relative app route for an absolute link on a made-up Orkania host, or
  * null to leave the link alone. A loopback host can be a real local app the
  * agent built, so it qualifies only for a board route under this company's
  * own prefix, never for an /api path.
@@ -135,7 +135,7 @@ function maskCode(text: string): string {
   return chars.join("");
 }
 
-/** Rewrite made-up-host Paperclip links outside Markdown code. */
+/** Rewrite made-up-host Orkania links outside Markdown code. */
 export function relativizeInventedHostLinks(text: string, context: InventedHostLinkContext): string {
   if (!mayContainInventedHostLink(text)) return text;
   const masked = maskCode(text);

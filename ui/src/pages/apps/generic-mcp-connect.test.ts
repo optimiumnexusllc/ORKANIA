@@ -75,8 +75,8 @@ describe("defaultGenericMcpName", () => {
   });
 
   it("names another Paperclip after the instance it reaches, distinctive part first", () => {
-    expect(defaultGenericMcpName("https://acme.paperclip.app/mcp/paperclip")).toBe("acme Paperclip");
-    expect(defaultGenericMcpName("http://localhost:3101/mcp/paperclip")).toBe("localhost-3101 Paperclip");
+    expect(defaultGenericMcpName("https://acme.paperclip.app/mcp/paperclip")).toBe("acme Orkania");
+    expect(defaultGenericMcpName("http://localhost:3101/mcp/paperclip")).toBe("localhost-3101 Orkania");
   });
 });
 
@@ -111,7 +111,7 @@ describe("genericConnectGuidance", () => {
   it("passes a rejected header's own message through", () => {
     const guidance = genericConnectGuidance(
       "mcp_header_rejected",
-      'Paperclip manages the "Host" header and cannot send a custom value for it.',
+      'Orkania manages the "Host" header and cannot send a custom value for it.',
     );
     expect(guidance.body).toContain('"Host"');
     expect(guidance.focus).toBe("credentials");
@@ -133,7 +133,7 @@ describe("customHeaderError", () => {
 
   it("rejects headers Paperclip refuses to send", () => {
     expect(customHeaderError([{ id: "a", name: "Host", value: "evil.example" }]))
-      .toContain('Paperclip manages the "Host" header');
+      .toContain('Orkania manages the "Host" header');
   });
 
   it("rejects a value that would split the request", () => {

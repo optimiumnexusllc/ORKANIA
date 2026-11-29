@@ -1,6 +1,6 @@
 /**
  * MCP Apps (SEP-1865, spec 2026-01-26): interactive `ui://` views that an MCP
- * server attaches to a tool. Paperclip is the host: it keeps the tool's UI
+ * server attaches to a tool. Orkania is the host: it keeps the tool's UI
  * declaration, records each call whose tool has one, and renders the view in a
  * sandboxed iframe in the task chat.
  *
@@ -12,10 +12,10 @@ import { z } from "zod";
 export const MCP_APPS_EXTENSION_ID = "io.modelcontextprotocol/ui";
 export const MCP_APP_MIME_TYPE = "text/html;profile=mcp-app";
 export const MCP_APPS_PROTOCOL_VERSION = "2026-01-26";
-/** Largest view document Paperclip renders. Larger documents fall back to the plain tool row. */
+/** Largest view document Orkania renders. Larger documents fall back to the plain tool row. */
 export const MCP_APP_MAX_HTML_BYTES = 4 * 1024 * 1024;
 
-/** Client capability Paperclip advertises in `initialize` to MCP servers. */
+/** Client capability Orkania advertises in `initialize` to MCP servers. */
 export const MCP_APPS_CLIENT_CAPABILITY = {
   [MCP_APPS_EXTENSION_ID]: { mimeTypes: [MCP_APP_MIME_TYPE] },
 } as const;

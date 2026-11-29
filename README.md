@@ -101,9 +101,16 @@ Cloud-only harnesses (for example Claude Code, Codex, Gemini CLI, Cursor) call t
 
 ## Compatibility notes
 
-- Internal package names (`@paperclipai/*`), the `paperclipai` CLI, environment variables (`PAPERCLIP_*`), and storage keys are unchanged so that upstream fixes merge cleanly and existing agent skills keep working. Only the product surface is rebranded.
-- Some links (documentation, privacy policy) still point to upstream Paperclip resources until ORKANIA publishes its own.
-- The optional "share AI output feedback with Paperclip Labs" setting still names Paperclip Labs because that is where the data would go. Check this setting if you do not want to share data with the upstream project.
+- Internal package names (`@paperclipai/*`), the `paperclipai` CLI, environment variables (`PAPERCLIP_*`), the `paperclip` agent skill name, API paths and storage keys are unchanged so that upstream fixes merge cleanly and existing agent skills keep working. All visible text (UI, server messages, CLI output, agent prompts, docs) says ORKANIA.
+- Documentation links still point to upstream Paperclip docs until ORKANIA publishes its own.
+
+## Privacy by default
+
+ORKANIA sends nothing to Paperclip or to Optimium Nexus by default: product telemetry, shared feedback and the announcements feed are off until you point them at a destination you run. See [`doc/PRIVACY-DEFAULTS.md`](doc/PRIVACY-DEFAULTS.md).
+
+## Legal
+
+Templates for the Terms of Service, Privacy Policy, Data Processing Agreement (GDPR Art. 28 with the 2021 SCCs), sub-processors, Acceptable Use Policy (EU AI Act Art. 5), cookies and legal notice, in English and French, live in [`legal/`](legal/) and are served in the app at `/legal`. Have them reviewed by counsel and complete every `[TO COMPLETE]` field before publication.
 
 ## License
 

@@ -62,7 +62,7 @@ describe("OAuth dynamic client registration failure reporting", () => {
 
     expect(res.status).toBe(502);
     expect(res.body).toMatchObject({
-      error: "The authorization server rejected Paperclip's client registration details.",
+      error: "The authorization server rejected Orkania's client registration details.",
       details: { providerError: "invalid_client_metadata", status: 400 },
     });
     expect(captureExceptionMock).toHaveBeenCalledTimes(1);

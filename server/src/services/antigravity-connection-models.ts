@@ -45,7 +45,7 @@ export async function antigravityConnectionModels(db: Db, input: {
     catch (error) {
       if (error instanceof AntigravityRuntimeUnavailableError) {
         logger.warn({ companyId: input.companyId, code: error.code }, "Antigravity model discovery runtime is unavailable");
-        throw unprocessable("This server does not have the current Google Antigravity runtime, so Google account models cannot load. Use a Google API key instead, or update Paperclip on this server.", { code: error.code });
+        throw unprocessable("This server does not have the current Google Antigravity runtime, so Google account models cannot load. Use a Google API key instead, or update Orkania on this server.", { code: error.code });
       }
       if (error instanceof AntigravityModelDiscoveryCleanupError) {
         // The native owner retains the live child and immutable command lease.

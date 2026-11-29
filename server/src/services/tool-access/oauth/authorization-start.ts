@@ -379,14 +379,14 @@ export function createOAuthAuthorizationStart(db: Db, dependencies: Dependencies
       if (managedProfile.provider === "google" && !paperclipGoogleSignInAvailable()) throw googleSignInCloudOnlyError();
       if (!paperclipCloudConnectorConsentAllowed(managedProfile.id)) {
         throw unprocessable(
-          `${providerName} can no longer be connected through Paperclip with these permissions. Connect Google Workspace, or set up ${providerName} with your own Google OAuth app.`,
+          `${providerName} can no longer be connected through Orkania with these permissions. Connect Google Workspace, or set up ${providerName} with your own Google OAuth app.`,
           { code: "paperclip_cloud_connector_scope_not_offered" },
         );
       }
       const cloudConnector = currentCloudConnector();
       if (!cloudConnector) {
         throw unprocessable(
-          `${providerName} connections through Paperclip are not available on this instance yet`,
+          `${providerName} connections through Orkania are not available on this instance yet`,
           {
             code: "paperclip_cloud_connector_unavailable",
           },
@@ -449,7 +449,7 @@ export function createOAuthAuthorizationStart(db: Db, dependencies: Dependencies
         state,
         companyId,
         connectionId: connection.id,
-        // Paperclip Cloud owns PKCE for this flow. The local state row remains the
+        // Orkania Cloud owns PKCE for this flow. The local state row remains the
         // single-use browser correlator and never stores broker token material.
         codeVerifier: "paperclip-cloud-connector",
         createdByActorType: binding.actorType,
@@ -550,7 +550,7 @@ export function createOAuthAuthorizationStart(db: Db, dependencies: Dependencies
     // unvetted target.
     const authorizationUrl = new URL(
       assertOAuthEndpointUrl("authorization", endpoints.authorizationUrl, {
-        // Paperclip's own callback origin: a first-party authorization endpoint is
+        // Orkania's own callback origin: a first-party authorization endpoint is
         // served however this deployment is served, plaintext LAN host included.
         firstPartyOrigin: originOf(input.redirectUri),
       }),
@@ -571,7 +571,7 @@ export function createOAuthAuthorizationStart(db: Db, dependencies: Dependencies
     // Curated definitions are an allowlist, not a suggestion. Never copy every
     // scope advertised by discovery into a provider consent screen: a curated
     // method either sends its reviewed hint or omits scope entirely. Generic
-    // MCP URLs retain discovery-first behavior because Paperclip has no manifest
+    // MCP URLs retain discovery-first behavior because Orkania has no manifest
     // against which it could safely judge the caller's requested scope.
     if (authorizationScopes.length > 0)
       authorizationUrl.searchParams.set("scope", authorizationScopes.join(" "));
@@ -726,7 +726,7 @@ export function createOAuthAuthorizationStart(db: Db, dependencies: Dependencies
         metadataUrl: endpoints.metadataUrl ?? null,
         // Curated apps persist only the reviewed scopes attached to this OAuth
         // state. Discovery metadata can advertise a provider's entire scope
-        // universe and must never silently become Paperclip's requested set.
+        // universe and must never silently become Orkania's requested set.
         scopes: authorizationScopes,
         offlineAccessSupported: endpoints.offlineAccessSupported,
         grantTypesSupported: endpoints.grantTypesSupported ?? [],

@@ -26,7 +26,7 @@ export const REGENERABLE_WORKSPACE_DIR_NAMES: ReadonlySet<string> = new Set([
 ]);
 
 // Compaction never descends into these directories. `.paperclip` holds the
-// worktree's own Paperclip instance data, which is not regenerable.
+// worktree's own Orkania instance data, which is not regenerable.
 const PROTECTED_WORKSPACE_DIR_NAMES: ReadonlySet<string> = new Set([".git", ".paperclip"]);
 
 // Moved directories wait here before deletion. The trash sits beside the

@@ -12,7 +12,7 @@ describe("holdsPublishedResponse", () => {
   it("treats placeholders and status notices as replaceable", () => {
     expect(holdsPublishedResponse(`Working on this…${markers}`)).toBe(false);
     expect(holdsPublishedResponse(`Anything${markers}\n<!-- paperclip-response-kind:status -->${final}`)).toBe(false);
-    expect(holdsPublishedResponse(`This turn ended without publishing a final response. See the Paperclip task for details.${markers}${final}`)).toBe(false);
-    expect(holdsPublishedResponse(`Work is paused. Your request is saved. See the Paperclip task for details.${markers}`)).toBe(false);
+    expect(holdsPublishedResponse(`This turn ended without publishing a final response. See the Orkania task for details.${markers}${final}`)).toBe(false);
+    expect(holdsPublishedResponse(`Work is paused. Your request is saved. See the Orkania task for details.${markers}`)).toBe(false);
   });
 });

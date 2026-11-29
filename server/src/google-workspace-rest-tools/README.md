@@ -1,6 +1,6 @@
 # Google Workspace REST tools
 
-Paperclip's own implementation of the tools that Google's hosted Workspace MCP
+Orkania's own implementation of the tools that Google's hosted Workspace MCP
 servers expose (for example `https://gmailmcp.googleapis.com/mcp/v1`), backed
 by Google's generally available REST APIs.
 
@@ -20,7 +20,7 @@ allowlisted Sheets tools (see "Sheets tools" below).
 ## Why this exists, and why it is the fallback now
 
 On 2026-11-17 Google's Workspace MCP servers were a Developer Preview and could
-not be offered to the public, so the owner decided that Paperclip would launch
+not be offered to the public, so the owner decided that Orkania would launch
 on its own tools over the REST APIs. All six services ran on this folder from
 2026-11-23 to 2026-11-24.
 
@@ -52,7 +52,7 @@ and the switch stay in the code as the fallback; do not delete them.
 - **Public surface is MCP only.** `index.ts` exports tool definitions (`Tool`),
   results (`CallToolResult`), an MCP server, and the MCP error thrown for token
   problems. No Google REST type is exported.
-- **Knows nothing about Paperclip.** No company, connection, grant, policy,
+- **Knows nothing about Orkania.** No company, connection, grant, policy,
   audit, approval or screening code. Input is a service, a tool name,
   arguments and an access token. Output is an MCP result. Authorization, scope
   checks, approval, audit and injection screening stay with their current
@@ -271,8 +271,8 @@ deleted.
 
 Each refusal has a stable code: `unknown_argument`, `invalid_arguments`,
 `invalid_file_id`, `request_kind_refused`, `recurring_series_delete_refused`
-or `delete_target_unverified`. Paperclip wrote the refusal text, so an agent
-on the Paperclip Runner sees the code and the full text. For an error that
+or `delete_target_unverified`. Orkania wrote the refusal text, so an agent
+on the Orkania Runner sees the code and the full text. For an error that
 Google returns, the agent sees only a code. `googleWorkspaceMcpErrorDetails`
 takes Google's HTTP status or status name and classifies it with the REST
 tools' `googleError`, for example `google_permission_denied`,
@@ -312,7 +312,7 @@ limit, since larger content could never fit.
 
 `FALLBACK_MAX_RESULT_BYTES` (250,000) in `tool.ts` applies only when a direct
 caller passes no limit (tests, or `createGoogleWorkspaceRestServer` without the
-option). This folder does not know Paperclip's limits.
+option). This folder does not know Orkania's limits.
 
 The gateway passes `GOOGLE_WORKSPACE_REST_MAX_RESULT_BYTES` from
 `server/src/services/tool-gateway.ts`: the gateway's limit on a response from a
@@ -703,7 +703,7 @@ earliest first; working hours and out-of-office settings are not read.
 
 - **`update_event` is annotated `destructiveHint: true`** (deliberate). It
   overwrites fields, can remove attendees and replaces reminders, so
-  approval and confirmation in Paperclip must treat it as destructive.
+  approval and confirmation in Orkania must treat it as destructive.
   Google's reference marks it non-destructive. It stays `idempotentHint:
   true`: the same patch applied twice leaves the event the same.
   `respond_to_event` stays non-destructive (it changes only the user's own
@@ -1111,7 +1111,7 @@ request kind.
 Both update tools are annotated `destructiveHint: true` and
 `idempotentHint: false`, because a batch can delete or overwrite content and
 repeating it repeats the edit. Google marks `update_doc` non-destructive; this
-is a deliberate difference so that approval and confirmation in Paperclip
+is a deliberate difference so that approval and confirmation in Orkania
 match what the tool can do. `allowlist.test.ts` checks all four tools'
 annotations.
 

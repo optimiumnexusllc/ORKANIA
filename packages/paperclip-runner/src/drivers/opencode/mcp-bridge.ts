@@ -288,9 +288,9 @@ async function handleRequest(
 ): Promise<void> {
   setSecurityHeaders(response);
   // Keep the default keep-alive. Forcing `Connection: close` here left
-  // OpenCode (Bun fetch) without the Paperclip MCP tools in many native runs:
+  // OpenCode (Bun fetch) without the Orkania MCP tools in many native runs:
   // first model requests dropped from ~35k to ~15k input tokens (no tool
-  // schemas) and the agents reported that Paperclip tools were missing.
+  // schemas) and the agents reported that Orkania tools were missing.
   if (!authorized(request.headers.authorization, context.secret)) {
     response.statusCode = 401;
     response.end();
@@ -522,9 +522,9 @@ function withCancellationAndTimeout<T>(
       controller.signal.removeEventListener("abort", onAbort);
       callback();
     };
-    const onAbort = () => finish(() => reject(new Error("Paperclip tool call cancelled")));
+    const onAbort = () => finish(() => reject(new Error("Orkania tool call cancelled")));
     const timer = timeoutMs === null ? undefined : setTimeout(() => {
-      finish(() => reject(new Error("Paperclip tool call timed out")));
+      finish(() => reject(new Error("Orkania tool call timed out")));
       controller.abort();
     }, timeoutMs);
     timer?.unref?.();

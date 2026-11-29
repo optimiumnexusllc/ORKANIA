@@ -20,7 +20,7 @@ export interface ToolCallProgress {
 export interface ToolCallProgressSnapshot extends ToolCallProgress {
   invocationId: string;
   runId: string;
-  /** The tool name the agent called through Paperclip. */
+  /** The tool name the agent called through Orkania. */
   toolName: string;
   /** The name native runners give that tool (shortened, with a hash); their transcripts show it. */
   nativeToolName?: string | null;

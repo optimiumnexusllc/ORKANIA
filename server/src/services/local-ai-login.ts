@@ -244,7 +244,7 @@ export function localAiLoginService(db: Db) {
       let [environment] = await tx.select().from(environments)
         .where(and(eq(environments.driver, "local"), eq(environments.status, "active"))).limit(1);
       if (!environment && intent.provider === "google") {
-        // Hosted Google sign-in runs inside Paperclip's pinned ACP closure rather
+        // Hosted Google sign-in runs inside Orkania's pinned ACP closure rather
         // than a host CLI, so stacks without an active `local` environment row
         // (for example managed-sandbox-only Cloud stacks) still record an owning
         // environment FK without mutating unrelated execution routing.

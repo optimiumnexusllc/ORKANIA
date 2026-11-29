@@ -2,11 +2,11 @@ import { canonicalRunnerToolName } from "../runner-tool-bridge.js";
 import { ANTIGRAVITY_PAPERCLIP_MCP_SERVER } from "./antigravity-plan-mode.js";
 
 /**
- * Antigravity sends no tool identity Paperclip can show: ACP titles are display
+ * Antigravity sends no tool identity Orkania can show: ACP titles are display
  * text ("Run mcp_paperclip_paperclip_finish", "File ../../u1.txt", a command
  * line), so without this every row was named after its title. This module
  * gives each call the identity other harnesses send in `paperclipToolDetail`:
- * Paperclip's own tools as `mcp__paperclip__<tool>`, the CLI's native tools
+ * Orkania's own tools as `mcp__paperclip__<tool>`, the CLI's native tools
  * under their own names with the command as the subject, and the swarm's
  * progress lines one neutral identity whose subject is the plain sentence.
  */
@@ -37,7 +37,7 @@ function paperclipTool(tool: string): string {
   return `mcp__${ANTIGRAVITY_PAPERCLIP_MCP_SERVER}__${canonicalRunnerToolName(tool)}`;
 }
 
-/** The Paperclip bridge tool a call names, from the CLI's native name, ACP `_meta.mcp`, or its title. */
+/** The Orkania bridge tool a call names, from the CLI's native name, ACP `_meta.mcp`, or its title. */
 export function antigravityPaperclipToolName(call: { name?: unknown; title?: unknown; _meta?: unknown }): string | null {
   const name = string(call.name);
   if (name?.startsWith(CLI_PAPERCLIP_PREFIX)) return paperclipTool(name.slice(CLI_PAPERCLIP_PREFIX.length));

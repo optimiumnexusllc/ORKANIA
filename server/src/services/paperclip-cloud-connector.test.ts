@@ -68,7 +68,7 @@ function config() {
   };
 }
 
-describe("Paperclip Cloud connector", () => {
+describe("Orkania Cloud connector", () => {
   it("accepts actual partial Workspace consent inside an envelope bound to the full requested profile", async () => {
     const keys = config();
     const scopes = ["https://www.googleapis.com/auth/documents"];
@@ -126,7 +126,7 @@ describe("Paperclip Cloud connector", () => {
       status: originRejectionContract.status,
     }))).toMatchObject({
       code: "CONNECTOR_REQUEST_FAILED", status: 400,
-      message: "Paperclip Cloud connector rejected the request (operation=session, status=400, reason=RETURN_ORIGIN_NOT_ENROLLED)",
+      message: "Orkania Cloud connector rejected the request (operation=session, status=400, reason=RETURN_ORIGIN_NOT_ENROLLED)",
     });
   });
 
@@ -138,7 +138,7 @@ describe("Paperclip Cloud connector", () => {
     expect(error).toBeInstanceOf(PaperclipCloudConnectorError);
     expect(error).toMatchObject({
       code: "CONNECTOR_REQUEST_FAILED", status: 400,
-      message: "Paperclip Cloud connector rejected the request (operation=session, status=400, reason=RETURN_ORIGIN_NOT_ENROLLED)",
+      message: "Orkania Cloud connector rejected the request (operation=session, status=400, reason=RETURN_ORIGIN_NOT_ENROLLED)",
     });
     expect(JSON.stringify(error)).not.toMatch(/DO_NOT_REPORT|private-state|access-secret|private\.example/);
   });
@@ -152,7 +152,7 @@ describe("Paperclip Cloud connector", () => {
     const error = await rejection(new Response(body, { status: 409 }));
     expect(error).toMatchObject({
       code: "REAUTHORIZATION_REQUIRED", status: 409,
-      message: "Paperclip Cloud connector rejected the request (operation=session, status=409, reason=UNKNOWN_BROKER_ERROR)",
+      message: "Orkania Cloud connector rejected the request (operation=session, status=409, reason=UNKNOWN_BROKER_ERROR)",
     });
   });
 
@@ -169,7 +169,7 @@ describe("Paperclip Cloud connector", () => {
     expect(error).toBeInstanceOf(PaperclipCloudConnectorError);
     expect(error).toMatchObject({
       code: "REAUTHORIZATION_REQUIRED", status: 409,
-      message: "Paperclip Cloud connector rejected the request (operation=refresh, status=409, reason=PROVIDER_REAUTHORIZATION_REQUIRED)",
+      message: "Orkania Cloud connector rejected the request (operation=refresh, status=409, reason=PROVIDER_REAUTHORIZATION_REQUIRED)",
     });
     expect(JSON.stringify(error)).not.toContain("refresh-secret");
   });
@@ -249,7 +249,7 @@ describe("Paperclip Cloud connector", () => {
   });
 
   it.each(["gmail.archive", "chat.read", "chat.write", "people.read", "workspace-search.read"] as const)(
-    "never asks Paperclip's Google client for %s, whose scopes were not submitted for verification", async (profile) => {
+    "never asks Orkania's Google client for %s, whose scopes were not submitted for verification", async (profile) => {
       const request = vi.fn(async () => Response.json({ confirmationUrl: "https://my.example.test/connections/confirm?session=legacy", expiresAt: "2099-01-01T00:00:00Z" }));
       const connector = createPaperclipCloudConnector({ config: config().config, request: request as typeof fetch });
       await expect(connector.startAuthorization({ subject, companyId, profile,
@@ -331,7 +331,7 @@ describe("Paperclip Cloud connector", () => {
     expect(chat.ownershipAvailability?.platform_shared).toBe(false);
   });
 
-  it("offers Paperclip's Google sign-in only on Paperclip Cloud and keeps other managed methods", () => {
+  it("offers Orkania's Google sign-in only on Orkania Cloud and keeps other managed methods", () => {
     const workspace = APP_DEFINITIONS.find((app) => app.slug === "google-workspace")!;
     const asana = APP_DEFINITIONS.find((app) => app.methods.some((method) => method.connectorProfile === "asana.mcp"))!;
     const advertised = [...GOOGLE_WORKSPACE_CONNECTOR_PROFILE_IDS, "asana.mcp"];
@@ -601,7 +601,7 @@ describe("Paperclip Cloud connector", () => {
     const keys = config();
     const credentials = { v: 1, accessToken: "manager-access-canary", refreshToken: "manager-refresh-canary", tokenType: "user", accessTokenExpiresAt: "2030-01-01T00:00:00.000Z", refreshTokenExpiresAt: null,
       scopes: [...SLACK_MANAGER_SCOPES], subject, companyId, instanceId, environment: "staging", provider: "slack", profile: "slack.manager",
-      slackManager: { appId: "AMANAGER", workspaceId: "TWORKSPACE", workspaceName: "Paperclip", userId: "UOWNER" } };
+      slackManager: { appId: "AMANAGER", workspaceId: "TWORKSPACE", workspaceName: "Orkania", userId: "UOWNER" } };
     const sealed = seal(credentials, keys.sealPublicKey, "initial", keys.config, "slack.manager");
     const connector = createPaperclipCloudConnector({ config: keys.config, request: vi.fn(async () => Response.json({ claimId: "claim", scopes: [...SLACK_MANAGER_SCOPES], sealed })) as typeof fetch });
     await expect(connector.claim({ subject, companyId, profile: "slack.manager", claimId: "claim", redemptionId: "manager-state" })).resolves.toEqual(credentials);

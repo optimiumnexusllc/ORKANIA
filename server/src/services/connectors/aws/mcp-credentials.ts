@@ -223,18 +223,18 @@ export function classifyAwsMcpError(step: Step, error: unknown): AwsMcpCredentia
     if (details.code === "workload_identity_issuer_changed") {
       return new AwsMcpCredentialError(
         "aws_issuer_changed", 409,
-        "This Paperclip instance's address changed since AWS was connected. Register the new identity provider address in AWS, then reconnect AWS.",
+        "This Orkania instance's address changed since AWS was connected. Register the new identity provider address in AWS, then reconnect AWS.",
         "error",
       );
     }
     if (details.code === "workload_identity_unavailable") {
       return new AwsMcpCredentialError(
         "aws_identity_unavailable", 422,
-        "The AWS role method needs this Paperclip instance to have a stable public HTTPS address. Use an access key instead.",
+        "The AWS role method needs this Orkania instance to have a stable public HTTPS address. Use an access key instead.",
         "error",
       );
     }
-    return new AwsMcpCredentialError("aws_unavailable", 503, "Paperclip could not prepare this AWS connection's identity. Try again.", "degraded");
+    return new AwsMcpCredentialError("aws_unavailable", 503, "Orkania could not prepare this AWS connection's identity. Try again.", "degraded");
   }
   const transient = !status || status >= 500 || status === 429
     || ["ThrottlingException", "Throttling", "TimeoutError", "RequestTimeout", "IDPCommunicationError"].includes(name ?? "");

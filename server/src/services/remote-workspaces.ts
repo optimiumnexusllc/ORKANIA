@@ -124,7 +124,7 @@ export function assertEphemeralWorkspaceExecution(input: {
   // Runtime selection has not promoted a fresh run yet. Validate storage here;
   if (input.adapterType !== "paperclip_runner"
     || (!input.pluginTaskWorkspace && !input.remoteAuthority)) {
-    throw unprocessable("Volume-free servers require native Paperclip Runner execution with remote workspace storage.",
+    throw unprocessable("Volume-free servers require native Orkania Runner execution with remote workspace storage.",
       { code: "ephemeral_execution_configuration_required" });
   }
 }
@@ -136,7 +136,7 @@ export function assertEphemeralNativeRuntime(native: boolean, ssh?: {
   const durableSsh = ssh?.remoteAuthority && supportsSshRemoteWorkspace(ssh.adapterType, ssh.environmentDriver)
     && Boolean(ssh.remoteCwd) && ssh.remoteCwd === ssh.authorityCwd;
   if (process.env.PAPERCLIP_EPHEMERAL_SERVER === "true" && !native && !durableSsh) {
-    throw unprocessable("Volume-free servers require native Paperclip Runner execution with remote workspace storage.",
+    throw unprocessable("Volume-free servers require native Orkania Runner execution with remote workspace storage.",
       { code: "ephemeral_execution_configuration_required" });
   }
 }

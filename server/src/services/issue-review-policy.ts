@@ -116,7 +116,7 @@ export async function assertIssueReviewVerdictActorAllowed(
         code: "review_policy_denied",
         policy,
         allowedActor: "authenticated_user_with_issue_write_access",
-        remediation: "Ask a person with access to this task to approve or reject it in Paperclip.",
+        remediation: "Ask a person with access to this task to approve or reject it in Orkania.",
       },
     );
   }
@@ -124,12 +124,12 @@ export async function assertIssueReviewVerdictActorAllowed(
   const requester = await resolveIssueReviewRequester(db, input.issue);
   if (!requester) {
     throw forbidden(
-      "Someone other than whoever sent this task for review must decide it, and Paperclip could not tell who sent it.",
+      "Someone other than whoever sent this task for review must decide it, and Orkania could not tell who sent it.",
       {
         code: "review_policy_denied",
         policy,
         allowedActor: "writer_other_than_review_requester",
-        remediation: "Move the task out of review and back into review so Paperclip records who sent it, then have someone else submit the verdict.",
+        remediation: "Move the task out of review and back into review so Orkania records who sent it, then have someone else submit the verdict.",
       },
     );
   }

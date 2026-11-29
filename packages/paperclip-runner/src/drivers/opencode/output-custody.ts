@@ -198,7 +198,7 @@ dir=\${${OUTPUT_CUSTODY_DIRECTORY_ENV}:-}
 expected=
 [ -n "$dir" ] && [ -f "$dir/ready" ] && IFS= read -r expected < "$dir/ready"
 if [ -z "$dir" ] || [ -z "\${${OUTPUT_CUSTODY_NONCE_ENV}:-}" ] || [ "$expected" != "$${OUTPUT_CUSTODY_NONCE_ENV}" ]; then
-  echo "Paperclip did not run this command because secret output protection is not active." >&2
+  echo "Orkania did not run this command because secret output protection is not active." >&2
   exit 126
 fi
 fifo="$dir/out.$$"

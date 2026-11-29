@@ -10,7 +10,7 @@ import { z } from "zod";
 import { instanceSettingsService } from "../instance-settings.js";
 const SPEKO_TOOLS = [{
   name: "call_my_phone",
-  description: "Call the responsible person's saved, opted-in phone number to tell them something or discuss this task with the assigned Paperclip agent. Pass message with the concise update or question to speak immediately when they answer. Requires that person's callback opt-in. Never chooses another recipient, cancels work or grants approvals. Do not redial an uncertain attempt.",
+  description: "Call the responsible person's saved, opted-in phone number to tell them something or discuss this task with the assigned Orkania agent. Pass message with the concise update or question to speak immediately when they answer. Requires that person's callback opt-in. Never chooses another recipient, cancels work or grants approvals. Do not redial an uncertain attempt.",
   inputSchema: {
     type: "object",
     properties: {

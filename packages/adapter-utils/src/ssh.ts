@@ -1060,7 +1060,7 @@ async function integrateImportedGitHead(input: {
         localDir: input.localDir,
         currentHead,
         importedHead: input.importedHead,
-        syncLabel: "Paperclip SSH sync",
+        syncLabel: "Orkania SSH sync",
       });
       try {
         await runLocalGit(input.localDir, ["update-ref", headRef, graftCommit, currentHead], {
@@ -1102,7 +1102,7 @@ async function integrateImportedGitHead(input: {
         "-p",
         input.importedHead,
         "-m",
-        `Paperclip SSH sync merge ${input.importedHead.slice(0, 12)}`,
+        `Orkania SSH sync merge ${input.importedHead.slice(0, 12)}`,
       ],
       {
         timeout: 60_000,
@@ -1387,7 +1387,7 @@ export async function runSshCommand(
     // Mirror buildSshSpawnTarget: source the login profiles first, then run
     // `env KEY=VAL cmd` so user-supplied identity overrides win over anything a
     // profile re-exports. The SSH target is an operator-configured host, not a
-    // Paperclip sandbox image, so it can expose `node` or an agent CLI only
+    // Orkania sandbox image, so it can expose `node` or an agent CLI only
     // through a login profile; a non-login SSH command would miss that PATH.
     // Source `/etc/profile` first so a host that exposes the PATH through
     // `/etc/profile.d` scripts still resolves node and the agent CLI.
@@ -1447,7 +1447,7 @@ export async function buildSshSpawnTarget(input: {
   const remoteCommandParts = [shellQuote(input.command), ...input.args.map((arg) => shellQuote(arg))].join(" ");
   // Source the login profiles first, then run `env KEY=VAL cmd` so
   // user-supplied identity overrides win over anything a profile re-exports.
-  // The SSH target is an operator-configured host, not a Paperclip sandbox
+  // The SSH target is an operator-configured host, not an Orkania sandbox
   // image, so it can expose `node` or an agent CLI only through a login
   // profile; a non-login SSH command would miss that PATH. Source
   // `/etc/profile` first so a host that exposes the PATH through

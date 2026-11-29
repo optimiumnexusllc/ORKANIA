@@ -66,7 +66,7 @@ describe("heartbeat task markdown rendering", () => {
     expect(markdown).toContain("Do not invent material user intent or success criteria");
   });
 
-  it("tells a native Plan-mode run that Paperclip opens the one plan review card", () => {
+  it("tells a native Plan-mode run that Orkania opens the one plan review card", () => {
     const planning = { issue: { ...issue, workMode: "planning" } };
     expect(buildPaperclipTaskMarkdown({ ...planning, nativeRunner: true })).toContain(NATIVE_PLAN_REVIEW_DIRECTIVE);
     // Adapters keep their own approval flow, and an accepted plan is executed.
@@ -143,7 +143,7 @@ describe("heartbeat task markdown rendering", () => {
     const chat = { id: "chat", identifier: "RUN-1", title: "Chat", conversationAgentId: "ceo" };
     const enabled = buildPaperclipTaskMarkdown({ issue: chat, nativeRunner: true, statusCardsEnabled: true })!;
     expect(enabled).toContain("Status Cards:");
-    expect(enabled).toContain("A status card is a saved Paperclip feature, not a document or comment");
+    expect(enabled).toContain("A status card is a saved Orkania feature, not a document or comment");
     expect(enabled).toContain("POST /api/companies/{companyId}/status-cards");
     expect(enabled).toContain("POST /api/status-cards/{id}/refresh");
     expect(enabled).toContain("Do not sleep or poll the card. Report the outcome the response gives");

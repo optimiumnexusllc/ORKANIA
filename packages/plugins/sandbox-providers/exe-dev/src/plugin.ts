@@ -73,10 +73,10 @@ const EXE_DEV_SSH_INVALID_KEY_FORMAT = /Load key [^\n]*invalid format/i;
 const UUID_SECRET_REF_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 // exe.dev's `--setup-script` runs at VM init as the unprivileged `exedev` user, which
-// has passwordless sudo. The Paperclip sandbox callback bridge is a Node script, so
-// every Paperclip workload on this provider needs node on PATH before the bridge can
+// has passwordless sudo. The Orkania sandbox callback bridge is a Node script, so
+// every Orkania workload on this provider needs node on PATH before the bridge can
 // start. When the operator hasn't supplied their own setup script, install Node 24 via
-// nodesource so the VM comes up ready for Paperclip out of the box.
+// nodesource so the VM comes up ready for Orkania out of the box.
 const DEFAULT_SETUP_SCRIPT =
   "(command -v node >/dev/null 2>&1 && " +
   "node -e 'const v=process.versions.node.split(\".\").map(Number);" +
@@ -581,7 +581,7 @@ function formatSshFailure(
     || combinedOutput.includes(EXE_DEV_SSH_EMAIL_PROMPT)
   ) {
     return [
-      `Failed to ${action} exe.dev VM ${vmName}: the Paperclip host SSH key is not registered with exe.dev.`,
+      `Failed to ${action} exe.dev VM ${vmName}: the Orkania host SSH key is not registered with exe.dev.`,
       "Complete exe.dev's one-time SSH onboarding on this host by running `ssh exe.dev` and following the email verification prompt, then retry.",
     ].join(" ");
   }
@@ -787,7 +787,7 @@ const plugin = definePlugin({
     }
 
     warnings.push(
-      "The Paperclip host must have SSH access to the created exe.dev VM, and its SSH key must be registered with exe.dev. The API token only covers provisioning.",
+      "The Orkania host must have SSH access to the created exe.dev VM, and its SSH key must be registered with exe.dev. The API token only covers provisioning.",
     );
     if (config.sourceVm) {
       const ignored = Object.entries({

@@ -1,11 +1,11 @@
 /**
- * Whether a terminal Paperclip call (paperclip_finish or paperclip_block) was
+ * Whether a terminal Orkania call (paperclip_finish or paperclip_block) was
  * decided before the agent saw results that had already returned.
  *
  * Codex keeps a dynamic tool call pending while its client is silent and
  * samples the model again about once a minute. When the controller is down
  * (a restart or a long hold) the Runner keeps Codex's tool requests until
- * Paperclip is back, so the model can conclude "Paperclip is not answering"
+ * Orkania is back, so the model can conclude "Orkania is not answering"
  * and call paperclip_block while its earlier calls are still pending. After
  * the reattach the Runner delivers that backlog in order: the earlier calls
  * run and return (for example the document is saved), then the stale block
@@ -15,7 +15,7 @@
  * - committed `tool.execution.started` with transport `dynamic`: the provider
  *   made a call (its `executionId` is the provider call id);
  * - the controller's `semantic_tool.result` command for that `callId`:
- *   Paperclip returned a result to the Runner (an `item.completed` tool_result,
+ *   Orkania returned a result to the Runner (an `item.completed` tool_result,
  *   which some drivers commit, counts the same);
  * - committed `tool.execution.completed` for that call: the provider received it.
  * A call with a result but no provider completion before the terminal call was
@@ -165,8 +165,8 @@ export function staleTerminalCallResult(operationId: string, unseen: readonly st
       error: {
         code: "terminal_call_before_results",
         retryable: true,
-        message: `Paperclip did not record ${operationId}. It was decided while earlier Paperclip calls (${names}) had not returned yet: `
-          + "Paperclip was briefly unreachable. " + now
+        message: `Orkania did not record ${operationId}. It was decided while earlier Orkania calls (${names}) had not returned yet: `
+          + "Orkania was briefly unreachable. " + now
           + `call ${operationId} again only if it is still the right outcome.`,
       },
     },

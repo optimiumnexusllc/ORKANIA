@@ -181,7 +181,7 @@ export function createOAuthClientProtocol({ fetchRemoteHttpUrl, assertOAuthEndpo
       // Some DCR servers restrict client_name to alphanumeric characters,
       // hyphens and spaces. Keep the deployment host recognizable without
       // sending punctuation such as dots, colons or parentheses.
-      client_name: `Paperclip ${clientNameHost}`,
+      client_name: `Orkania ${clientNameHost}`,
       redirect_uris: [input.redirectUri],
       grant_types: [
         "authorization_code",
@@ -192,7 +192,7 @@ export function createOAuthClientProtocol({ fetchRemoteHttpUrl, assertOAuthEndpo
       ],
       response_types: ["code"],
       token_endpoint_auth_method: tokenEndpointAuthMethod,
-      // MCP requires an explicit `application_type`: `web` for Paperclip's
+      // MCP requires an explicit `application_type`: `web` for Orkania's
       // server-side HTTPS callback, `native` for a local install's localhost
       // callback, which OIDC servers refuse for web clients.
       application_type: oauthApplicationType(input.redirectUri),
@@ -238,7 +238,7 @@ export function createOAuthClientProtocol({ fetchRemoteHttpUrl, assertOAuthEndpo
       maxLength: MAX_OAUTH_DCR_CLIENT_SECRET_LENGTH,
     });
     // Some authorization servers add provider-owned metadata to the registered
-    // client. Paperclip still uses only the exact redirect, grant and response
+    // client. Orkania still uses only the exact redirect, grant and response
     // types it requested, so accept bounded supersets while requiring every
     // requested value to remain present. Hugging Face, for example, adds the
     // device-code grant to an otherwise valid authorization-code registration.
@@ -251,8 +251,8 @@ export function createOAuthClientProtocol({ fetchRemoteHttpUrl, assertOAuthEndpo
     // RFC 7591 registration responses do not consistently echo every accepted
     // request field. Supabase, for example, returns only the client material and
     // redirect URIs. Redirect binding remains mandatory; omitted grant/response
-    // metadata inherits the values Paperclip requested. Additional provider-owned
-    // values do not widen Paperclip's behavior because they are never persisted as
+    // metadata inherits the values Orkania requested. Additional provider-owned
+    // values do not widen Orkania's behavior because they are never persisted as
     // a flow choice or sent in authorization/token requests.
     assertOAuthDcrArray(record, "grant_types", requestedMetadata.grant_types, {
       allowAdditional: true,
@@ -366,9 +366,9 @@ export function createOAuthClientProtocol({ fetchRemoteHttpUrl, assertOAuthEndpo
 
     // The token URL can come from a connection row written before the endpoint
     // gate existed, so a client secret / authorization code never leaves
-    // Paperclip without re-checking the transport it would leave over.
+    // Orkania without re-checking the transport it would leave over.
     const tokenUrl = assertOAuthEndpointUrl("token", input.tokenUrl, {
-      // Paperclip's own callback origin, so a first-party token endpoint keeps
+      // Orkania's own callback origin, so a first-party token endpoint keeps
       // working on a deployment that is itself served over plaintext HTTP.
       firstPartyOrigin: originOf(input.redirectUri),
     });

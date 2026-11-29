@@ -36,11 +36,11 @@ const stoppedAcknowledgement = Symbol("stopped GitHub acknowledgement");
 const actionKey = (deliveryId: string) => `github_response:${deliveryId}`;
 const statusMarker = "<!-- paperclip-response-kind:status -->";
 // The complete status notices posted before the kind marker existed.
-const legacyStatusBodies = new Set(["Work is paused. Your request is saved. See the Paperclip task for details.",
-  "This turn ended without publishing a final response. See the Paperclip task for details.",
-  "This turn stopped before completing. See the Paperclip task for details.",
+const legacyStatusBodies = new Set(["Work is paused. Your request is saved. See the Orkania task for details.",
+  "This turn ended without publishing a final response. See the Orkania task for details.",
+  "This turn stopped before completing. See the Orkania task for details.",
   "This request has been handled. See the response in this conversation."]);
-/** A reply or review the agent published, as opposed to a placeholder or a Paperclip status notice. */
+/** A reply or review the agent published, as opposed to a placeholder or an Orkania status notice. */
 export const holdsPublishedResponse = (body: string | undefined) => !!body?.includes("<!-- paperclip-response-state:final -->") &&
   !body.includes(statusMarker) && !legacyStatusBodies.has(body.split("\n\n<!-- paperclip-")[0]!.trim());
 /** A 404 when reading the request's own posted comment: it was deleted on GitHub. */
@@ -95,7 +95,7 @@ async function stageResponse(db: Db, source: Source) {
 export async function writeGitHubResponseComment(
   db: Db, source: Source, api: Api, lease: Lease,
   input: { body: string; final: boolean; versionAt?: Date; acknowledgement?: boolean; preserveFinal?: boolean; pausedVersion?: string;
-    /** A Paperclip status notice (paused, stopped, no reply), not the agent's own words. */
+    /** An Orkania status notice (paused, stopped, no reply), not the agent's own words. */
     status?: boolean },
   assertCurrent: () => Promise<void>,
 ) {

@@ -42,7 +42,7 @@ export interface InstanceGeneralSettings {
 export interface InstanceExperimentalSettings {
   enableEnvironments: boolean;
   /**
-   * Exposes the experimental Paperclip Runner adapter for new selections.
+   * Exposes the experimental Orkania Runner adapter for new selections.
    * Existing native runs ignore later flag changes so they remain recoverable.
    */
   enableNativeRunner: boolean;
@@ -116,7 +116,7 @@ export interface InstanceExperimentalSettings {
   enableFastResponses: boolean;
   enableGoalsSidebarLink: boolean;
   enableServerInfoDebugView: boolean;
-  /** Shows internal Paperclip maintainer tools and observability links. */
+  /** Shows internal Orkania maintainer tools and observability links. */
   enablePaperclipDeveloperMode: boolean;
   /**
    * Instructs agents to write user-interaction content (confirmations,
@@ -133,7 +133,7 @@ export interface InstanceExperimentalSettings {
    */
   enableFirstTaskPlanProposal: boolean;
   /**
-   * Experimental Paperclip Cloud onboarding starter inference: provides a
+   * Experimental Orkania Cloud onboarding starter inference: provides a
    * Cloud-funded $1 OpenRouter allowance (defaulting to OpenCode / Luna) via
    * the tenant server proxy so the user's first agent works out of the box,
    * then prompts to connect their own subscription when exhausted.

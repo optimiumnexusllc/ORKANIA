@@ -47,13 +47,13 @@ export class ClaudeToolUseAdmission {
 
   async admit(turnId: string, toolUseId: string | undefined, signal: AbortSignal): Promise<string> {
     if (toolUseId === undefined || !TOOL_USE_ID.test(toolUseId)) {
-      throw new Error("Paperclip tool call has no provider tool-use identity");
+      throw new Error("Orkania tool call has no provider tool-use identity");
     }
-    if (this.#turnId !== turnId) throw new Error("Paperclip tool call is not bound to the active turn");
+    if (this.#turnId !== turnId) throw new Error("Orkania tool call is not bound to the active turn");
     this.#assertUnused(toolUseId);
     if (!this.#announced.has(toolUseId)) await this.#awaitAnnouncement(turnId, toolUseId, signal);
     if (this.#turnId !== turnId || signal.aborted || !this.#announced.has(toolUseId)) {
-      throw new Error("Paperclip tool call was not announced in the active turn");
+      throw new Error("Orkania tool call was not announced in the active turn");
     }
     this.#assertUnused(toolUseId);
     if (this.#admitted.size >= MAX_ADMITTED_TOOL_USES) throw new Error("Provider tool-use ledger is at capacity");
@@ -62,7 +62,7 @@ export class ClaudeToolUseAdmission {
   }
 
   #assertUnused(toolUseId: string): void {
-    if (this.#admitted.has(toolUseId)) throw new Error("Paperclip tool call reused a provider tool-use identity");
+    if (this.#admitted.has(toolUseId)) throw new Error("Orkania tool call reused a provider tool-use identity");
   }
 
   #awaitAnnouncement(turnId: string, toolUseId: string, signal: AbortSignal): Promise<void> {

@@ -20,7 +20,7 @@ const RECOVERY_QUEUE_TURN_MS = 60_000;
 const BLOCK_OWNERSHIP_SLACK_MS = 60_000;
 
 export const LEGACY_WORKSPACE_REHOME_NOTE = "This task was set up in its parent's workspace by an earlier release, and that "
-  + "workspace was held by another task's unsaved files, so the task could not start. Paperclip moved the task to its own "
+  + "workspace was held by another task's unsaved files, so the task could not start. Orkania moved the task to its own "
   + "workspace from the project base and continues it there. No work was lost: nothing ran in the shared workspace.";
 
 export type RehomeWakeup = (agentId: string, options: {

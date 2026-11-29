@@ -1,12 +1,12 @@
 import { defaultConnectionAgentInstructions, type ConnectionAgentInstructions, type ConnectionInstructionTemplate } from "./connection-instructions.js";
 
 /**
- * Another Paperclip instance connected through "Connect your own MCP server".
+ * Another Orkania instance connected through "Connect your own MCP server".
  *
- * Every Paperclip serves its assistant connection at the same path. Recognizing
+ * Every Orkania serves its assistant connection at the same path. Recognizing
  * that address lets setup name the connection after the instance it reaches and
  * tell agents those tools act somewhere else. Agents already have their own
- * Paperclip tools, so without this the two sets look alike: same names, same
+ * Orkania tools, so without this the two sets look alike: same names, same
  * product in every description.
  *
  * Everything here is derived from the address the person typed. Nothing the
@@ -52,7 +52,7 @@ function hostLabel(url: URL): string {
   return label.slice(0, 40) || "paperclip";
 }
 
-/** The other Paperclip this MCP address points at, or null for any other server. */
+/** The other Orkania this MCP address points at, or null for any other server. */
 export function paperclipPeerFromMcpUrl(value: string | null | undefined): PaperclipPeer | null {
   if (!value) return null;
   let url: URL;
@@ -68,7 +68,7 @@ export function paperclipPeerFromMcpUrl(value: string | null | undefined): Paper
     origin: url.origin,
     host: url.host,
     label,
-    name: label === "paperclip" ? `Paperclip ${url.host}` : `${label} Paperclip`,
+    name: label === "paperclip" ? `Orkania ${url.host}` : `${label} Orkania`,
     toolNamespace: label === "paperclip" ? "paperclip" : `${label}-paperclip`,
   };
 }
@@ -100,11 +100,11 @@ export function paperclipPeerInstructionTemplate(peer: PaperclipPeer): Connectio
     id: PAPERCLIP_PEER_INSTRUCTIONS_TEMPLATE_ID,
     version: 1,
     text: [
-      `These tools act on a different Paperclip instance at ${peer.origin}, not the Paperclip you work in.`,
-      "For your own tasks, comments and documents, keep using your own Paperclip tools.",
+      `These tools act on a different Orkania instance at ${peer.origin}, not the Orkania you work in.`,
+      "For your own tasks, comments and documents, keep using your own Orkania tools.",
       `Use these tools only when your task asks you to send, read or update work on ${peer.host}.`,
       `Whatever you send there is visible to that instance's organization, so include only what the task asks you to share.`,
-      `Task IDs and links from ${peer.host} do not exist in your own Paperclip: quote the full ${peer.origin} links these tools return.`,
+      `Task IDs and links from ${peer.host} do not exist in your own Orkania: quote the full ${peer.origin} links these tools return.`,
     ].join(" "),
   };
 }

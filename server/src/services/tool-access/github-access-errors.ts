@@ -162,7 +162,7 @@ function normalizedInstalledOwners(githubGrant: GitHubAccessSnapshot | null | un
 }
 
 /** Return the canonical suspended installation owner login when the target
- * owner has a suspended Paperclip GitHub App installation (and no active
+ * owner has a suspended Orkania GitHub App installation (and no active
  * installation), so repair requires unsuspending rather than installing the App. */
 export function suspendedManagedGitHubOwner(
   githubGrant: GitHubAccessSnapshot | null | undefined,
@@ -179,7 +179,7 @@ export function suspendedManagedGitHubOwner(
 }
 
 /** Check whether a managed GitHub App call targets an account/organization
- * outside the Paperclip GitHub App's installed accounts (and not the user's
+ * outside the Orkania GitHub App's installed accounts (and not the user's
  * own personal account or a suspended installation). Refreshing access alone
  * cannot grant write access before the App is installed on that organization. */
 export function findUnreachableManagedGitHubTarget(input: {
@@ -269,7 +269,7 @@ export function githubOutsideAppInstallationsInstructions(
   const installedPhrase = safeInstalled.length > 0
     ? ` (currently installed on: ${safeInstalled.join(", ")})`
     : "";
-  return `GitHub cannot run this action${targetPhrase} because the Paperclip GitHub App is not installed on that organization or account${installedPhrase}. Do not retry or request approval for the same call on this managed GitHub App connection unless an administrator installs the Paperclip GitHub App on that organization and access is refreshed. Never automatically replay an approved write. Refreshing access alone cannot grant write permission before the Paperclip GitHub App is installed on that organization. Explain this to the user and offer the drafted content so they can post directly on GitHub, note that a personal access token (PAT) GitHub connection is required to write to external repositories where the App cannot be installed, or—only if they administer that organization—ask an organization admin to install the Paperclip GitHub App there, open the GitHub connection's Permissions page to refresh access, and then retry the same call.`;
+  return `GitHub cannot run this action${targetPhrase} because the Orkania GitHub App is not installed on that organization or account${installedPhrase}. Do not retry or request approval for the same call on this managed GitHub App connection unless an administrator installs the Orkania GitHub App on that organization and access is refreshed. Never automatically replay an approved write. Refreshing access alone cannot grant write permission before the Orkania GitHub App is installed on that organization. Explain this to the user and offer the drafted content so they can post directly on GitHub, note that a personal access token (PAT) GitHub connection is required to write to external repositories where the App cannot be installed, or—only if they administer that organization—ask an organization admin to install the Orkania GitHub App there, open the GitHub connection's Permissions page to refresh access, and then retry the same call.`;
 }
 
 /** Trusted, server-authored next steps for the agent after GitHub denied an
@@ -281,7 +281,7 @@ export function githubAccessDeniedInstructions(
   options?: { suspendedOwner?: string | null },
 ): string {
   const operation = (toolName.split(":").pop() ?? "").trim().toLowerCase().replace(/-/g, "_");
-  const base = "GitHub denied this action because the Paperclip GitHub connection cannot access the requested account or repository. Do not retry or request approval for the same call until GitHub access is repaired. Never automatically replay an approved write.";
+  const base = "GitHub denied this action because the Orkania GitHub connection cannot access the requested account or repository. Do not retry or request approval for the same call until GitHub access is repaired. Never automatically replay an approved write.";
   if (connectionMethodKey === "mcp-key") {
     return `${base} Ask the user to check the personal access token's resource owner, repository selection and required permissions in GitHub. They must update or replace the token on the GitHub connection's Permissions page. Continue after they confirm the access change.`;
   }
@@ -290,19 +290,19 @@ export function githubAccessDeniedInstructions(
   }
   const suspendedOwner = validOwner(options?.suspendedOwner);
   if (suspendedOwner) {
-    return `${base} The Paperclip GitHub App installation for ${suspendedOwner} is currently suspended. Ask an owner or administrator of ${suspendedOwner} to unsuspend the Paperclip GitHub App on GitHub, then open the GitHub connection's Permissions page and select Refresh access. Continue after they confirm.`;
+    return `${base} The Orkania GitHub App installation for ${suspendedOwner} is currently suspended. Ask an owner or administrator of ${suspendedOwner} to unsuspend the Orkania GitHub App on GitHub, then open the GitHub connection's Permissions page and select Refresh access. Continue after they confirm.`;
   }
   if (operation === "create_repository") {
-    return `${base} Check the repository owner. Connecting a GitHub user does not by itself grant App access to their personal account. For a personal repository, the Paperclip GitHub App needs access to that personal account. For an organization repository, it needs access to that organization; use the tool's organization argument only for an owner the user requested. Open the GitHub connection's Permissions page, select Add More Repos on GitHub, choose the intended account, then Refresh access. If creation remains unavailable, ask the user to create it at https://github.com/new and grant the App access before continuing.`;
+    return `${base} Check the repository owner. Connecting a GitHub user does not by itself grant App access to their personal account. For a personal repository, the Orkania GitHub App needs access to that personal account. For an organization repository, it needs access to that organization; use the tool's organization argument only for an owner the user requested. Open the GitHub connection's Permissions page, select Add More Repos on GitHub, choose the intended account, then Refresh access. If creation remains unavailable, ask the user to create it at https://github.com/new and grant the App access before continuing.`;
   }
-  return `${base} Tell the user which account or repository you need. Ask them to give the Paperclip GitHub App access from the GitHub connection's Permissions page and select Refresh access. Continue after they confirm.`;
+  return `${base} Tell the user which account or repository you need. Ask them to give the Orkania GitHub App access from the GitHub connection's Permissions page and select Refresh access. Continue after they confirm.`;
 }
 
 export function githubSuspendedInstallationInstructions(suspendedOwner?: string | null): string {
   const safeOwner = validOwner(suspendedOwner);
   const ownerPhrase = safeOwner ? ` for ${safeOwner}` : " for this account or organization";
   const adminPhrase = safeOwner ? `an owner or administrator of ${safeOwner}` : "an owner or administrator of that account or organization";
-  return `GitHub denied this action because the Paperclip GitHub App installation${ownerPhrase} is currently suspended. Do not retry or request approval for the same call until the installation is unsuspended. Never automatically replay an approved write. Ask ${adminPhrase} to unsuspend the Paperclip GitHub App on GitHub, then open the GitHub connection's Permissions page and select Refresh access. Continue after they confirm.`;
+  return `GitHub denied this action because the Orkania GitHub App installation${ownerPhrase} is currently suspended. Do not retry or request approval for the same call until the installation is unsuspended. Never automatically replay an approved write. Ask ${adminPhrase} to unsuspend the Orkania GitHub App on GitHub, then open the GitHub connection's Permissions page and select Refresh access. Continue after they confirm.`;
 }
 
 export function githubAccessErrorInstructions(

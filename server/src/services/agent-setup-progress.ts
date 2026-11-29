@@ -70,10 +70,10 @@ export function agentSetupProgressService(db: Db, options: { now?: () => Date } 
     const expected = row ? Buffer.from(row.tokenHash, "hex") : null;
     const given = token ? Buffer.from(hashToken(token), "hex") : null;
     if (!row || !expected || !given || expected.length !== given.length || !timingSafeEqual(expected, given)) {
-      throw new HttpError(401, "This setup progress link is not valid. Copy the setup prompt from Paperclip again.", { code: "agent_setup_progress_unauthorized" });
+      throw new HttpError(401, "This setup progress link is not valid. Copy the setup prompt from Orkania again.", { code: "agent_setup_progress_unauthorized" });
     }
     if (row.expiresAt.getTime() <= now().getTime()) {
-      throw new HttpError(410, "This setup progress link expired. Copy the setup prompt from Paperclip again.", { code: "agent_setup_progress_expired" });
+      throw new HttpError(410, "This setup progress link expired. Copy the setup prompt from Orkania again.", { code: "agent_setup_progress_expired" });
     }
     if (row.status === "done" || row.status === "failed") {
       // Finished is final: a late or retried update must not make the page show work in progress again.

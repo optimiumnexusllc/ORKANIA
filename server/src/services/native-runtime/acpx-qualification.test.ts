@@ -122,12 +122,12 @@ describe("host ACPX qualification admission", () => {
       expect(() => resolveWithOlderRuntime({ provider: "acpx", acpxAgent: "claude", model: "claude-fable-5-2" }))
         .toThrow(expect.objectContaining({
           code: "paperclip_runner_claude_cli_version_incompatible",
-          message: expect.stringContaining("requires Claude Code 2.1.321 or newer; this Paperclip Runner bundles Claude Code 2.1.286"),
+          message: expect.stringContaining("requires Claude Code 2.1.321 or newer; this Orkania Runner bundles Claude Code 2.1.286"),
         }));
       expect(() => resolveWithOlderRuntime({ provider: "acpx", acpxAgent: "codex", model: "gpt-6.2-sol" }))
         .toThrow(expect.objectContaining({
           code: "paperclip_runner_codex_cli_version_incompatible",
-          message: expect.stringContaining("requires Codex 0.169.1 or newer; this Paperclip Runner bundles Codex 0.160.0"),
+          message: expect.stringContaining("requires Codex 0.169.1 or newer; this Orkania Runner bundles Codex 0.160.0"),
         }));
       expect(resolveWithOlderRuntime({ provider: "acpx", acpxAgent: "codex", model: "gpt-6.1-sol" }))
         .toMatchObject({ acpxAgent: "codex", model: "gpt-6.1-sol" });

@@ -1,13 +1,14 @@
 # In-app announcements
 
-Paperclip displays one optional announcement card in the board UI. Its feed is
-`https://pages.paperclip.ing/announcements/v1/current.json`. The instance fetches
-JSON on demand and renders it with native components.
+ORKANIA can display one optional announcement card in the board UI. There is no
+default feed: announcements stay off until `PAPERCLIP_ANNOUNCEMENTS_FEED_URL`
+points at a feed you operate. The instance fetches JSON on demand and renders it
+with native components.
 
 ## Operator configuration
 
 - `PAPERCLIP_ANNOUNCEMENTS_ENABLED=false` disables fetching and display.
-- `PAPERCLIP_ANNOUNCEMENTS_FEED_URL` overrides the public HTTPS manifest URL.
+- `PAPERCLIP_ANNOUNCEMENTS_FEED_URL` sets the public HTTPS manifest URL. Without it, announcements are off.
   Credentials, query strings, private destinations and redirects are rejected.
 
 Announcements are independent of telemetry. Feed/media requests originate from

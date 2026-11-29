@@ -1,5 +1,5 @@
 /**
- * A dedicated agent tool's own call to the Paperclip HTTP API, authenticated
+ * A dedicated agent tool's own call to the Orkania HTTP API, authenticated
  * as the run, so the route's company, permission and activity rules apply to
  * the tool exactly as to a direct API call. Callers parse the response.
  */

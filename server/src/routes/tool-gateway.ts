@@ -117,10 +117,10 @@ async function handleMcpGatewayProtocol(
             ...(mayList("resources/list") ? { resources: {} } : {}),
             ...(mayList("prompts/list") ? { prompts: {} } : {}),
           },
-          serverInfo: { name: "Paperclip MCP Gateway", version: "1.0.0" },
+          serverInfo: { name: "Orkania MCP Gateway", version: "1.0.0" },
           _meta: {
             "paperclip/mcp-app-ui": "host_rendered",
-            "paperclip/mcp-app-ui-detail": "Paperclip renders MCP Apps ui:// views in the task chat. The gateway does not forward them to clients.",
+            "paperclip/mcp-app-ui-detail": "Orkania renders MCP Apps ui:// views in the task chat. The gateway does not forward them to clients.",
           },
         },
       });

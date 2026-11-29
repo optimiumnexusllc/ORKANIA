@@ -215,7 +215,7 @@ describe("GitHub tool access failures", () => {
     expect(text).toMatch(/Do not retry/);
     expect(text).toMatch(/not installed/i);
     expect(text).toMatch(/directly on GitHub|personal access token/i);
-    expect(text).toMatch(/install the Paperclip GitHub App.*refresh access.*retry/i);
+    expect(text).toMatch(/install the Orkania GitHub App.*refresh access.*retry/i);
     expect(text).not.toMatch(/select Refresh access|Add More Repos on GitHub/i);
   });
 

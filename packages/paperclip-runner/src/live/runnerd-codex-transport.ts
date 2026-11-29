@@ -953,7 +953,7 @@ const RUNNERD_TURN_TERMINAL_STATUSES = new Set(["completed", "failed", "interrup
  * The terminal the runner recorded for a provider turn that is no longer
  * active after restore. A provider terminal names the turn explicitly. When the
  * runner restores a conversation whose turn already ended with the semantic
- * result Paperclip accepted, it records `session.reconciled` (naming the ended
+ * result Orkania accepted, it records `session.reconciled` (naming the ended
  * turn as previous, with no active turn) followed by the run terminal, and no
  * provider turn terminal. That run terminal settles the reconciled turn.
  */
@@ -1840,7 +1840,7 @@ export interface CapabilityRunnerdCodexTransportOptions extends RunnerExecutionD
   runtimeContext?: NativeRuntimeContextSnapshot | null;
   /** Runtime-context paths rewritten for the runner-owned filesystem. */
   runnerRuntimeContext?: NativeRuntimeContextSnapshot | null;
-  /** Root path visible to runnerd when it is not on the Paperclip host. */
+  /** Root path visible to runnerd when it is not on the Orkania host. */
   runnerFilesystemRoot?: string;
   /** Workspace cwd to retain when a local provider session is reopened. */
   resumeWorkingDirectory?: string;
@@ -4135,7 +4135,7 @@ class DurablePrpCodexTransport implements CodexAppServerTransport {
     contentItems: [
       {
         type: "inputText",
-        text: "No Paperclip control-plane tool handler is installed.",
+        text: "No Orkania control-plane tool handler is installed.",
       },
     ],
   });
@@ -6319,7 +6319,7 @@ class DurablePrpCodexTransport implements CodexAppServerTransport {
       this.#authorizedTools = authorizedToolSetForProvider(provider, dynamicTools);
       const requirements = runnerProviderLaunchRequirements(this.options, identity, params,
         this.options.runtimeContext ?? null,
-        String(params.developerInstructions ?? params.baseInstructions ?? "You are a Paperclip agent."));
+        String(params.developerInstructions ?? params.baseInstructions ?? "You are an Orkania agent."));
       const prepared = await this.options.prepareLaunch(requirements);
       validatePreparedRunnerLaunch(requirements, prepared);
       this.#recordPreparedWorkingDirectory(prepared);
@@ -6473,7 +6473,7 @@ class DurablePrpCodexTransport implements CodexAppServerTransport {
     const acpxAgent =
       provider === "acpx" ? (this.options.acpxAgent ?? "codex") : null;
     const unboundBaseInstructions = String(
-      params.developerInstructions ?? params.baseInstructions ?? "You are a Paperclip agent.",
+      params.developerInstructions ?? params.baseInstructions ?? "You are an Orkania agent.",
     );
     const baseInstructions =
       sourceRuntimeContext && runtimeContext
@@ -7860,7 +7860,7 @@ class DurablePrpCodexTransport implements CodexAppServerTransport {
       throw new SemanticToolNotDispatchedError();
     }
     if (isTerminalOperation(call.operationId)) {
-      // A finish or block decided while earlier Paperclip calls of this turn
+      // A finish or block decided while earlier Orkania calls of this turn
       // had returned but not yet reached the agent (it was held across a
       // controller restart) is stale: refuse it so the agent continues with
       // those results instead of ending the task on a wait that is over.
@@ -8046,7 +8046,7 @@ class DurablePrpCodexTransport implements CodexAppServerTransport {
       }
       this.#assertStartupOpen();
       this.#throwIfFailed();
-      if (recovering) throw new Error("native_turn_start_held_tool_calls_unresolved: recovering an earlier turn's held Paperclip tool calls did not finish before the turn-start deadline");
+      if (recovering) throw new Error("native_turn_start_held_tool_calls_unresolved: recovering an earlier turn's held Orkania tool calls did not finish before the turn-start deadline");
       commandDeadline = this.#waitNow() + turnStartTimeoutMs;
     }
     const compactionTurn = params[COMPACTION_TURN] === true;
@@ -9482,7 +9482,7 @@ class DurablePrpCodexTransport implements CodexAppServerTransport {
           );
           return;
         }
-        // The launcher already released everything Paperclip holds on that
+        // The launcher already released everything Orkania holds on that
         // disk. The same launch fails the same way for the rest of the grace.
         if (isSandboxDiskFullFailure(observationError)) {
           this.#failTransport(new Error(observationDetail.slice(0, 1_000), { cause: observationError }));
@@ -9576,7 +9576,7 @@ export async function defaultCapabilityRunnerdBinaryAsync(platform = process.pla
 
 function unstagedCapabilityRunnerdBinary(platform: string, architecture: string): string {
   if (platform !== process.platform || architecture !== process.arch) {
-    throw new Error(`runner_remote_artifact_unavailable: install the Paperclip release containing the ${platform}-${architecture} daemon or configure PAPERCLIP_RUNNER_REMOTE_BINARY_PATH`);
+    throw new Error(`runner_remote_artifact_unavailable: install the Orkania release containing the ${platform}-${architecture} daemon or configure PAPERCLIP_RUNNER_REMOTE_BINARY_PATH`);
   }
   return resolve(
     packageRoot,

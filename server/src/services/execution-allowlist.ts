@@ -34,7 +34,7 @@ export const KUBERNETES_PROVIDER_KEY = "kubernetes" as const;
  *   refused. This is the run-time backstop behind the local-hiding UI and
  *   the resolver's local→managed redirect: even if selection or a
  *   tenant-set env var reached a `local` environment, the run fails here
- *   rather than executing on Paperclip compute.
+ *   rather than executing on Orkania compute.
  */
 export interface ExecutionPolicy {
   executionMode?: "kubernetes" | "any";
@@ -114,7 +114,7 @@ export function evaluateExecutionAllowlist(
   }
 
   // Managed-sandbox-only refuses the `local` driver specifically: untrusted
-  // agent code must never run in-process / on the tenant's Paperclip
+  // agent code must never run in-process / on the tenant's Orkania
   // container. Other drivers (the platform-managed sandbox, or a tenant's
   // own sandbox/ssh infrastructure) stay allowed — this mode hides local
   // and forces the managed default, it does not pin a single provider.

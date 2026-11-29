@@ -195,8 +195,8 @@ export function createGooglePendingRevocation(db: Db, deps: {
   async function record(row: PendingRow, result: RetryResult, outcome: string | null) {
     const settled = result === "ended" || result === "other_connections_remain";
     const fields = { companyId: row.companyId, connectionId: row.connectionId, reason: row.reason, attempts: row.attempts, result, outcome };
-    if (settled) logger.info(fields, "Finished ending Paperclip's Google access after a retry");
-    else logger.warn(fields, "Gave up ending Paperclip's Google access after retries");
+    if (settled) logger.info(fields, "Finished ending Orkania's Google access after a retry");
+    else logger.warn(fields, "Gave up ending Orkania's Google access after retries");
     try {
       if (!row.connectionId) return;
       const [company] = await db.select({ id: companies.id }).from(companies).where(eq(companies.id, row.companyId));
@@ -300,7 +300,7 @@ export function createGooglePendingRevocation(db: Db, deps: {
       } catch (error) {
         logger.warn(
           { companyId: row.companyId, connectionId: row.connectionId, errorName: error instanceof Error ? error.name : typeof error },
-          "Could not retry ending Paperclip's Google access",
+          "Could not retry ending Orkania's Google access",
         );
       }
     }
@@ -339,7 +339,7 @@ export async function revokeGoogleAccessForRemovedInstance(db: Db, removeSecret:
     } catch (error) {
       logger.warn(
         { companyId, errorName: error instanceof Error ? error.name : typeof error },
-        "Could not delete a Google refresh token after Paperclip Cloud removed this instance",
+        "Could not delete a Google refresh token after Orkania Cloud removed this instance",
       );
     }
   }

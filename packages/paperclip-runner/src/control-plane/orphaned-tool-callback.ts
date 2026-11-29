@@ -1,7 +1,7 @@
 /**
  * Host-tool callbacks orphaned by a server restart.
  *
- * A provider tool call reaches Paperclip as a durable semantic input. The
+ * A provider tool call reaches Orkania as a durable semantic input. The
  * server process that hosts the run's controller executes it and journals the
  * result. When that server restarts mid-call, the replacement controller
  * restores the journal: the input is there, its result is not, and the old
@@ -81,7 +81,7 @@ export function interruptedToolCallbackOutcome(): CallbackOutcome {
         code: TOOL_CALLBACK_INTERRUPTED_CODE,
         outcome: "unknown",
         retryable: false,
-        message: "Paperclip restarted while this tool call was running, so its result was lost. "
+        message: "Orkania restarted while this tool call was running, so its result was lost. "
           + "It may or may not have taken effect. Check the current state before you repeat it.",
       },
     },

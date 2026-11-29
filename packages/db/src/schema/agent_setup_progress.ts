@@ -12,7 +12,7 @@ export interface AgentSetupProgressItemRecord {
 }
 
 /**
- * A checklist that a person's own agent (outside Paperclip, such as Claude Code
+ * A checklist that a person's own agent (outside Orkania, such as Claude Code
  * on their laptop) fills in while it sets something up for them. The setup page
  * creates one, hands the agent its URLs and a token in the setup prompt, and
  * shows the agent's updates live. Only the token's hash is stored, and the

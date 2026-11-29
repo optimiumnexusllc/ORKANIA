@@ -117,7 +117,7 @@ function buildWakeEnv(ctx: AdapterExecutionContext, configEnv: Record<string, st
     PAPERCLIP_RUN_ID: runId,
   };
   // PAPERCLIP_API_KEY is never accepted from config — the harness-minted run
-  // token is the only source of Paperclip API identity.
+  // token is the only source of Orkania API identity.
   delete env.PAPERCLIP_API_KEY;
   // Wake context travels in the prompt; a configured copy can exceed spawn limits.
   delete env.PAPERCLIP_WAKE_PAYLOAD_JSON;
@@ -144,12 +144,12 @@ function buildWakeEnv(ctx: AdapterExecutionContext, configEnv: Record<string, st
   }
 
   // cursor_cloud runs remotely in Cursor's cloud and is intentionally not
-  // issued a Paperclip run JWT (registry: supportsLocalAgentJwt=false).
+  // issued an Orkania run JWT (registry: supportsLocalAgentJwt=false).
   // buildPaperclipEnv always sets PAPERCLIP_API_URL, defaulting to the local
   // runtime host — which a remote worker can neither reach nor authenticate
-  // against, so any agent-initiated Paperclip API call would fail with a 401
+  // against, so any agent-initiated Orkania API call would fail with a 401
   // (or be unreachable) and add noise. When there is no usable key, drop the
-  // callback wiring so cloud-side Paperclip tools degrade to a clean no-op.
+  // callback wiring so cloud-side Orkania tools degrade to a clean no-op.
   // Run results are delivered server-side via the Cursor Agent SDK (getRun /
   // wait), not through this callback, so nothing is lost.
   if (!trimNullable(env.PAPERCLIP_API_KEY)) {
@@ -175,7 +175,7 @@ function buildWakeEnv(ctx: AdapterExecutionContext, configEnv: Record<string, st
 
   delete env.CURSOR_API_KEY;
   // Cursor rejects the entire request when any envVars value is empty.
-  // Paperclip may use empty values to unset optional host credentials; remote
+  // Orkania may use empty values to unset optional host credentials; remote
   // workers do not inherit those host variables, so omit the empty entries.
   return Object.fromEntries(Object.entries(env).filter(([, value]) => value.length > 0));
 }
@@ -223,7 +223,7 @@ function renderPaperclipEnvNote(env: Record<string, string>): string {
     .sort();
   if (keys.length === 0) return "";
   return [
-    "Paperclip runtime note:",
+    "Orkania runtime note:",
     `The following PAPERCLIP_* environment variables are available in the cloud agent shell: ${keys.join(", ")}`,
     "Use them directly instead of assuming they are absent.",
   ].join("\n");
@@ -456,7 +456,7 @@ export async function execute(ctx: AdapterExecutionContext): Promise<AdapterExec
 
   const agentOptions = buildAgentOptions({
     apiKey,
-    name: `Paperclip ${agent.name}`,
+    name: `Orkania ${agent.name}`,
     model,
     envType,
     envName,

@@ -18,7 +18,7 @@ const BLOCK_OWNERSHIP_SLACK_MS = 60_000;
 const WAKE: PendingRecoveryWake = { key: "releasedWorkspaceWriter", actorId: "released-workspace-writer", forceFreshSession: false };
 
 export const RELEASED_WORKSPACE_WRITER_NOTE = "This task could not start while an earlier run still held its workspace. "
-  + "That workspace is free again, so Paperclip continues the task.";
+  + "That workspace is free again, so Orkania continues the task.";
 
 /**
  * A task whose runs failed setup because an ended run still held its remote

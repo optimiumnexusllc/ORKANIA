@@ -16,7 +16,7 @@ const SUPERSEDED = "native_finalization_superseded";
 /** How long the run's own release may take to deliver its sandbox stop receipt. */
 const STOP_RECEIPT_WAIT_MS = 60 * 60_000;
 const STOP_RECEIPT_RECHECK_MS = 60_000;
-/** While Paperclip's own stop request is pending. Its receipt also wakes this work. */
+/** While Orkania's own stop request is pending. Its receipt also wakes this work. */
 const REQUESTED_STOP_RECHECK_MS = 15 * 60_000;
 /** A stop still unconfirmed this long after the run ended gets one notice on the task. */
 const STOP_NOTICE_AFTER_MS = 6 * 60 * 60_000;
@@ -76,7 +76,7 @@ export function supersededWorkspaceExportUnpreservedCondition() {
  * system workspace recovery then re-exports it from the retained sandbox).
  * The obligation needs the sandbox's stop-and-retain receipt. The run's own
  * release normally delivers it, and the receipt wakes this work again. When it
- * has not arrived within an hour of the run ending, Paperclip stops and keeps
+ * has not arrived within an hour of the run ending, Orkania stops and keeps
  * the sandbox itself and waits for that receipt. The workspace stays held
  * until then: a sandbox that may still run never gets a second writer beside
  * it. When the stop cannot be requested, or stays unconfirmed for hours, the
@@ -168,7 +168,7 @@ async function requestSourceSandboxStop(db: Db, lease: typeof environmentLeases.
 }
 
 /** One activity entry on the task, in plain words. The files are kept and
- * Paperclip keeps working on it; nothing asks a person to fix anything. */
+ * Orkania keeps working on it; nothing asks a person to fix anything. */
 async function noticeOnce(db: Db, run: typeof heartbeatRuns.$inferSelect, stop: SourceStop) {
   const issueId = run.nativeIssueId ?? run.issueId;
   if (!issueId) return;

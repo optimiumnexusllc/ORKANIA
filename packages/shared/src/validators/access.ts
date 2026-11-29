@@ -200,7 +200,7 @@ export const currentUserProfileSchema = z.object({
 export type CurrentUserProfile = z.infer<typeof currentUserProfileSchema>;
 
 /**
- * Browser performance tracing settings for a hosted Paperclip Cloud instance.
+ * Browser performance tracing settings for a hosted Orkania Cloud instance.
  * The server sends a value only when the instance is cloud managed and an
  * operator configured an endpoint; see `doc/browser-performance-tracing.md`.
  * `ingestKey` is a Honeycomb ingest-only key (or null for a collector that
@@ -218,7 +218,7 @@ export const browserTracingConfigSchema = z.object({
 export type BrowserTracingConfig = z.infer<typeof browserTracingConfigSchema>;
 
 /**
- * Browser product analytics (PostHog) settings for a hosted Paperclip Cloud
+ * Browser product analytics (PostHog) settings for a hosted Orkania Cloud
  * instance. The server sends a value only when the instance is cloud managed,
  * `PAPERCLIP_POSTHOG_PROJECT_TOKEN` and `PAPERCLIP_CLOUD_STACK_ID` are set, and
  * `PAPERCLIP_POSTHOG_BROWSER_ENABLED=1`. `token` is a PostHog project token,

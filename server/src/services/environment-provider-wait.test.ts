@@ -44,7 +44,7 @@ describe("environment provider outage wait", () => {
   it("needs the failed environment and names it in the wait", () => {
     expect(environmentProviderWaitRetry({ errorCode: "environment_provider_unavailable", resultJson: {} }, now)).toBeNull();
     expect(environmentProviderWaitMessage("Daytona"))
-      .toBe("Waiting for \"Daytona\" to come back. Paperclip continues this task automatically when it does.");
+      .toBe("Waiting for \"Daytona\" to come back. Orkania continues this task automatically when it does.");
     expect(environmentProviderWaitMessage(null)).toContain("the sandbox provider");
   });
 });

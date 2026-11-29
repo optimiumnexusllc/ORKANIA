@@ -34,7 +34,7 @@ describe("AnalyticsConsentBanner", () => {
     );
     const link = region.querySelector("a")!;
     expect(link.textContent).toBe("Privacy policy");
-    expect(link.getAttribute("href")).toBe("https://paperclip.ing/privacy/");
+    expect(link.getAttribute("href")).toBe("/legal/privacy");
     const buttons = [...region.querySelectorAll("button")];
     expect(buttons.map((button) => button.textContent)).toEqual(["Decline", "Accept"]);
     expect(buttons.every((button) => button.type === "button")).toBe(true);

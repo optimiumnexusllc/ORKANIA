@@ -18,7 +18,7 @@
 // Session home: the module revalidates the descriptor and the home shape, then
 // creates the session home directory with one `mkdir -p` command. The command
 // runs inside the sandbox, so it holds no authority over a host file and no
-// authority to call the Paperclip API. The sandbox contract in
+// authority to call the Orkania API. The sandbox contract in
 // `SANDBOX-REQUIREMENTS.md` treats a check that only inspects state inside the
 // sandbox as a non-boundary control, so this module keeps no owner check, no
 // mode check, and no link-type check for the session home.
@@ -381,7 +381,7 @@ function composeLoginProfileCommand(command: string): string {
  * Creates a {@link DaytonaLoginHomeFs} bound to a Daytona `process`. It runs one
  * `mkdir -p` command on the sandbox to create the session home. The command runs
  * inside the sandbox, so it holds no authority over a host file and no authority
- * to call the Paperclip API. The real command lands against a live sandbox; a
+ * to call the Orkania API. The real command lands against a live sandbox; a
  * unit test injects a fake surface instead.
  */
 export function createDaytonaLoginHomeFs(exec: DaytonaSandboxExec): DaytonaLoginHomeFs {

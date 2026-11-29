@@ -268,7 +268,7 @@ export interface ResponsibilityRoutineLastRun {
  * A company skill under a responsibility: filed there by hand (`linkId`), or
  * held by an agent that works under it (`computed`): its `runByAgentId`, the
  * assignees of its open member tasks and of its non-archived routines, and
- * its linked projects' lead agents. A skill can be both. Paperclip's own
+ * its linked projects' lead agents. A skill can be both. Orkania's own
  * coordination and onboarding skills are left out of the computed ones.
  */
 export interface ResponsibilitySkillSummary {
@@ -398,7 +398,7 @@ export interface ResponsibilityLinkLookupResult {
   responsibilities: ResponsibilityLinkLookupEntry[];
 }
 
-/** Who wrote a responsibility summary paragraph: a model, or Paperclip from the same facts. */
+/** Who wrote a responsibility summary paragraph: a model, or Orkania from the same facts. */
 export type ResponsibilitySummarySource = "model" | "computed";
 
 /**
@@ -407,7 +407,7 @@ export type ResponsibilitySummarySource = "model" | "computed";
  * stand", across the owner's active responsibilities) and
  * `GET /api/responsibilities/:id/summary` ("What is affecting the number").
  * Never empty: when no model text fits the current facts, `text` is composed
- * from them by Paperclip.
+ * from them by Orkania.
  */
 export interface ResponsibilitySummary {
   text: string;

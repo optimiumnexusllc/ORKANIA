@@ -386,28 +386,28 @@ export const CONTINUATION_PENDING_MESSAGE = "Starting this task again automatica
 export const CONTINUATION_REVIEW_MESSAGE =
   "Returned to review automatically after an interruption. Nothing needed you, so the review picks up where it stopped.";
 export const CONTINUATION_REFUSED_MESSAGE =
-  "Paperclip tried to continue this task automatically, but it could not start yet. It will try again shortly.";
+  "Orkania tried to continue this task automatically, but it could not start yet. It will try again shortly.";
 export const CONTINUATION_REFUSED_AGAIN_MESSAGE =
-  "Paperclip still could not start this task. It will keep trying, less often each time, and right away when something on the task changes.";
+  "Orkania still could not start this task. It will keep trying, less often each time, and right away when something on the task changes.";
 
 /** Plain-language activity text for an admitted continuation. No codes, no ids. */
 export function continuationActivityMessage(reason: ViolationReason): string {
   switch (reason) {
     case "native_run_stalled":
     case "run_owner_gone":
-      return "Continued automatically: the server running this task stopped, so Paperclip queued it again.";
+      return "Continued automatically: the server running this task stopped, so Orkania queued it again.";
     case "recovery_block":
     case "unknown_block":
-      return "Continued automatically after an interruption. Nothing needed you, so Paperclip queued the task again.";
+      return "Continued automatically after an interruption. Nothing needed you, so Orkania queued the task again.";
     case "retry_offered":
-      return "Continued automatically after an interruption. Paperclip queued the task again, so you don't need to press Retry.";
+      return "Continued automatically after an interruption. Orkania queued the task again, so you don't need to press Retry.";
     case "blocked_with_live_run":
       return "No longer blocked: this task is already queued to continue, so nothing needs you.";
     case "saved_work_recovery_overdue":
-      return "Paperclip started recovering this task's saved files. The task continues once they are recovered.";
+      return "Orkania started recovering this task's saved files. The task continues once they are recovered.";
     case "queued_run_stalled":
-      return "Continued automatically: this task had waited over an hour to start while its agent started other work, so Paperclip queued it again.";
+      return "Continued automatically: this task had waited over an hour to start while its agent started other work, so Orkania queued it again.";
     default:
-      return "Continued automatically after an interruption. Nothing was running or scheduled, so Paperclip queued the task again.";
+      return "Continued automatically after an interruption. Nothing was running or scheduled, so Orkania queued the task again.";
   }
 }

@@ -62,13 +62,13 @@ export function awsRoleSetup(input: AwsRoleSetupInput): AwsRoleSetup {
   };
   const template = {
     AWSTemplateFormatVersion: "2010-09-09",
-    Description: `Paperclip AWS connection: an IAM role that trusts only ${subject} from ${input.issuer}.`,
+    Description: `Orkania AWS connection: an IAM role that trusts only ${subject} from ${input.issuer}.`,
     Parameters: {
       CreateIdentityProvider: {
         Type: "String",
         AllowedValues: ["true", "false"],
         Default: "true",
-        Description: "Choose false if this account already has an IAM identity provider for this Paperclip issuer.",
+        Description: "Choose false if this account already has an IAM identity provider for this Orkania issuer.",
       },
       AccessPolicyArn: input.accessLevel === "read_only"
         ? {
@@ -129,7 +129,7 @@ export function awsRoleSetup(input: AwsRoleSetupInput): AwsRoleSetup {
       },
     },
     Outputs: {
-      RoleArn: { Description: "Paste this into Paperclip to finish the connection.", Value: { "Fn::GetAtt": ["PaperclipRole", "Arn"] } },
+      RoleArn: { Description: "Paste this into Orkania to finish the connection.", Value: { "Fn::GetAtt": ["PaperclipRole", "Arn"] } },
     },
   };
   return {

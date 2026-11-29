@@ -16,7 +16,7 @@ import { generateClientKeyPair, jwkThumbprint } from "./tool-access/oauth/client
 /**
  * Workload identity issuer: each company signs short-lived OIDC tokens that
  * name one of its connections, and publishes the public keys so an outside
- * cloud (AWS, GCP, Azure) can verify them without Paperclip storing that
+ * cloud (AWS, GCP, Azure) can verify them without Orkania storing that
  * cloud's keys. Only the control plane can sign; agents never see these tokens.
  */
 
@@ -256,13 +256,13 @@ export function workloadIdentityService(db: Db, options: { now?: () => Date } = 
       }
       const origin = input.origin ?? workloadIdentityIssuerOrigin();
       if (!origin.available) {
-        throw unprocessable("This Paperclip instance needs a public HTTPS address to sign identity tokens.", {
+        throw unprocessable("This Orkania instance needs a public HTTPS address to sign identity tokens.", {
           code: "workload_identity_unavailable", reason: origin.reason,
         });
       }
       const issuer = workloadIdentityIssuer(origin.origin, input.companyId);
       if (input.expectedIssuer && input.expectedIssuer !== issuer) {
-        throw conflict("This Paperclip instance's address changed. Update the identity provider in your cloud account.", {
+        throw conflict("This Orkania instance's address changed. Update the identity provider in your cloud account.", {
           code: "workload_identity_issuer_changed",
         });
       }

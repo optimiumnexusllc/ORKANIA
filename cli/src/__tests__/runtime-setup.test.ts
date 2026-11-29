@@ -58,7 +58,7 @@ it("rejects an Antigravity provisioner outside the installed server", async () =
   const f = await fixture("antigravity"); const other = await fixture("antigravity");
   await rm(f.provisioner); await symlink(other.provisioner, f.provisioner);
   await expect(resolveAntigravityProvisioner(f.url)).rejects.toThrow("escapes");
-  await expect(resolveAntigravityProvisioner(`${f.url}?redirect=1`)).rejects.toThrow("installed Paperclip server");
+  await expect(resolveAntigravityProvisioner(`${f.url}?redirect=1`)).rejects.toThrow("installed Orkania server");
 });
 
 it("resolves the Antigravity CLI route's own provisioner, never the registry-server one", async () => {
@@ -69,7 +69,7 @@ it("resolves the Antigravity CLI route's own provisioner, never the registry-ser
   const other = await fixture("antigravity-cli");
   await rm(f.provisioner); await symlink(other.provisioner, f.provisioner);
   await expect(resolveAntigravityCliProvisioner(f.url)).rejects.toThrow("escapes");
-  await expect(resolveAntigravityCliProvisioner(`${other.url}?redirect=1`)).rejects.toThrow("installed Paperclip server");
+  await expect(resolveAntigravityCliProvisioner(`${other.url}?redirect=1`)).rejects.toThrow("installed Orkania server");
 });
 
 it("lists antigravity-cli among the supported runtime setups", async () => {

@@ -26,7 +26,7 @@ function channelMethodEnabled(
  * create an OAuth app with the provider (no dynamic registration and no enabled
  * chat setup). Catalog and agent discovery then offer equivalent MCP aggregator
  * sign-in for new setup. Callers keep the native connector for saved connections
- * and when no aggregator serves the app. A connector that declares a Paperclip
+ * and when no aggregator serves the app. A connector that declares an Orkania
  * Cloud managed method is never flagged: whether its broker profile is live is a
  * runtime fact, and a failed or slow capability read must not change setup routes.
  */

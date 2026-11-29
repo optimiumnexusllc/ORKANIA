@@ -1,4 +1,4 @@
-// Same-origin reverse proxy for browser PostHog traffic on Paperclip Cloud.
+// Same-origin reverse proxy for browser PostHog traffic on Orkania Cloud.
 //
 // Ad blockers drop requests to PostHog's own hosts, so the board UI sends to
 // `/_ph` on its own origin and this proxy forwards them.
@@ -10,7 +10,7 @@
 //
 // `app.ts` mounts it only when browser analytics is on (see
 // `services/cloud-posthog-browser.ts`), before any body parser, so request and
-// response bodies stream through without buffering. It carries no Paperclip
+// response bodies stream through without buffering. It carries no Orkania
 // data and grants nothing: it builds a fresh header set from an allowlist, so
 // the browser's Host, Cookie and Authorization headers never leave.
 

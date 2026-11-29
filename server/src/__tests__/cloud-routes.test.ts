@@ -78,13 +78,13 @@ describe("GET /api/cloud/stacks", () => {
     const app = createApp({ fetchImpl, now: () => Date.UTC(2026, 10, 10, 14, 24, 26, 209) });
     const response = await request(app).get("/api/cloud/stacks");
     expect(response.status).toBe(429);
-    expect(response.body).toEqual({ error: "Paperclip Cloud portfolio is rate limited", code: "cloud_portfolio_rate_limited", details: { code: "cloud_portfolio_rate_limited" } });
+    expect(response.body).toEqual({ error: "Orkania Cloud portfolio is rate limited", code: "cloud_portfolio_rate_limited", details: { code: "cloud_portfolio_rate_limited" } });
     expect(response.headers["retry-after"]).toBe(retryAfter);
     expect(json).not.toHaveBeenCalled();
     expect(capture).not.toHaveBeenCalled();
     expect(warn).toHaveBeenCalledWith(
       { cloudPortfolio: expect.objectContaining({ phase: "http_response", upstreamStatus: 429, networkCode: "unknown" }) },
-      "Paperclip Cloud portfolio request rate limited",
+      "Orkania Cloud portfolio request rate limited",
     );
     expect(JSON.stringify(warn.mock.calls)).not.toContain("private");
     fetchImpl.mockResolvedValueOnce(jsonResponse({ stacks: [] }));
@@ -100,7 +100,7 @@ describe("GET /api/cloud/stacks", () => {
     const warn = vi.spyOn(logger, "warn").mockImplementation(() => {});
     const response = await request(createApp({ fetchImpl })).get("/api/cloud/stacks").set("Cookie", "client-session=private-cookie");
     expect(response.status).toBe(502);
-    expect(response.body).toEqual({ error: "Paperclip Cloud portfolio request failed", code: "cloud_portfolio_upstream_error", details: { code: "cloud_portfolio_upstream_error" } });
+    expect(response.body).toEqual({ error: "Orkania Cloud portfolio request failed", code: "cloud_portfolio_upstream_error", details: { code: "cloud_portfolio_upstream_error" } });
     expect(response.headers["set-cookie"]).toBeUndefined();
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     expect(new Headers(fetchImpl.mock.calls[0]![1]!.headers).has("cookie")).toBe(false);
@@ -110,7 +110,7 @@ describe("GET /api/cloud/stacks", () => {
     expect(error.diagnostics).toMatchObject({ phase: "http_response", upstreamStatus: status, networkCode: "unknown", elapsedMs: expect.any(Number) });
     expect(error.stack).toContain("routes/cloud.ts:");
     expect(error.stack).not.toContain("at portfolioError");
-    expect(warn).toHaveBeenCalledWith({ cloudPortfolio: error.diagnostics }, "Paperclip Cloud portfolio request failed");
+    expect(warn).toHaveBeenCalledWith({ cloudPortfolio: error.diagnostics }, "Orkania Cloud portfolio request failed");
     expect(JSON.stringify(warn.mock.calls)).not.toContain("private");
   });
 
@@ -131,7 +131,7 @@ describe("GET /api/cloud/stacks", () => {
     expect(capture).not.toHaveBeenCalled();
     expect(warn).toHaveBeenCalledWith(
       { cloudPortfolio: expect.objectContaining({ phase: "fetch", upstreamStatus: null, networkCode: code }) },
-      "Paperclip Cloud portfolio connection reset; retrying once",
+      "Orkania Cloud portfolio connection reset; retrying once",
     );
     expect(JSON.stringify(warn.mock.calls)).not.toContain("private");
   });
@@ -146,13 +146,13 @@ describe("GET /api/cloud/stacks", () => {
     const app = createApp({ fetchImpl });
     const failure = await request(app).get("/api/cloud/stacks");
     expect(failure.status).toBe(502);
-    expect(failure.body).toEqual({ error: "Paperclip Cloud portfolio request failed", code: "cloud_portfolio_upstream_error", details: { code: "cloud_portfolio_upstream_error" } });
+    expect(failure.body).toEqual({ error: "Orkania Cloud portfolio request failed", code: "cloud_portfolio_upstream_error", details: { code: "cloud_portfolio_upstream_error" } });
     expect(fetchImpl).toHaveBeenCalledTimes(2);
     expect(capture).toHaveBeenCalledTimes(1);
     const error = capture.mock.calls[0]![0] as CloudPortfolioError;
     expect(error.diagnostics).toMatchObject({ phase: "fetch", upstreamStatus: null, networkCode: "ECONNRESET" });
     expect(error.stack).toContain("routes/cloud.ts:");
-    expect(warn).toHaveBeenLastCalledWith({ cloudPortfolio: error.diagnostics }, "Paperclip Cloud portfolio request failed");
+    expect(warn).toHaveBeenLastCalledWith({ cloudPortfolio: error.diagnostics }, "Orkania Cloud portfolio request failed");
     expect(JSON.stringify(warn.mock.calls)).not.toContain("private");
     expect((await request(app).get("/api/cloud/stacks")).body).toEqual({ stacks: [] });
     expect(fetchImpl).toHaveBeenCalledTimes(3);
@@ -212,7 +212,7 @@ describe("GET /api/cloud/stacks", () => {
       expect(capture).not.toHaveBeenCalled();
       expect(warn).toHaveBeenCalledWith(
         { cloudPortfolio: expect.objectContaining({ phase: "fetch", networkCode: code }) },
-        "Paperclip Cloud portfolio connection reset; retrying once",
+        "Orkania Cloud portfolio connection reset; retrying once",
       );
     } finally {
       server.closeAllConnections();
@@ -234,7 +234,7 @@ describe("GET /api/cloud/stacks", () => {
     for (let count = 1; count <= 2; count++) {
       const response = await request(app).get("/api/cloud/stacks");
       expect(response.status).toBe(502);
-      expect(response.body).toEqual({ error: "Paperclip Cloud portfolio returned invalid JSON", code: "cloud_portfolio_invalid_response", details: { code: "cloud_portfolio_invalid_response" } });
+      expect(response.body).toEqual({ error: "Orkania Cloud portfolio returned invalid JSON", code: "cloud_portfolio_invalid_response", details: { code: "cloud_portfolio_invalid_response" } });
       expect(fetchImpl).toHaveBeenCalledTimes(count);
     }
     expect(timeout).toHaveBeenCalledWith(10_000);
@@ -250,7 +250,7 @@ describe("GET /api/cloud/stacks", () => {
     const fetchImpl = vi.fn<typeof fetch>().mockRejectedValue(signal.reason);
     const capture = vi.spyOn(sentry, "captureException").mockImplementation(() => {});
     const response = await request(createApp({ fetchImpl })).get("/api/cloud/stacks");
-    expect(response.body).toEqual({ error: "Paperclip Cloud portfolio request failed", code: "cloud_portfolio_upstream_error", details: { code: "cloud_portfolio_upstream_error" } });
+    expect(response.body).toEqual({ error: "Orkania Cloud portfolio request failed", code: "cloud_portfolio_upstream_error", details: { code: "cloud_portfolio_upstream_error" } });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     expect(fetchImpl.mock.calls[0]![1]?.signal).toBe(signal);
     expect(timeout).toHaveBeenCalledWith(10_000);
@@ -266,7 +266,7 @@ describe("GET /api/cloud/stacks", () => {
     const capture = vi.spyOn(sentry, "captureException").mockImplementation(() => {});
     const response = await request(createApp({ fetchImpl })).get("/api/cloud/stacks");
     expect(response.status).toBe(502);
-    expect(response.body).toEqual({ error: "Paperclip Cloud portfolio request failed", code: "cloud_portfolio_upstream_error", details: { code: "cloud_portfolio_upstream_error" } });
+    expect(response.body).toEqual({ error: "Orkania Cloud portfolio request failed", code: "cloud_portfolio_upstream_error", details: { code: "cloud_portfolio_upstream_error" } });
     expect(fetchImpl).toHaveBeenCalledTimes(1);
     expect((capture.mock.calls[0]![0] as CloudPortfolioError).diagnostics).toMatchObject({ phase: "response_write", upstreamStatus: 200, networkCode: "unknown" });
   });

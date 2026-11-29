@@ -432,7 +432,7 @@ export function createToolCatalogDiscovery(db: Db, { now, audit, secrets, creden
       const authenticate = response.headers.get("www-authenticate") ?? "";
       // A bare 401 to a request that carried no credential is the server's
       // answer to "does it need a key?". Treat it like a challenge whose sign-in
-      // Paperclip cannot discover, so the person is asked for a key instead of
+      // Orkania cannot discover, so the person is asked for a key instead of
       // seeing a raw HTTP status. A request that carried a credential (stored
       // secret, header, or a token or user info in the URL) keeps the raw
       // rejection: that credential needs replacing, not a new key.
@@ -550,7 +550,7 @@ export function createToolCatalogDiscovery(db: Db, { now, audit, secrets, creden
       return descriptors;
     }
     if (descriptors.some((tool) => normalizeRailwayToolName(tool.name).startsWith(RAILWAY_TOOL_PREFIX))) {
-      throw unprocessable("Railway advertised a reserved Paperclip action name. Refresh is blocked pending review.", { code: "railway_tool_name_collision" });
+      throw unprocessable("Railway advertised a reserved Orkania action name. Refresh is blocked pending review.", { code: "railway_tool_name_collision" });
     }
     let apiStatus = "available";
     let apiMessage = "Direct Railway service, log, and deployment tools are available.";

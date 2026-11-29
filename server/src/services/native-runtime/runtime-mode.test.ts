@@ -117,7 +117,7 @@ describe("resolveNativeRuntimeMode", () => {
     })).toMatchObject({ kind: "native", profile: { backend: "acpx_runtime" } });
   });
 
-  it("rejects unknown Paperclip Runner providers", () => {
+  it("rejects unknown Orkania Runner providers", () => {
     expect(() => resolveNativeRuntimeMode({
       ...eligible,
       runtimeConfig: {},
@@ -223,7 +223,7 @@ describe("resolveNativeRuntimeMode", () => {
     }));
   });
 
-  it("distinguishes missing task from ineligible workMode for Paperclip Runner", () => {
+  it("distinguishes missing task from ineligible workMode for Orkania Runner", () => {
     expect(() => resolveNativeRuntimeMode({ ...eligible, issue: null })).toThrow(expect.objectContaining({
       code: "paperclip_runner_task_required",
       message: expect.stringContaining("requires a task"),
@@ -233,7 +233,7 @@ describe("resolveNativeRuntimeMode", () => {
       issue: { id: "issue", workMode: "unsupported_mode" },
     })).toThrow(expect.objectContaining({
       code: "paperclip_runner_issue_ineligible",
-      message: "Paperclip Runner requires a standard, planning, ask, or skill test task.",
+      message: "Orkania Runner requires a standard, planning, ask, or skill test task.",
     }));
   });
 

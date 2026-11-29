@@ -187,7 +187,7 @@ export async function commentsArrivedDuringRun(db: Pick<Db, "select">, input: {
 export function taskHistoryHandlingGuidance(commentIds: readonly string[]) {
   return commentIds.length === 0 ? {} : {
     arrivedDuringThisTurn: commentIds.map(id => `${COMMENT_EVIDENCE_REF_PREFIX}${id}`),
-    handling: "These comments arrived while this turn was running. For each one this turn applies, include its ref in the evidence of paperclip_finish or paperclip_block. Paperclip delivers any comment that is not cited to you again in a new turn after this one.",
+    handling: "These comments arrived while this turn was running. For each one this turn applies, include its ref in the evidence of paperclip_finish or paperclip_block. Orkania delivers any comment that is not cited to you again in a new turn after this one.",
   };
 }
 

@@ -13,11 +13,11 @@ export { MCP_TASKS_EXTENSION_ID };
 
 export const MCP_TASK_STATUSES = ["working", "input_required", "completed", "failed", "cancelled"] as const;
 export type McpTaskStatus = typeof MCP_TASK_STATUSES[number];
-/** `expired` is Paperclip's own: the provider no longer knows the task, or its TTL passed. */
+/** `expired` is Orkania's own: the provider no longer knows the task, or its TTL passed. */
 export type McpTaskRecordStatus = McpTaskStatus | "expired";
 export const MCP_TASK_ACTIVE_STATUSES: readonly McpTaskRecordStatus[] = ["working", "input_required"];
 
-/** Paperclip stops tracking any task after this long, whatever its TTL says. */
+/** Orkania stops tracking any task after this long, whatever its TTL says. */
 export const MCP_TASK_MAX_LIFETIME_MS = 7 * 24 * 60 * 60_000;
 const MAX_TASK_ID_LENGTH = 512;
 const INLINE_POLL_MIN_MS = 200;
@@ -118,10 +118,10 @@ export function backgroundPollDelayMs(input: { pollIntervalMs: number | null; st
   return Math.min(BACKGROUND_POLL_MAX_MS, waiting * 2 ** failures);
 }
 
-/** When Paperclip gives up on a task: the provider's TTL from creation, capped. */
+/** When Orkania gives up on a task: the provider's TTL from creation, capped. */
 export function mcpTaskExpiresAt(task: Pick<McpTaskState, "createdAt" | "ttlMs">, now = Date.now(), trackedSince?: Date): Date {
   const created = task.createdAt && task.createdAt.getTime() <= now ? task.createdAt.getTime() : now;
-  // The cap counts from when Paperclip first saw the task, so a provider that
+  // The cap counts from when Orkania first saw the task, so a provider that
   // keeps extending its TTL cannot keep it tracked forever.
   const limit = (trackedSince?.getTime() ?? now) + MCP_TASK_MAX_LIFETIME_MS;
   return new Date(task.ttlMs === null ? limit : Math.min(limit, created + task.ttlMs));

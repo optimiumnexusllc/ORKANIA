@@ -1,6 +1,6 @@
 /**
  * MCP Skills extension (SEP-2640), host side. Connected MCP servers publish
- * skills; this module keeps Paperclip's record of them, binds board approval to
+ * skills; this module keeps Orkania's record of them, binds board approval to
  * each skill's exact file manifest, and verifies every file before use.
  *
  * Protocol traffic stays with its owners: listings come from catalog discovery

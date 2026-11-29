@@ -144,7 +144,7 @@ function privateStateRoot(directory: string | null | undefined, home: string): s
 
 /**
  * The first path outside the task folder that a visible tool call would change, or null.
- * Changes inside `privateStateDirectory`, the `--gemini-dir` Paperclip gave the CLI for
+ * Changes inside `privateStateDirectory`, the `--gemini-dir` Orkania gave the CLI for
  * this run, are the CLI's own bookkeeping (the swarm_pane skill writes its plan there)
  * and are not escapes. Paths are compared after resolving `..` and symlinks.
  */

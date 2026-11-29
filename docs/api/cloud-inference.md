@@ -3,7 +3,7 @@ title: Cloud Starter Inference
 summary: Inspect Cloud starter-inference status, migrate trial agents to a connected provider, and record onboarding funnel telemetry
 ---
 
-These company-scoped endpoints support Paperclip Cloud starter inference when the
+These company-scoped endpoints support Orkania Cloud starter inference when the
 `enableCloudTrialInference` instance experimental setting is enabled. Every
 endpoint requires a board session with active membership in `{companyId}`. Agent
 API keys cannot call them. Responses use `Cache-Control: no-store`.
@@ -21,7 +21,7 @@ the caller can migrate them.
 
 | Parameter | Type | Default | Description |
 |-----------|------|---------|-------------|
-| `refresh` | `"1"` \| `"true"` | — | When set, refreshes key usage from Paperclip Cloud and OpenRouter before responding |
+| `refresh` | `"1"` \| `"true"` | — | When set, refreshes key usage from Orkania Cloud and OpenRouter before responding |
 
 ### Permissions
 

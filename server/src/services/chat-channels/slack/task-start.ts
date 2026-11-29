@@ -499,7 +499,7 @@ export function createSlackTaskStart(db: Db, options: SlackTaskStartOptions) {
       return true;
     } catch (error) {
       // The provider post is already confirmed, so this retry is strictly a
-      // Paperclip admission retry. Preserve the root tuple and let the durable
+      // Orkania admission retry. Preserve the root tuple and let the durable
       // reconciler resume without ever posting to Slack again.
       await db.transaction(async (tx) => {
         await notifyChatActionWork(tx, "slash_task_start");

@@ -19,10 +19,10 @@ export type GitHubResponseExecutionInput = {
 
 const STATUS_TEXT = {
   handled: "This request has been handled. See the response in this conversation.",
-  paused: "Work is paused. Your request is saved. See the Paperclip task for details.",
-  publish_failed: "This turn's reply could not be published. See the Paperclip task for details.",
-  ended: "This turn ended without publishing a final response. See the Paperclip task for details.",
-  stopped: "This turn stopped before completing. See the Paperclip task for details.",
+  paused: "Work is paused. Your request is saved. See the Orkania task for details.",
+  publish_failed: "This turn's reply could not be published. See the Orkania task for details.",
+  ended: "This turn ended without publishing a final response. See the Orkania task for details.",
+  stopped: "This turn stopped before completing. See the Orkania task for details.",
 } as const;
 
 const finished = (status: string | undefined) => (FINISHED_RUN_STATUSES as readonly string[]).includes(status ?? "");

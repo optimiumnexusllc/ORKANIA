@@ -202,7 +202,7 @@ export interface QualifiedAcpxRuntimeDependencies {
 }
 
 /**
- * Adapt the pinned ACPX library to Paperclip's admitted runtime port. The
+ * Adapt the pinned ACPX library to Orkania's admitted runtime port. The
  * executable, launch environment, and spawn cwd stay host-owned and are never
  * persisted in ACPX's session options.
  */
@@ -562,7 +562,7 @@ export async function openQualifiedAcpxRuntime(
       if (options.profile.agent === "claude") {
         const plan = claudeExitPlanModeProposal(request);
         if (plan !== null) {
-          // Paperclip owns plan approval. Record the proposal for the issue's
+          // Orkania owns plan approval. Record the proposal for the issue's
           // Plan document and approval gate, then decline Claude's native
           // "Ready to code?" prompt so the turn ends without implementing.
           extensionBoundary.active?.onPlanProposal?.(plan);
@@ -2621,7 +2621,7 @@ export function typedTerminalTurnResult(
 
 const GOAL_CAPABILITY_META_KEY = "paperclip.goalCapability";
 
-/** Store the agent's goal capability under a Paperclip key ACPX persists verbatim. */
+/** Store the agent's goal capability under an Orkania key ACPX persists verbatim. */
 function withPersistedGoalCapability(
   record: AcpSessionRecord,
   capability: AcpxRuntimeGoalCapability | null | undefined,
@@ -2639,7 +2639,7 @@ function withPersistedGoalCapability(
 }
 
 /**
- * ACPX 0.13.1 with Paperclip's patch saved an agent's goal support as the
+ * ACPX 0.13.1 with Orkania's patch saved an agent's goal support as the
  * record field `agent_goal_capability`. ACPX 0.22 drops unknown fields when it
  * parses a record, so read that field from the saved file itself.
  */

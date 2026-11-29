@@ -164,7 +164,7 @@ describe("ProductAnalyticsGate", () => {
     const root = await renderGate();
     expect(banner()).not.toBeNull();
     expect(banner()?.textContent).toContain("Orkania uses analytics to improve the product.");
-    expect(banner()?.querySelector("a")?.getAttribute("href")).toBe("https://paperclip.ing/privacy/");
+    expect(banner()?.querySelector("a")?.getAttribute("href")).toBe("/legal/privacy");
     expect(injectedScripts()).toHaveLength(0);
     expect(posthogMock.init).not.toHaveBeenCalled();
     act(() => root.unmount());

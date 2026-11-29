@@ -188,14 +188,14 @@ export function exhaustedSystemRecoveryAction(state: SystemRecoveryState, eviden
   // Another Retry cannot release a copyback owner that stopped without reporting.
   if (state.failure?.code === "copyback_stop_unconfirmed")
     return "Recovery of saved work is waiting for the previous server's file copy to stop. "
-      + "Recovery resumes once Paperclip can confirm that it stopped. No provider turn is submitted.";
+      + "Recovery resumes once Orkania can confirm that it stopped. No provider turn is submitted.";
   // An unproven agent stop is re-proven automatically once the run is over
   // (workspace-recovery-stop-proof), while a bounded re-arm remains.
   if (evidence !== undefined && isExhaustedStopProofWait(state) && !stopProofRearmsSpent(evidence))
     return "Recovery of saved work is waiting to confirm that the previous run stopped. "
-      + "Paperclip tries again automatically, and the agent will not repeat its work.";
+      + "Orkania tries again automatically, and the agent will not repeat its work.";
   if (state.failure?.cause?.label === "sandbox_disk_full")
-    return "Saving the agent's files stopped because the sandbox disk is full. Paperclip deletes only inactive tool "
+    return "Saving the agent's files stopped because the sandbox disk is full. Orkania deletes only inactive tool "
       + "caches it can prove safe, and that did not free enough space. Automatic recovery does not repeat a save that fails the same way. "
       + "Retry saves the files again. The agent's result is kept, and the agent will not repeat its work.";
   if (state.failure?.cause?.label === "git_operation_in_progress")
@@ -204,18 +204,18 @@ export function exhaustedSystemRecoveryAction(state: SystemRecoveryState, eviden
       + "Finish or abort the Git operation, then use Retry to save the files again. The agent's result is kept, and the agent will not repeat its work.";
   const lostFiles = unrecoverableSavedFilesFailure(state);
   if (lostFiles)
-    return `Paperclip cannot recover the unsaved files from the previous run: ${unrecoverableSavedFilesReason(lostFiles)}. `
+    return `Orkania cannot recover the unsaved files from the previous run: ${unrecoverableSavedFilesReason(lostFiles)}. `
       + "Retry continues the task in a new workspace from its recorded work, without those files. The agent will not repeat its completed actions.";
   if (isDeterministicRecoveryRefusal(state)) {
     const code = state.failure!.code;
     // Never promise a release. A retained-file hold the fallback settles
     // (workspace-recovery-fallback) replaces this text with its own outcome.
-    return `Paperclip refused to recover the saved files: ${recoveryRefusalReasons[code] ?? "a safety check on the saved files did not pass"}. `
+    return `Orkania refused to recover the saved files: ${recoveryRefusalReasons[code] ?? "a safety check on the saved files did not pass"}. `
       + "Automatic recovery does not repeat this check, because the same saved state gives the same result. "
       + "Retry runs the check again. The agent's result is saved, and the agent will not repeat its work.";
   }
   const tries = state.attempts > 1 ? ` after ${state.attempts} tries` : "";
-  return `Paperclip could not recover the agent's saved files${tries}. `
+  return `Orkania could not recover the agent's saved files${tries}. `
     + "Press Retry to try again; the agent will not repeat its work.";
 }
 
@@ -246,7 +246,7 @@ function unrecoverableSavedFilesReason(failure: RecoveryFailure) {
 }
 
 export function unrecoverableSavedFilesNotice(failure: RecoveryFailure) {
-  return `Paperclip could not recover the unsaved files from the previous run: ${unrecoverableSavedFilesReason(failure)}. `
+  return `Orkania could not recover the unsaved files from the previous run: ${unrecoverableSavedFilesReason(failure)}. `
     + "Retry continued this task in a new workspace from its recorded work: comments, documents, attachments and pushed commits. "
     + "Files that run did not save or push are not included. Its completed actions stay recorded and are not repeated.";
 }
@@ -256,10 +256,10 @@ export function isDeterministicRecoveryRefusal(state: Pick<SystemRecoveryState, 
 }
 
 const recoveryRefusalReasons: Partial<Record<RecoveryFailureCode, string>> = {
-  allocation_ownership_ambiguous: "Paperclip cannot prove which runs used the sandbox that holds the saved files",
+  allocation_ownership_ambiguous: "Orkania cannot prove which runs used the sandbox that holds the saved files",
   source_binding_invalid: "the recorded source of the saved files does not match the run that saved them",
   snapshot_verification_failed: "the saved snapshot of the files did not pass verification",
   archive_unsafe: "the saved file archive contains entries that are not safe to apply",
   source_unavailable: "the saved files are no longer available where the run recorded them",
-  historical_source_missing: "Paperclip has no record of where the run kept the saved files",
+  historical_source_missing: "Orkania has no record of where the run kept the saved files",
 };

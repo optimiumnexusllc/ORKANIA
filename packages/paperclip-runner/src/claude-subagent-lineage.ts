@@ -10,7 +10,7 @@
  *   `description`, `prompt` and optionally `model`;
  * - each tool call the subagent makes carries
  *   `_meta.claudeCode.parentToolUseId`, the spawning call's id;
- * - Paperclip's claude-agent-acp patch forwards the SDK's
+ * - Orkania's claude-agent-acp patch forwards the SDK's
  *   `agentProgressSummaries` text as a `tool_call_update` on the spawning call
  *   with `_meta.claudeCode.subagentProgress`, and an async subagent's terminal
  *   state and summary with `_meta.claudeCode.subagentState`. An async
